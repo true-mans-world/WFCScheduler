@@ -1,0 +1,3 @@
+[submodule "addons/gdx_project_generator"]
+	path = addons/gdx_project_generator
+	url = https://github.com/bi-te/gdx-project-generator.git
