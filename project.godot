@@ -14,6 +14,10 @@ config/name="WFCScheduler"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdx_project_generator/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

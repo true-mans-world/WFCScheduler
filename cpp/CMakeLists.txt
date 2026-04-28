@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.31)
+project(wfc_scheduler LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+
+set(GDEXTENSION_FILE "wfc_scheduler.gdextension")
+set(GODOT_TARGET_VERSION 4.5)
+
+include(FetchContent)
+FetchContent_Declare(godot_cpp
+		GIT_REPOSITORY https://github.com/godotengine/godot-cpp
+		GIT_TAG godot-${GODOT_TARGET_VERSION}-stable)
+FetchContent_MakeAvailable(godot_cpp)
+
+add_library(${PROJECT_NAME} SHARED
+)
+target_sources(${PROJECT_NAME} PRIVATE "${GDEXTENSION_FILE}")
+target_link_libraries(${PROJECT_NAME} PRIVATE godot::cpp)
+
+set_target_properties(${PROJECT_NAME} PROPERTIES
+		OUTPUT_NAME   ${PROJECT_NAME}.$<LOWER_CASE:$<PLATFORM_ID>>.template_$<LOWER_CASE:$<CONFIG>>.x86_64
+		RESOURCE "${GDEXTENSION_FILE}"
+)
+
+install(TARGETS ${PROJECT_NAME}
+		LIBRARY DESTINATION ${CMAKE_SOURCE_DIR}/../bin/
+		RUNTIME DESTINATION ${CMAKE_SOURCE_DIR}/../bin/
+		RESOURCE DESTINATION ${CMAKE_SOURCE_DIR}/../bin/
+)
