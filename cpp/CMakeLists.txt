@@ -12,6 +12,16 @@ FetchContent_Declare(godot_cpp
 FetchContent_MakeAvailable(godot_cpp)
 
 add_library(${PROJECT_NAME} SHARED
+		src/resources/location_resource.h
+		src/resources/location_resource.cpp
+		src/resources/npc_resource.h
+		src/resources/npc_resource.cpp
+		src/resources/action_resource.h
+		src/resources/action_resource.cpp
+		src/wfc_scheduler_database.h
+		src/wfc_scheduler_database.cpp
+        src/register_types.h
+        src/register_types.cpp
 )
 target_sources(${PROJECT_NAME} PRIVATE "${GDEXTENSION_FILE}")
 target_link_libraries(${PROJECT_NAME} PRIVATE godot::cpp)
