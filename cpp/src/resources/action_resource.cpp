@@ -17,6 +17,12 @@ void ActionResource::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_preconditions"), &ActionResource::get_preconditions);
     ClassDB::bind_method(D_METHOD("set_effects", "effects"), &ActionResource::set_effects);
     ClassDB::bind_method(D_METHOD("get_effects"), &ActionResource::get_effects);
+    ClassDB::bind_method(D_METHOD("set_required_effects", "required_effects"), &ActionResource::set_required_effects);
+    ClassDB::bind_method(D_METHOD("get_required_effects"), &ActionResource::get_required_effects);
+    ClassDB::bind_method(D_METHOD("set_produced_effects", "produced_effects"), &ActionResource::set_produced_effects);
+    ClassDB::bind_method(D_METHOD("get_produced_effects"), &ActionResource::get_produced_effects);
+    ClassDB::bind_method(D_METHOD("set_removed_effects", "removed_effects"), &ActionResource::set_removed_effects);
+    ClassDB::bind_method(D_METHOD("get_removed_effects"), &ActionResource::get_removed_effects);
 
     BIND_ENUM_CONSTANT(CATEGORY_BIOLOGICAL);
     BIND_ENUM_CONSTANT(CATEGORY_LEISURE);
@@ -32,6 +38,9 @@ void ActionResource::_bind_methods() {
     ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "possible_locations", PROPERTY_HINT_ARRAY_TYPE, "LocationResource"), "set_possible_locations", "get_possible_locations");
     ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "preconditions", PROPERTY_HINT_ARRAY_TYPE, "Dictionary"), "set_preconditions", "get_preconditions");
     ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "effects", PROPERTY_HINT_ARRAY_TYPE, "Dictionary"), "set_effects", "get_effects");
+    ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "required_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"), "set_required_effects", "get_required_effects");
+    ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "produced_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"), "set_produced_effects", "get_produced_effects");
+    ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "removed_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"), "set_removed_effects", "get_removed_effects");
 }
 
 void ActionResource::set_display_name(const String &p_display_name) {
@@ -90,6 +99,30 @@ void ActionResource::set_effects(const TypedArray<Dictionary> &p_effects) {
 
 TypedArray<Dictionary> ActionResource::get_effects() const {
     return effects;
+}
+
+void ActionResource::set_required_effects(const TypedArray<WFCEffectResource> &p_required_effects) {
+    required_effects = p_required_effects;
+}
+
+TypedArray<WFCEffectResource> ActionResource::get_required_effects() const {
+    return required_effects;
+}
+
+void ActionResource::set_produced_effects(const TypedArray<WFCEffectResource> &p_produced_effects) {
+    produced_effects = p_produced_effects;
+}
+
+TypedArray<WFCEffectResource> ActionResource::get_produced_effects() const {
+    return produced_effects;
+}
+
+void ActionResource::set_removed_effects(const TypedArray<WFCEffectResource> &p_removed_effects) {
+    removed_effects = p_removed_effects;
+}
+
+TypedArray<WFCEffectResource> ActionResource::get_removed_effects() const {
+    return removed_effects;
 }
 
 } // namespace godot

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "location_resource.h"
+#include "wfc_effect_resource.h"
 
 #include <godot_cpp/classes/resource.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -33,6 +34,9 @@ private:
     TypedArray<LocationResource> possible_locations;
     TypedArray<Dictionary> preconditions;
     TypedArray<Dictionary> effects;
+    TypedArray<WFCEffectResource> required_effects;
+    TypedArray<WFCEffectResource> produced_effects;
+    TypedArray<WFCEffectResource> removed_effects;
 
 protected:
     static void _bind_methods();
@@ -55,6 +59,15 @@ public:
 
     void set_effects(const TypedArray<Dictionary> &p_effects);
     TypedArray<Dictionary> get_effects() const;
+
+    void set_required_effects(const TypedArray<WFCEffectResource> &p_required_effects);
+    TypedArray<WFCEffectResource> get_required_effects() const;
+
+    void set_produced_effects(const TypedArray<WFCEffectResource> &p_produced_effects);
+    TypedArray<WFCEffectResource> get_produced_effects() const;
+
+    void set_removed_effects(const TypedArray<WFCEffectResource> &p_removed_effects);
+    TypedArray<WFCEffectResource> get_removed_effects() const;
 };
 
 } // namespace godot

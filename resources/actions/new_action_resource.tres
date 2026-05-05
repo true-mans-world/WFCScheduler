@@ -1,0 +1,5 @@
+[gd_resource type="ActionResource" format=3 uid="uid://csu7xg34m7kpi"]
+
+[resource]
+allowed_roles = Array[int]([0])
+possible_locations = Array[LocationResource]([null])

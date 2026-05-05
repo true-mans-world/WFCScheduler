@@ -18,6 +18,12 @@ add_library(${PROJECT_NAME} SHARED
 		src/resources/npc_resource.cpp
 		src/resources/action_resource.h
 		src/resources/action_resource.cpp
+		src/resources/wfc_effect_resource.h
+		src/resources/wfc_effect_resource.cpp
+		src/scheduler/wfc_schedule_grid.h
+		src/scheduler/wfc_schedule_grid.cpp
+		src/scheduler/wfc_scheduler.h
+		src/scheduler/wfc_scheduler.cpp
 		src/wfc_scheduler_database.h
 		src/wfc_scheduler_database.cpp
         src/register_types.h

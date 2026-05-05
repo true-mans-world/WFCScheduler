@@ -7,6 +7,9 @@
 #include <godot_cpp/core/property_info.hpp>
 #include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/variant/string.hpp>
+#include <godot_cpp/variant/typed_array.hpp>
+
+#include "wfc_effect_resource.h"
 
 namespace godot {
 
@@ -26,6 +29,7 @@ private:
     String display_name = "";
     NPCRole role = ROLE_HERBALIST;
     Ref<LocationResource> home_location;
+    TypedArray<WFCEffectResource> current_effects;
 
 protected:
     static void _bind_methods();
@@ -39,6 +43,9 @@ public:
 
     void set_home_location(const Ref<LocationResource> &p_home_location);
     Ref<LocationResource> get_home_location() const;
+
+    void set_current_effects(const TypedArray<WFCEffectResource> &p_current_effects);
+    TypedArray<WFCEffectResource> get_current_effects() const;
 };
 
 } // namespace godot

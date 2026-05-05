@@ -7,6 +7,8 @@
 #include "resources/action_resource.h"
 #include "resources/location_resource.h"
 #include "resources/npc_resource.h"
+#include "resources/wfc_effect_resource.h"
+#include "scheduler/wfc_scheduler.h"
 #include "wfc_scheduler_database.h"
 
 using namespace godot;
@@ -19,7 +21,9 @@ void initialize_example_module(ModuleInitializationLevel p_level) {
     GDREGISTER_CLASS(NPCResource);
     GDREGISTER_CLASS(ActionResource);
     GDREGISTER_CLASS(LocationResource);
+    GDREGISTER_CLASS(WFCEffectResource);
     GDREGISTER_CLASS(WFCSchedulerDatabase);
+    GDREGISTER_CLASS(WFCScheduler);
 }
 
 void uninitialize_example_module(ModuleInitializationLevel p_level) {
