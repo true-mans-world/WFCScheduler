@@ -6,7 +6,6 @@
 
 namespace godot
 {
-
 	int64_t get_effect_id(const Ref<WFCEffectResource>& p_effect)
 	{
 		if (p_effect.is_null())
