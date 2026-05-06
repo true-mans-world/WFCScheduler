@@ -20,6 +20,7 @@ void initialize_example_module(ModuleInitializationLevel p_level)
 		return;
 	}
 
+	GDREGISTER_CLASS(PredefinedActionResource);
 	GDREGISTER_CLASS(NPCResource);
 	GDREGISTER_CLASS(ActionResource);
 	GDREGISTER_CLASS(LocationResource);

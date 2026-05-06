@@ -34,8 +34,6 @@ namespace godot
 		ActionCategory category = CATEGORY_BIOLOGICAL;
 		TypedArray<int64_t> allowed_roles;
 		TypedArray<LocationResource> possible_locations;
-		TypedArray<Dictionary> preconditions;
-		TypedArray<Dictionary> effects;
 		TypedArray<WFCEffectResource> required_effects;
 		TypedArray<WFCEffectResource> produced_effects;
 		TypedArray<WFCEffectResource> removed_effects;
@@ -55,12 +53,6 @@ namespace godot
 
 		void set_possible_locations(const TypedArray<LocationResource>& p_possible_locations);
 		TypedArray<LocationResource> get_possible_locations() const;
-
-		void set_preconditions(const TypedArray<Dictionary>& p_preconditions);
-		TypedArray<Dictionary> get_preconditions() const;
-
-		void set_effects(const TypedArray<Dictionary>& p_effects);
-		TypedArray<Dictionary> get_effects() const;
 
 		void set_required_effects(const TypedArray<WFCEffectResource>& p_required_effects);
 		TypedArray<WFCEffectResource> get_required_effects() const;

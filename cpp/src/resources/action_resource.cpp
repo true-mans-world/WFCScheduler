@@ -16,10 +16,6 @@ namespace godot
 		ClassDB::bind_method(D_METHOD("set_possible_locations", "possible_locations"),
 							 &ActionResource::set_possible_locations);
 		ClassDB::bind_method(D_METHOD("get_possible_locations"), &ActionResource::get_possible_locations);
-		ClassDB::bind_method(D_METHOD("set_preconditions", "preconditions"), &ActionResource::set_preconditions);
-		ClassDB::bind_method(D_METHOD("get_preconditions"), &ActionResource::get_preconditions);
-		ClassDB::bind_method(D_METHOD("set_effects", "effects"), &ActionResource::set_effects);
-		ClassDB::bind_method(D_METHOD("get_effects"), &ActionResource::get_effects);
 		ClassDB::bind_method(D_METHOD("set_required_effects", "required_effects"),
 							 &ActionResource::set_required_effects);
 		ClassDB::bind_method(D_METHOD("get_required_effects"), &ActionResource::get_required_effects);
@@ -45,10 +41,6 @@ namespace godot
 					 "set_allowed_roles", "get_allowed_roles");
 		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "possible_locations", PROPERTY_HINT_ARRAY_TYPE, "LocationResource"),
 					 "set_possible_locations", "get_possible_locations");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "preconditions", PROPERTY_HINT_ARRAY_TYPE, "Dictionary"),
-					 "set_preconditions", "get_preconditions");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "effects", PROPERTY_HINT_ARRAY_TYPE, "Dictionary"), "set_effects",
-					 "get_effects");
 		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "required_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
 					 "set_required_effects", "get_required_effects");
 		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "produced_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
@@ -107,26 +99,6 @@ namespace godot
 	TypedArray<LocationResource> ActionResource::get_possible_locations() const
 	{
 		return possible_locations;
-	}
-
-	void ActionResource::set_preconditions(const TypedArray<Dictionary>& p_preconditions)
-	{
-		preconditions = p_preconditions;
-	}
-
-	TypedArray<Dictionary> ActionResource::get_preconditions() const
-	{
-		return preconditions;
-	}
-
-	void ActionResource::set_effects(const TypedArray<Dictionary>& p_effects)
-	{
-		effects = p_effects;
-	}
-
-	TypedArray<Dictionary> ActionResource::get_effects() const
-	{
-		return effects;
 	}
 
 	void ActionResource::set_required_effects(const TypedArray<WFCEffectResource>& p_required_effects)

@@ -172,25 +172,182 @@ namespace godot
 		return effects;
 	}
 
-	HashSet<int64_t> WFCScheduler::calculate_effects_before(const WFCScheduleGrid& p_grid,
-															const TypedArray<NPCResource>& p_npcs, int p_npc_index,
-															int p_time_index) const
+	void WFCScheduler::initialize_effect_timelines(WFCScheduleGrid& p_grid,
+												   const TypedArray<NPCResource>& p_npcs) const
 	{
-		Ref<NPCResource> npc = p_npcs[p_npc_index];
-		HashSet<int64_t> effects = collect_initial_effects(npc);
-
-		for (int time_index = 0; time_index < p_time_index; time_index++)
+		for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
 		{
-			const WFCScheduleCell& cell = p_grid.get_cell(p_npc_index, time_index);
-			if (!cell.is_collapsed())
+			Ref<NPCResource> npc = p_npcs[npc_index];
+			const HashSet<int64_t> initial_effects = collect_initial_effects(npc);
+			for (int time_index = 0; time_index < p_grid.get_time_count(); time_index++)
 			{
-				break;
+				WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
+				cell.local_effects_before = initial_effects;
+				cell.local_effects_after.clear();
 			}
-
-			effects = apply_local_effects(effects, cell.collapsed_action);
 		}
 
-		return effects;
+		p_grid.initialize_global_effects(HashSet<int64_t>());
+	}
+
+	bool WFCScheduler::apply_predefined_actions(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs,
+												int p_total_slots) const
+	{
+		for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
+		{
+			Ref<NPCResource> npc = p_npcs[npc_index];
+			if (npc.is_null())
+			{
+				continue;
+			}
+
+			const TypedArray<PredefinedActionResource> predefined_actions = npc->get_predefined_actions();
+			for (int64_t predefined_index = 0; predefined_index < predefined_actions.size(); predefined_index++)
+			{
+				Ref<PredefinedActionResource> predefined_action = predefined_actions[predefined_index];
+				if (predefined_action.is_null() || predefined_action->get_action().is_null())
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: invalid predefined action at npc ",
+											npc_index);
+					return false;
+				}
+
+				const int start_time_slot = predefined_action->get_start_time_slot();
+				const int duration = predefined_action->get_duration();
+				if (start_time_slot < 0 || duration < 1)
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: invalid predefined action timing at npc ",
+											npc_index);
+					return false;
+				}
+
+				const int repeat_count =
+					predefined_action->get_repeat_daily() ? ((p_total_slots + SLOTS_PER_DAY - 1) / SLOTS_PER_DAY) : 1;
+				for (int repeat_index = 0; repeat_index < repeat_count; repeat_index++)
+				{
+					const int first_slot =
+						predefined_action->get_repeat_daily() ? repeat_index * SLOTS_PER_DAY + start_time_slot
+															  : start_time_slot;
+
+					for (int offset = 0; offset < duration; offset++)
+					{
+						const int time_index = first_slot + offset;
+						if (time_index < 0 || time_index >= p_total_slots)
+						{
+							continue;
+						}
+
+						WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
+						if (cell.is_collapsed())
+						{
+							const int64_t existing_action_id = get_resource_identifier(cell.collapsed_action);
+							const int64_t predefined_action_id = get_resource_identifier(predefined_action->get_action());
+							if (existing_action_id != predefined_action_id)
+							{
+								UtilityFunctions::print("WFC scheduler attempt failed: conflicting predefined actions at npc ",
+														npc_index, ", time slot ", time_index);
+								return false;
+							}
+
+							continue;
+						}
+
+						cell.collapse_to(predefined_action->get_action());
+						p_grid.mark_time_dirty(time_index);
+					}
+				}
+			}
+		}
+
+		for (int time_index = 0; time_index < p_grid.get_time_count(); time_index++)
+		{
+			bool has_collapsed_cell_at_time = false;
+			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
+			{
+				if (p_grid.get_cell(npc_index, time_index).is_collapsed())
+				{
+					has_collapsed_cell_at_time = true;
+					p_grid.propagate_effects_forward(npc_index, time_index);
+				}
+			}
+
+			if (has_collapsed_cell_at_time)
+			{
+				p_grid.propagate_global_effects_forward(time_index);
+			}
+		}
+
+		for (int time_index = p_grid.get_time_count() - 1; time_index >= 0; time_index--)
+		{
+			bool has_collapsed_cell_at_time = false;
+			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
+			{
+				if (p_grid.get_cell(npc_index, time_index).is_collapsed())
+				{
+					has_collapsed_cell_at_time = true;
+					p_grid.propagate_required_effects_backward(npc_index, time_index);
+				}
+			}
+
+			if (has_collapsed_cell_at_time)
+			{
+				p_grid.propagate_global_required_effects_backward(time_index);
+			}
+		}
+
+		return validate_collapsed_cells(p_grid, p_npcs);
+	}
+
+	bool WFCScheduler::validate_collapsed_cells(const WFCScheduleGrid& p_grid,
+											   const TypedArray<NPCResource>& p_npcs) const
+	{
+		for (int time_index = 0; time_index < p_grid.get_time_count(); time_index++)
+		{
+			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
+			{
+				const WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
+				if (!cell.is_collapsed())
+				{
+					continue;
+				}
+
+				Ref<NPCResource> npc = p_npcs[npc_index];
+				if (npc.is_null() || !action_allows_role(cell.collapsed_action, npc->get_role()))
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action role mismatch at npc ",
+											npc_index, ", time slot ", time_index);
+					return false;
+				}
+
+				if (!are_required_effects_satisfied(cell.collapsed_action, cell.local_effects_before,
+													p_grid.get_global_effects_before(time_index)))
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action prerequisites are not met at npc ",
+											npc_index, ", time slot ", time_index);
+					return false;
+				}
+
+				if (!are_future_required_effects_preserved(cell.collapsed_action, cell.local_effects_before,
+														   cell.local_effects_after, WFCEffectResource::NPC_LOCAL))
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
+											npc_index, ", time slot ", time_index);
+					return false;
+				}
+
+				if (!are_future_required_effects_preserved(cell.collapsed_action,
+														   p_grid.get_global_effects_before(time_index),
+														   p_grid.get_global_effects_after(time_index),
+														   WFCEffectResource::GLOBAL))
+				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future global prerequisites at npc ",
+											npc_index, ", time slot ", time_index);
+					return false;
+				}
+			}
+		}
+
+		return true;
 	}
 
 	Vector<WFCScheduleOption> WFCScheduler::generate_options_for_cell(const WFCScheduleGrid& p_grid,
@@ -206,8 +363,7 @@ namespace godot
 			return options;
 		}
 
-		const HashSet<int64_t> local_effects_before =
-			calculate_effects_before(p_grid, p_npcs, p_npc_index, p_time_index);
+		const WFCScheduleCell& cell = p_grid.get_cell(p_npc_index, p_time_index);
 		const int npc_role = npc->get_role();
 
 		for (int64_t action_index = 0; action_index < p_actions.size(); action_index++)
@@ -223,7 +379,21 @@ namespace godot
 				continue;
 			}
 
-			if (!are_required_effects_satisfied(action, local_effects_before, p_grid.global_effects))
+			if (!are_required_effects_satisfied(action, cell.local_effects_before,
+												p_grid.get_global_effects_before(p_time_index)))
+			{
+				continue;
+			}
+
+			if (!are_future_required_effects_preserved(action, cell.local_effects_before, cell.local_effects_after,
+													   WFCEffectResource::NPC_LOCAL))
+			{
+				continue;
+			}
+
+			if (!are_future_required_effects_preserved(action, p_grid.get_global_effects_before(p_time_index),
+													   p_grid.get_global_effects_after(p_time_index),
+													   WFCEffectResource::GLOBAL))
 			{
 				continue;
 			}
@@ -263,19 +433,19 @@ namespace godot
 			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
 			{
 				WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
-				cell.local_effects_before = calculate_effects_before(p_grid, p_npcs, npc_index, time_index);
 
 				if (cell.is_collapsed())
 				{
 					continue;
 				}
 
-				cell.possible_options = generate_options_for_cell(p_grid, p_npcs, p_actions, npc_index, time_index);
-				cell.possible_actions.clear();
-				for (int option_index = 0; option_index < cell.possible_options.size(); option_index++)
+				if (!cell.is_dirty)
 				{
-					cell.possible_actions.push_back(cell.possible_options[option_index].action);
+					continue;
 				}
+
+				cell.possible_options = generate_options_for_cell(p_grid, p_npcs, p_actions, npc_index, time_index);
+				cell.is_dirty = false;
 
 				if (cell.possible_options.is_empty())
 				{
@@ -293,6 +463,11 @@ namespace godot
 								   const TypedArray<ActionResource>& p_actions, int p_total_slots, int p_seed) const
 	{
 		p_grid.initialize(static_cast<int>(p_npcs.size()), p_total_slots);
+		initialize_effect_timelines(p_grid, p_npcs);
+		if (!apply_predefined_actions(p_grid, p_npcs, p_total_slots))
+		{
+			return false;
+		}
 
 		std::mt19937 rng(static_cast<uint32_t>(p_seed));
 
@@ -351,7 +526,11 @@ namespace godot
 			std::uniform_int_distribution<int> option_distribution(0, cell.possible_options.size() - 1);
 			const WFCScheduleOption selected_option = cell.possible_options[option_distribution(rng)];
 			cell.collapse_to_option(selected_option);
+			p_grid.mark_time_dirty(selected_time_index);
 			p_grid.propagate_effects_forward(selected_npc_index, selected_time_index);
+			p_grid.propagate_required_effects_backward(selected_npc_index, selected_time_index);
+			p_grid.propagate_global_effects_forward(selected_time_index);
+			p_grid.propagate_global_required_effects_backward(selected_time_index);
 		}
 	}
 
