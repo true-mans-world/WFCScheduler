@@ -1,7 +1,7 @@
 #pragma once
 
+#include "effect_resource.h"
 #include "location_resource.h"
-#include "wfc_effect_resource.h"
 
 #include <godot_cpp/classes/resource.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -34,9 +34,9 @@ namespace godot
 		ActionCategory category = CATEGORY_BIOLOGICAL;
 		TypedArray<int64_t> allowed_roles;
 		TypedArray<LocationResource> possible_locations;
-		TypedArray<WFCEffectResource> required_effects;
-		TypedArray<WFCEffectResource> produced_effects;
-		TypedArray<WFCEffectResource> removed_effects;
+		TypedArray<EffectResource> required_effects;
+		TypedArray<EffectResource> produced_effects;
+		TypedArray<EffectResource> removed_effects;
 
 	protected:
 		static void _bind_methods();
@@ -54,14 +54,14 @@ namespace godot
 		void set_possible_locations(const TypedArray<LocationResource>& p_possible_locations);
 		TypedArray<LocationResource> get_possible_locations() const;
 
-		void set_required_effects(const TypedArray<WFCEffectResource>& p_required_effects);
-		TypedArray<WFCEffectResource> get_required_effects() const;
+		void set_required_effects(const TypedArray<EffectResource>& p_required_effects);
+		TypedArray<EffectResource> get_required_effects() const;
 
-		void set_produced_effects(const TypedArray<WFCEffectResource>& p_produced_effects);
-		TypedArray<WFCEffectResource> get_produced_effects() const;
+		void set_produced_effects(const TypedArray<EffectResource>& p_produced_effects);
+		TypedArray<EffectResource> get_produced_effects() const;
 
-		void set_removed_effects(const TypedArray<WFCEffectResource>& p_removed_effects);
-		TypedArray<WFCEffectResource> get_removed_effects() const;
+		void set_removed_effects(const TypedArray<EffectResource>& p_removed_effects);
+		TypedArray<EffectResource> get_removed_effects() const;
 	};
 
 } // namespace godot

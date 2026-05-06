@@ -10,7 +10,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/typed_array.hpp>
 
-#include "wfc_effect_resource.h"
+#include "effect_resource.h"
 
 namespace godot
 {
@@ -47,18 +47,18 @@ namespace godot
 	public:
 		enum NPCRole
 		{
-			ROLE_HERBALIST = 0,
-			ROLE_BLACKSMITH = 1,
-			ROLE_GUARD = 2,
-			ROLE_STUDENT_MAGE = 3,
-			ROLE_MERCHANT = 4,
+			ROLE_GUARD = 0,
+			ROLE_MERCHANT = 1,
+			ROLE_COOK = 2,
+			ROLE_HEALER = 3,
+			ROLE_VILLAGER = 4,
 		};
 
 	private:
 		String display_name = "";
-		NPCRole role = ROLE_HERBALIST;
+		NPCRole role = ROLE_GUARD;
 		Ref<LocationResource> home_location;
-		TypedArray<WFCEffectResource> current_effects;
+		TypedArray<EffectResource> current_effects;
 		TypedArray<PredefinedActionResource> predefined_actions;
 
 	protected:
@@ -74,8 +74,8 @@ namespace godot
 		void set_home_location(const Ref<LocationResource>& p_home_location);
 		Ref<LocationResource> get_home_location() const;
 
-		void set_current_effects(const TypedArray<WFCEffectResource>& p_current_effects);
-		TypedArray<WFCEffectResource> get_current_effects() const;
+		void set_current_effects(const TypedArray<EffectResource>& p_current_effects);
+		TypedArray<EffectResource> get_current_effects() const;
 
 		void set_predefined_actions(const TypedArray<PredefinedActionResource>& p_predefined_actions);
 		TypedArray<PredefinedActionResource> get_predefined_actions() const;

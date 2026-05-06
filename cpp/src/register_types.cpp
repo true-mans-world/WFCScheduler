@@ -5,9 +5,9 @@
 #include <godot_cpp/godot.hpp>
 
 #include "resources/action_resource.h"
+#include "resources/effect_resource.h"
 #include "resources/location_resource.h"
 #include "resources/npc_resource.h"
-#include "resources/wfc_effect_resource.h"
 #include "scheduler/wfc_scheduler.h"
 #include "wfc_database.h"
 
@@ -24,7 +24,7 @@ void initialize_example_module(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(NPCResource);
 	GDREGISTER_CLASS(ActionResource);
 	GDREGISTER_CLASS(LocationResource);
-	GDREGISTER_CLASS(WFCEffectResource);
+	GDREGISTER_CLASS(EffectResource);
 	GDREGISTER_CLASS(WFCDatabase);
 	GDREGISTER_CLASS(WFCScheduledAction);
 	GDREGISTER_CLASS(WFCSchedule);

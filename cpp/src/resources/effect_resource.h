@@ -7,8 +7,8 @@
 namespace godot
 {
 
-	class WFCEffectResource : public Resource {
-		GDCLASS(WFCEffectResource, Resource);
+	class EffectResource : public Resource {
+		GDCLASS(EffectResource, Resource);
 
 	public:
 		enum EffectScope
@@ -34,4 +34,4 @@ namespace godot
 
 } // namespace godot
 
-VARIANT_ENUM_CAST(godot::WFCEffectResource::EffectScope);
+VARIANT_ENUM_CAST(godot::EffectResource::EffectScope);

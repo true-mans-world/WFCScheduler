@@ -101,32 +101,32 @@ namespace godot
 		return possible_locations;
 	}
 
-	void ActionResource::set_required_effects(const TypedArray<WFCEffectResource>& p_required_effects)
+	void ActionResource::set_required_effects(const TypedArray<EffectResource>& p_required_effects)
 	{
 		required_effects = p_required_effects;
 	}
 
-	TypedArray<WFCEffectResource> ActionResource::get_required_effects() const
+	TypedArray<EffectResource> ActionResource::get_required_effects() const
 	{
 		return required_effects;
 	}
 
-	void ActionResource::set_produced_effects(const TypedArray<WFCEffectResource>& p_produced_effects)
+	void ActionResource::set_produced_effects(const TypedArray<EffectResource>& p_produced_effects)
 	{
 		produced_effects = p_produced_effects;
 	}
 
-	TypedArray<WFCEffectResource> ActionResource::get_produced_effects() const
+	TypedArray<EffectResource> ActionResource::get_produced_effects() const
 	{
 		return produced_effects;
 	}
 
-	void ActionResource::set_removed_effects(const TypedArray<WFCEffectResource>& p_removed_effects)
+	void ActionResource::set_removed_effects(const TypedArray<EffectResource>& p_removed_effects)
 	{
 		removed_effects = p_removed_effects;
 	}
 
-	TypedArray<WFCEffectResource> ActionResource::get_removed_effects() const
+	TypedArray<EffectResource> ActionResource::get_removed_effects() const
 	{
 		return removed_effects;
 	}

@@ -162,7 +162,7 @@ namespace godot
 		return p_resource.is_valid() ? p_resource->get_display_name() : String();
 	}
 
-	String WFCDatabase::get_resource_index_name(const Ref<WFCEffectResource>& p_resource) const
+	String WFCDatabase::get_resource_index_name(const Ref<EffectResource>& p_resource) const
 	{
 		return p_resource.is_valid() ? p_resource->get_effect_name() : String();
 	}
@@ -220,7 +220,7 @@ namespace godot
 	int WFCDatabase::load_effects_from_folder(const String& p_folder_path)
 	{
 		clear_effects();
-		return load_resources_from_folder<WFCEffectResource>(p_folder_path, effects_by_id, effects_by_name);
+		return load_resources_from_folder<EffectResource>(p_folder_path, effects_by_id, effects_by_name);
 	}
 
 	int WFCDatabase::load_from_folders(const String& p_actions_folder, const String& p_npcs_folder,
@@ -304,27 +304,27 @@ namespace godot
 		return locations_by_name[p_name];
 	}
 
-	Ref<WFCEffectResource> WFCDatabase::get_effect_by_id(int64_t p_id) const
+	Ref<EffectResource> WFCDatabase::get_effect_by_id(int64_t p_id) const
 	{
 		if (!effects_by_id.has(p_id))
 		{
-			return Ref<WFCEffectResource>();
+			return Ref<EffectResource>();
 		}
 
 		return effects_by_id[p_id];
 	}
 
-	Ref<WFCEffectResource> WFCDatabase::get_effect_by_name(const String& p_name) const
+	Ref<EffectResource> WFCDatabase::get_effect_by_name(const String& p_name) const
 	{
 		if (!effects_by_name.has(p_name))
 		{
-			return Ref<WFCEffectResource>();
+			return Ref<EffectResource>();
 		}
 
 		return effects_by_name[p_name];
 	}
 
-	int64_t WFCDatabase::get_effect_id(const Ref<WFCEffectResource>& p_effect) const
+	int64_t WFCDatabase::get_effect_id(const Ref<EffectResource>& p_effect) const
 	{
 		if (p_effect.is_null() || p_effect->get_path().is_empty())
 		{
@@ -397,22 +397,22 @@ namespace godot
 		return locations_by_name;
 	}
 
-	void WFCDatabase::set_effects_by_id(const TypedDictionary<int64_t, WFCEffectResource>& p_effects_by_id)
+	void WFCDatabase::set_effects_by_id(const TypedDictionary<int64_t, EffectResource>& p_effects_by_id)
 	{
 		effects_by_id = p_effects_by_id;
 	}
 
-	TypedDictionary<int64_t, WFCEffectResource> WFCDatabase::get_effects_by_id() const
+	TypedDictionary<int64_t, EffectResource> WFCDatabase::get_effects_by_id() const
 	{
 		return effects_by_id;
 	}
 
-	void WFCDatabase::set_effects_by_name(const TypedDictionary<String, WFCEffectResource>& p_effects_by_name)
+	void WFCDatabase::set_effects_by_name(const TypedDictionary<String, EffectResource>& p_effects_by_name)
 	{
 		effects_by_name = p_effects_by_name;
 	}
 
-	TypedDictionary<String, WFCEffectResource> WFCDatabase::get_effects_by_name() const
+	TypedDictionary<String, EffectResource> WFCDatabase::get_effects_by_name() const
 	{
 		return effects_by_name;
 	}

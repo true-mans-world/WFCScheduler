@@ -77,11 +77,11 @@ namespace godot
 							 &NPCResource::set_predefined_actions);
 		ClassDB::bind_method(D_METHOD("get_predefined_actions"), &NPCResource::get_predefined_actions);
 
-		BIND_ENUM_CONSTANT(ROLE_HERBALIST);
-		BIND_ENUM_CONSTANT(ROLE_BLACKSMITH);
 		BIND_ENUM_CONSTANT(ROLE_GUARD);
-		BIND_ENUM_CONSTANT(ROLE_STUDENT_MAGE);
 		BIND_ENUM_CONSTANT(ROLE_MERCHANT);
+		BIND_ENUM_CONSTANT(ROLE_COOK);
+		BIND_ENUM_CONSTANT(ROLE_HEALER);
+		BIND_ENUM_CONSTANT(ROLE_VILLAGER);
 
 		ADD_PROPERTY(PropertyInfo(Variant::STRING, "display_name"), "set_display_name", "get_display_name");
 		ADD_PROPERTY(
@@ -108,15 +108,15 @@ namespace godot
 
 	void NPCResource::set_role(int p_role)
 	{
-		if (p_role < ROLE_HERBALIST)
+		if (p_role < ROLE_GUARD)
 		{
-			role = ROLE_HERBALIST;
+			role = ROLE_GUARD;
 			return;
 		}
 
-		if (p_role > ROLE_MERCHANT)
+		if (p_role > ROLE_VILLAGER)
 		{
-			role = ROLE_MERCHANT;
+			role = ROLE_VILLAGER;
 			return;
 		}
 
@@ -138,12 +138,12 @@ namespace godot
 		return home_location;
 	}
 
-	void NPCResource::set_current_effects(const TypedArray<WFCEffectResource>& p_current_effects)
+	void NPCResource::set_current_effects(const TypedArray<EffectResource>& p_current_effects)
 	{
 		current_effects = p_current_effects;
 	}
 
-	TypedArray<WFCEffectResource> NPCResource::get_current_effects() const
+	TypedArray<EffectResource> NPCResource::get_current_effects() const
 	{
 		return current_effects;
 	}

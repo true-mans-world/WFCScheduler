@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../resources/action_resource.h"
+#include "../resources/effect_resource.h"
 #include "../resources/location_resource.h"
-#include "../resources/wfc_effect_resource.h"
 
 #include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/templates/hash_set.hpp>
@@ -13,7 +13,7 @@
 namespace godot
 {
 
-	int64_t get_effect_id(const Ref<WFCEffectResource>& p_effect);
+	int64_t get_effect_id(const Ref<EffectResource>& p_effect);
 
 	bool are_required_effects_satisfied(Ref<ActionResource> p_action, const HashSet<int64_t>& p_local_effects,
 										const HashSet<int64_t>& p_global_effects);
@@ -25,7 +25,7 @@ namespace godot
 	bool are_future_required_effects_preserved(Ref<ActionResource> p_action,
 											   const HashSet<int64_t>& p_effects_before,
 											   const HashSet<int64_t>& p_required_effects_after,
-											   WFCEffectResource::EffectScope p_scope);
+											   EffectResource::EffectScope p_scope);
 
 	struct WFCScheduleOption
 	{

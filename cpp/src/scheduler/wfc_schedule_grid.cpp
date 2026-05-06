@@ -27,7 +27,7 @@ namespace godot
 		}
 
 		HashSet<int64_t> collect_required_effects(Ref<ActionResource> p_action,
-												  WFCEffectResource::EffectScope p_scope)
+												  EffectResource::EffectScope p_scope)
 		{
 			HashSet<int64_t> effects;
 			if (p_action.is_null())
@@ -35,10 +35,10 @@ namespace godot
 				return effects;
 			}
 
-			const TypedArray<WFCEffectResource> required_effects = p_action->get_required_effects();
+			const TypedArray<EffectResource> required_effects = p_action->get_required_effects();
 			for (int64_t i = 0; i < required_effects.size(); i++)
 			{
-				Ref<WFCEffectResource> effect = required_effects[i];
+				Ref<EffectResource> effect = required_effects[i];
 				if (effect.is_null() || effect->get_scope() != p_scope)
 				{
 					continue;
@@ -55,7 +55,7 @@ namespace godot
 		}
 
 		HashSet<int64_t> apply_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action,
-									   WFCEffectResource::EffectScope p_scope)
+									   EffectResource::EffectScope p_scope)
 		{
 			HashSet<int64_t> after = p_before;
 			if (p_action.is_null())
@@ -63,10 +63,10 @@ namespace godot
 				return after;
 			}
 
-			const TypedArray<WFCEffectResource> removed_effects = p_action->get_removed_effects();
+			const TypedArray<EffectResource> removed_effects = p_action->get_removed_effects();
 			for (int64_t i = 0; i < removed_effects.size(); i++)
 			{
-				Ref<WFCEffectResource> effect = removed_effects[i];
+				Ref<EffectResource> effect = removed_effects[i];
 				if (effect.is_null() || effect->get_scope() != p_scope)
 				{
 					continue;
@@ -79,10 +79,10 @@ namespace godot
 				}
 			}
 
-			const TypedArray<WFCEffectResource> produced_effects = p_action->get_produced_effects();
+			const TypedArray<EffectResource> produced_effects = p_action->get_produced_effects();
 			for (int64_t i = 0; i < produced_effects.size(); i++)
 			{
-				Ref<WFCEffectResource> effect = produced_effects[i];
+				Ref<EffectResource> effect = produced_effects[i];
 				if (effect.is_null() || effect->get_scope() != p_scope)
 				{
 					continue;
@@ -99,7 +99,7 @@ namespace godot
 		}
 	} // namespace
 
-	int64_t get_effect_id(const Ref<WFCEffectResource>& p_effect)
+	int64_t get_effect_id(const Ref<EffectResource>& p_effect)
 	{
 		if (p_effect.is_null())
 		{
@@ -126,10 +126,10 @@ namespace godot
 			return false;
 		}
 
-		const TypedArray<WFCEffectResource> required_effects = p_action->get_required_effects();
+		const TypedArray<EffectResource> required_effects = p_action->get_required_effects();
 		for (int64_t i = 0; i < required_effects.size(); i++)
 		{
-			Ref<WFCEffectResource> effect = required_effects[i];
+			Ref<EffectResource> effect = required_effects[i];
 			if (effect.is_null())
 			{
 				continue;
@@ -141,12 +141,12 @@ namespace godot
 				return false;
 			}
 
-			if (effect->get_scope() == WFCEffectResource::NPC_LOCAL && !p_local_effects.has(effect_id))
+			if (effect->get_scope() == EffectResource::NPC_LOCAL && !p_local_effects.has(effect_id))
 			{
 				return false;
 			}
 
-			if (effect->get_scope() == WFCEffectResource::GLOBAL && !p_global_effects.has(effect_id))
+			if (effect->get_scope() == EffectResource::GLOBAL && !p_global_effects.has(effect_id))
 			{
 				return false;
 			}
@@ -157,28 +157,28 @@ namespace godot
 
 	HashSet<int64_t> collect_required_local_effects(Ref<ActionResource> p_action)
 	{
-		return collect_required_effects(p_action, WFCEffectResource::NPC_LOCAL);
+		return collect_required_effects(p_action, EffectResource::NPC_LOCAL);
 	}
 
 	HashSet<int64_t> collect_required_global_effects(Ref<ActionResource> p_action)
 	{
-		return collect_required_effects(p_action, WFCEffectResource::GLOBAL);
+		return collect_required_effects(p_action, EffectResource::GLOBAL);
 	}
 
 	HashSet<int64_t> apply_local_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action)
 	{
-		return apply_effects(p_before, p_action, WFCEffectResource::NPC_LOCAL);
+		return apply_effects(p_before, p_action, EffectResource::NPC_LOCAL);
 	}
 
 	HashSet<int64_t> apply_global_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action)
 	{
-		return apply_effects(p_before, p_action, WFCEffectResource::GLOBAL);
+		return apply_effects(p_before, p_action, EffectResource::GLOBAL);
 	}
 
 	bool are_future_required_effects_preserved(Ref<ActionResource> p_action,
 											   const HashSet<int64_t>& p_effects_before,
 											   const HashSet<int64_t>& p_required_effects_after,
-											   WFCEffectResource::EffectScope p_scope)
+											   EffectResource::EffectScope p_scope)
 	{
 		const HashSet<int64_t> resulting_effects = apply_effects(p_effects_before, p_action, p_scope);
 		for (const int64_t& effect_id : p_required_effects_after)

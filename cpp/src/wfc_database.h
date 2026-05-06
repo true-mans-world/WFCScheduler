@@ -1,9 +1,9 @@
 #pragma once
 
 #include "resources/action_resource.h"
+#include "resources/effect_resource.h"
 #include "resources/location_resource.h"
 #include "resources/npc_resource.h"
-#include "resources/wfc_effect_resource.h"
 
 #include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -30,8 +30,8 @@ namespace godot
 		TypedDictionary<int64_t, LocationResource> locations_by_id;
 		TypedDictionary<String, LocationResource> locations_by_name;
 
-		TypedDictionary<int64_t, WFCEffectResource> effects_by_id;
-		TypedDictionary<String, WFCEffectResource> effects_by_name;
+		TypedDictionary<int64_t, EffectResource> effects_by_id;
+		TypedDictionary<String, EffectResource> effects_by_name;
 
 		template <typename T>
 		int load_resources_from_folder(const String& p_folder_path, TypedDictionary<int64_t, T>& p_by_id,
@@ -44,7 +44,7 @@ namespace godot
 		String get_resource_index_name(const Ref<ActionResource>& p_resource) const;
 		String get_resource_index_name(const Ref<NPCResource>& p_resource) const;
 		String get_resource_index_name(const Ref<LocationResource>& p_resource) const;
-		String get_resource_index_name(const Ref<WFCEffectResource>& p_resource) const;
+		String get_resource_index_name(const Ref<EffectResource>& p_resource) const;
 
 	protected:
 		static void _bind_methods();
@@ -74,9 +74,9 @@ namespace godot
 		Ref<LocationResource> get_location_by_id(int64_t p_id) const;
 		Ref<LocationResource> get_location_by_name(const String& p_name) const;
 
-		Ref<WFCEffectResource> get_effect_by_id(int64_t p_id) const;
-		Ref<WFCEffectResource> get_effect_by_name(const String& p_name) const;
-		int64_t get_effect_id(const Ref<WFCEffectResource>& p_effect) const;
+		Ref<EffectResource> get_effect_by_id(int64_t p_id) const;
+		Ref<EffectResource> get_effect_by_name(const String& p_name) const;
+		int64_t get_effect_id(const Ref<EffectResource>& p_effect) const;
 
 		void set_actions_by_id(const TypedDictionary<int64_t, ActionResource>& p_actions_by_id);
 		TypedDictionary<int64_t, ActionResource> get_actions_by_id() const;
@@ -96,11 +96,11 @@ namespace godot
 		void set_locations_by_name(const TypedDictionary<String, LocationResource>& p_locations_by_name);
 		TypedDictionary<String, LocationResource> get_locations_by_name() const;
 
-		void set_effects_by_id(const TypedDictionary<int64_t, WFCEffectResource>& p_effects_by_id);
-		TypedDictionary<int64_t, WFCEffectResource> get_effects_by_id() const;
+		void set_effects_by_id(const TypedDictionary<int64_t, EffectResource>& p_effects_by_id);
+		TypedDictionary<int64_t, EffectResource> get_effects_by_id() const;
 
-		void set_effects_by_name(const TypedDictionary<String, WFCEffectResource>& p_effects_by_name);
-		TypedDictionary<String, WFCEffectResource> get_effects_by_name() const;
+		void set_effects_by_name(const TypedDictionary<String, EffectResource>& p_effects_by_name);
+		TypedDictionary<String, EffectResource> get_effects_by_name() const;
 	};
 
 } // namespace godot

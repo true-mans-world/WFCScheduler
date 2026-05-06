@@ -153,11 +153,11 @@ namespace godot
 			return effects;
 		}
 
-		const TypedArray<WFCEffectResource> current_effects = p_npc->get_current_effects();
+		const TypedArray<EffectResource> current_effects = p_npc->get_current_effects();
 		for (int64_t i = 0; i < current_effects.size(); i++)
 		{
-			Ref<WFCEffectResource> effect = current_effects[i];
-			if (effect.is_null() || effect->get_scope() != WFCEffectResource::NPC_LOCAL)
+			Ref<EffectResource> effect = current_effects[i];
+			if (effect.is_null() || effect->get_scope() != EffectResource::NPC_LOCAL)
 			{
 				continue;
 			}
@@ -328,7 +328,7 @@ namespace godot
 				}
 
 				if (!are_future_required_effects_preserved(cell.collapsed_action, cell.local_effects_before,
-														   cell.local_effects_after, WFCEffectResource::NPC_LOCAL))
+														   cell.local_effects_after, EffectResource::NPC_LOCAL))
 				{
 					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
 											npc_index, ", time slot ", time_index);
@@ -338,7 +338,7 @@ namespace godot
 				if (!are_future_required_effects_preserved(cell.collapsed_action,
 														   p_grid.get_global_effects_before(time_index),
 														   p_grid.get_global_effects_after(time_index),
-														   WFCEffectResource::GLOBAL))
+														   EffectResource::GLOBAL))
 				{
 					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future global prerequisites at npc ",
 											npc_index, ", time slot ", time_index);
@@ -386,14 +386,14 @@ namespace godot
 			}
 
 			if (!are_future_required_effects_preserved(action, cell.local_effects_before, cell.local_effects_after,
-													   WFCEffectResource::NPC_LOCAL))
+													   EffectResource::NPC_LOCAL))
 			{
 				continue;
 			}
 
 			if (!are_future_required_effects_preserved(action, p_grid.get_global_effects_before(p_time_index),
 													   p_grid.get_global_effects_after(p_time_index),
-													   WFCEffectResource::GLOBAL))
+													   EffectResource::GLOBAL))
 			{
 				continue;
 			}
