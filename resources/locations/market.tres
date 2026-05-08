@@ -1,0 +1,5 @@
+[gd_resource type="LocationResource" format=3 uid="uid://bjw68uu38ecrm"]
+
+[resource]
+display_name = "Market"
+max_people = 4

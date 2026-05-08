@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dq4w7xlaju5nc"]
+
+[ext_resource type="LocationResource" uid="uid://bswc87ehuo3hq" path="res://resources/locations/town_square.tres" id="1_o51mx"]
+[ext_resource type="EffectResource" uid="uid://d1r2ls8vc6h6v" path="res://resources/effects/festival_active.tres" id="2_a8186"]
+[ext_resource type="EffectResource" uid="uid://s64qkakpbeh6" path="res://resources/effects/socialized.tres" id="3_if365"]
+[ext_resource type="EffectResource" uid="uid://bgx4di15y8a1" path="res://resources/effects/town_safe.tres" id="4_xmhjf"]
+[ext_resource type="EffectResource" uid="uid://kxra0qov7go6" path="res://resources/effects/meal_available.tres" id="5_gsf5j"]
+
+[resource]
+display_name = "Start Festival"
+allowed_roles = Array[int]([4, 1])
+possible_locations = Array[LocationResource]([ExtResource("1_o51mx")])
+required_effects = Array[EffectResource]([ExtResource("4_xmhjf"), ExtResource("5_gsf5j")])
+produced_effects = Array[EffectResource]([ExtResource("2_a8186"), ExtResource("3_if365")])

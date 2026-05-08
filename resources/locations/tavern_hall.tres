@@ -1,0 +1,5 @@
+[gd_resource type="LocationResource" format=3 uid="uid://c0ome64wue8ex"]
+
+[resource]
+display_name = "Tavern Hall"
+max_people = 6

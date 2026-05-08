@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://b4odwbo4ifnco"]
+
+[ext_resource type="LocationResource" uid="uid://xq180pukfjyg" path="res://resources/locations/tavern_kitchen.tres" id="1_01i1v"]
+[ext_resource type="EffectResource" uid="uid://dp8ajllf7srdo" path="res://resources/effects/kitchen_prepared.tres" id="2_lw2f4"]
+[ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="3_k5gdq"]
+[ext_resource type="EffectResource" uid="uid://ca54qnw0d5k12" path="res://resources/effects/tavern_supplied.tres" id="4_ly0t0"]
+
+[resource]
+display_name = "Prepare Kitchen"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_01i1v")])
+required_effects = Array[EffectResource]([ExtResource("3_k5gdq"), ExtResource("4_ly0t0")])
+produced_effects = Array[EffectResource]([ExtResource("2_lw2f4")])

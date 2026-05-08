@@ -1,0 +1,15 @@
+[gd_resource type="ActionResource" format=3 uid="uid://do4tt6eivd5f0"]
+
+[ext_resource type="LocationResource" uid="uid://bswc87ehuo3hq" path="res://resources/locations/town_square.tres" id="1_h7n3h"]
+[ext_resource type="EffectResource" uid="uid://bp66q811gqe4q" path="res://resources/effects/relaxed.tres" id="1_hmvh4"]
+[ext_resource type="LocationResource" uid="uid://c0ome64wue8ex" path="res://resources/locations/tavern_hall.tres" id="2_8opb5"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="2_522sw"]
+[ext_resource type="LocationResource" uid="uid://bjw68uu38ecrm" path="res://resources/locations/market.tres" id="3_foe81"]
+
+[resource]
+display_name = "Take Break"
+allowed_roles = Array[int]([0, 1, 2, 3, 4])
+possible_locations = Array[LocationResource]([ExtResource("1_h7n3h"), ExtResource("2_8opb5"), ExtResource("3_foe81")])
+required_effects = Array[EffectResource]([ExtResource("2_522sw")])
+produced_effects = Array[EffectResource]([ExtResource("1_hmvh4")])
+removed_effects = Array[EffectResource]([ExtResource("2_522sw")])

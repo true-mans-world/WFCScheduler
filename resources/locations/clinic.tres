@@ -1,0 +1,5 @@
+[gd_resource type="LocationResource" format=3 uid="uid://bmqb1he7ask0p"]
+
+[resource]
+display_name = "Clinic"
+max_people = 3

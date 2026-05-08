@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cusclpxdv7ohu"]
+
+[ext_resource type="LocationResource" uid="uid://d0dke3i2aokqy" path="res://resources/locations/guard_post.tres" id="1_isx85"]
+[ext_resource type="EffectResource" uid="uid://b56phhuw36csb" path="res://resources/effects/on_duty.tres" id="2_no3ly"]
+[ext_resource type="EffectResource" uid="uid://cbqxm13xeryey" path="res://resources/effects/guard_post_staffed.tres" id="3_cwa4u"]
+[ext_resource type="EffectResource" uid="uid://dwcc0sbflep7p" path="res://resources/effects/off_duty.tres" id="4_i3ncw"]
+
+[resource]
+display_name = "Start Guard Shift"
+allowed_roles = Array[int]([0])
+possible_locations = Array[LocationResource]([ExtResource("1_isx85")])
+produced_effects = Array[EffectResource]([ExtResource("2_no3ly"), ExtResource("3_cwa4u")])
+removed_effects = Array[EffectResource]([ExtResource("4_i3ncw")])

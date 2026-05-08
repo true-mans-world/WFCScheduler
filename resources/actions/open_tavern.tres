@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cqiucsikls6uw"]
+
+[ext_resource type="LocationResource" uid="uid://c0ome64wue8ex" path="res://resources/locations/tavern_hall.tres" id="1_q4p6o"]
+[ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="2_73op7"]
+
+[resource]
+display_name = "Open Tavern"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_q4p6o")])
+produced_effects = Array[EffectResource]([ExtResource("2_73op7")])

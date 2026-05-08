@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://5hrq3ej0nero"]
+
+[resource]
+effect_name = "market_close"
+scope = 1

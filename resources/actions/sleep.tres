@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bdybw6x7l8xt0"]
+
+[ext_resource type="LocationResource" uid="uid://4vmmwnqrf6mt" path="res://resources/locations/homes.tres" id="1_lttci"]
+[ext_resource type="LocationResource" uid="uid://bo4bjqjh6oey3" path="res://resources/locations/barracks.tres" id="2_5t21n"]
+[ext_resource type="EffectResource" uid="uid://dog1e6gikecfp" path="res://resources/effects/rested.tres" id="3_5f1js"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="4_tod8e"]
+
+[resource]
+display_name = "Sleep"
+allowed_roles = Array[int]([0, 1, 2, 3, 4])
+possible_locations = Array[LocationResource]([ExtResource("1_lttci"), ExtResource("2_5t21n")])
+produced_effects = Array[EffectResource]([ExtResource("3_5f1js")])
+removed_effects = Array[EffectResource]([ExtResource("4_tod8e")])

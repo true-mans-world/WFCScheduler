@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://d1r2ls8vc6h6v"]
+
+[resource]
+effect_name = "festival_active"
+scope = 1

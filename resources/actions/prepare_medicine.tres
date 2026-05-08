@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://e4yc4vf3t4tw"]
+
+[ext_resource type="LocationResource" uid="uid://bmqb1he7ask0p" path="res://resources/locations/clinic.tres" id="1_uwsxx"]
+[ext_resource type="EffectResource" uid="uid://cn27cvh8p4wl0" path="res://resources/effects/has_medicine.tres" id="2_bednl"]
+[ext_resource type="EffectResource" uid="uid://dje8vv5bmsxxy" path="res://resources/effects/medicine_stocked.tres" id="3_iiwpl"]
+[ext_resource type="EffectResource" uid="uid://c5we5qehpy2bo" path="res://resources/effects/clinic_open.tres" id="4_u37fc"]
+
+[resource]
+display_name = "Prepare Medicine"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_uwsxx")])
+required_effects = Array[EffectResource]([ExtResource("4_u37fc")])
+produced_effects = Array[EffectResource]([ExtResource("2_bednl"), ExtResource("3_iiwpl")])

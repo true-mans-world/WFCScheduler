@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://c5we5qehpy2bo"]
+
+[resource]
+effect_name = "clinic_open"
+scope = 1

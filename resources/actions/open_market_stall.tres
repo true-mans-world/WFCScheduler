@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dd661mbdwwu8o"]
+
+[ext_resource type="LocationResource" uid="uid://bjw68uu38ecrm" path="res://resources/locations/market.tres" id="1_pnmwx"]
+[ext_resource type="EffectResource" uid="uid://1lkm7bqt6cuk" path="res://resources/effects/market_open.tres" id="2_eca1g"]
+[ext_resource type="EffectResource" uid="uid://5hrq3ej0nero" path="res://resources/effects/market_close.tres" id="3_eca1g"]
+
+[resource]
+display_name = "Open Market Stall"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_pnmwx")])
+required_effects = Array[EffectResource]([ExtResource("3_eca1g")])
+produced_effects = Array[EffectResource]([ExtResource("2_eca1g")])
+removed_effects = Array[EffectResource]([ExtResource("3_eca1g")])

@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://cbqxm13xeryey"]
+
+[resource]
+effect_name = "guard_post_staffed"
+scope = 1

@@ -1,0 +1,21 @@
+[gd_resource type="NPCResource" format=3 uid="uid://beymkmpusr4l4"]
+
+[ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="1_poi1b"]
+[ext_resource type="EffectResource" uid="uid://jtyvfy1fxpiw" path="res://resources/effects/injured.tres" id="2_23nlu"]
+[ext_resource type="ActionResource" uid="uid://cifc48wyl2i6k" path="res://resources/actions/receive_treatment.tres" id="3_j5ruf"]
+[ext_resource type="ActionResource" uid="uid://dq4w7xlaju5nc" path="res://resources/actions/start_festival.tres" id="4_x3kgd"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_mjcl7"]
+action = ExtResource("3_j5ruf")
+start_time_slot = 10
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_23nlu"]
+action = ExtResource("4_x3kgd")
+start_time_slot = 17
+repeat_daily = true
+
+[resource]
+display_name = "Ivo"
+role = 4
+current_effects = Array[EffectResource]([ExtResource("1_poi1b"), ExtResource("2_23nlu")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_mjcl7"), SubResource("PredefinedActionResource_23nlu")])

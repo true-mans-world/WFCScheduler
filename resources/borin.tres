@@ -1,0 +1,28 @@
+[gd_resource type="NPCResource" format=3 uid="uid://ca4lgu5e6kvjn"]
+
+[ext_resource type="EffectResource" uid="uid://dwcc0sbflep7p" path="res://resources/effects/off_duty.tres" id="1_g2diy"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="2_5hvry"]
+[ext_resource type="ActionResource" uid="uid://cusclpxdv7ohu" path="res://resources/actions/start_guard_shift.tres" id="3_d5int"]
+[ext_resource type="ActionResource" uid="uid://duu87yuimsv1a" path="res://resources/actions/patrol_streets.tres" id="4_rd5ty"]
+[ext_resource type="ActionResource" uid="uid://bydion1hbxk4v" path="res://resources/actions/submit_patrol_report.tres" id="5_nixt2"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8soa4"]
+action = ExtResource("3_d5int")
+start_time_slot = 8
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_5hvry"]
+action = ExtResource("4_rd5ty")
+start_time_slot = 9
+duration = 3
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_d5int"]
+action = ExtResource("5_nixt2")
+start_time_slot = 12
+repeat_daily = true
+
+[resource]
+display_name = "Borin"
+current_effects = Array[EffectResource]([ExtResource("1_g2diy"), ExtResource("2_5hvry")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_8soa4"), SubResource("PredefinedActionResource_5hvry"), SubResource("PredefinedActionResource_d5int")])

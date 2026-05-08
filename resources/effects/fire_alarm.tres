@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://40trw7hl7vgc"]
+
+[resource]
+effect_name = "fire_alarm"
+scope = 1

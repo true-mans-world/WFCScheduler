@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dwe34ddu20u05"]
+
+[ext_resource type="LocationResource" uid="uid://xq180pukfjyg" path="res://resources/locations/tavern_kitchen.tres" id="1_04a31"]
+[ext_resource type="EffectResource" uid="uid://ca54qnw0d5k12" path="res://resources/effects/tavern_supplied.tres" id="2_8fqe8"]
+[ext_resource type="EffectResource" uid="uid://c4ms6n6gb2mqj" path="res://resources/effects/has_food_crate.tres" id="3_m2cs0"]
+
+[resource]
+display_name = "Supply Tavern"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_04a31")])
+required_effects = Array[EffectResource]([ExtResource("3_m2cs0")])
+produced_effects = Array[EffectResource]([ExtResource("2_8fqe8")])
+removed_effects = Array[EffectResource]([ExtResource("3_m2cs0")])

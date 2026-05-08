@@ -1,0 +1,16 @@
+[gd_resource type="ActionResource" format=3 uid="uid://chtmw35w04dlt"]
+
+[ext_resource type="LocationResource" uid="uid://c0ome64wue8ex" path="res://resources/locations/tavern_hall.tres" id="1_1c6jv"]
+[ext_resource type="LocationResource" uid="uid://4vmmwnqrf6mt" path="res://resources/locations/homes.tres" id="2_3qc2m"]
+[ext_resource type="LocationResource" uid="uid://bo4bjqjh6oey3" path="res://resources/locations/barracks.tres" id="3_xofsq"]
+[ext_resource type="EffectResource" uid="uid://ccv12r7005hx4" path="res://resources/effects/fed.tres" id="4_6sxrt"]
+[ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="5_5lahe"]
+[ext_resource type="EffectResource" uid="uid://kxra0qov7go6" path="res://resources/effects/meal_available.tres" id="6_lmcex"]
+
+[resource]
+display_name = "Eat Meal"
+allowed_roles = Array[int]([0, 1, 2, 3, 4])
+possible_locations = Array[LocationResource]([ExtResource("1_1c6jv"), ExtResource("2_3qc2m"), ExtResource("3_xofsq")])
+required_effects = Array[EffectResource]([ExtResource("5_5lahe"), ExtResource("6_lmcex")])
+produced_effects = Array[EffectResource]([ExtResource("4_6sxrt")])
+removed_effects = Array[EffectResource]([ExtResource("5_5lahe")])
