@@ -44,6 +44,8 @@ namespace godot
 		WFCScheduleGrid make_schedule_grid(const TypedArray<NPCResource>& p_npcs,
 										   const TypedArray<ActionResource>& p_actions, int p_days, int p_seed);
 
+		void print_effects(const HashSet<int64_t>& effects) const;
+
 	protected:
 		static void _bind_methods();
 

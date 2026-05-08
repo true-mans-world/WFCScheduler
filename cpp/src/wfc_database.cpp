@@ -76,10 +76,10 @@ namespace godot
 								  "String;LocationResource"),
 					 "set_locations_by_name", "get_locations_by_name");
 		ADD_PROPERTY(
-			PropertyInfo(Variant::DICTIONARY, "effects_by_id", PROPERTY_HINT_DICTIONARY_TYPE, "int;WFCEffectResource"),
+			PropertyInfo(Variant::DICTIONARY, "effects_by_id", PROPERTY_HINT_DICTIONARY_TYPE, "int;EffectResource"),
 			"set_effects_by_id", "get_effects_by_id");
 		ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "effects_by_name", PROPERTY_HINT_DICTIONARY_TYPE,
-								  "String;WFCEffectResource"),
+								  "String;EffectResource"),
 					 "set_effects_by_name", "get_effects_by_name");
 	}
 
@@ -140,31 +140,12 @@ namespace godot
 	{
 		p_by_id[p_resource_uid] = p_resource;
 
-		const String resource_name = get_resource_index_name(p_resource);
+		const String resource_name = p_resource.is_valid() ? p_resource->get_display_name() : String();
 		if (!resource_name.is_empty())
 		{
 			p_by_name[resource_name] = p_resource;
+			resource_id_by_name[resource_name] = p_resource_uid;
 		}
-	}
-
-	String WFCDatabase::get_resource_index_name(const Ref<ActionResource>& p_resource) const
-	{
-		return p_resource.is_valid() ? p_resource->get_display_name() : String();
-	}
-
-	String WFCDatabase::get_resource_index_name(const Ref<NPCResource>& p_resource) const
-	{
-		return p_resource.is_valid() ? p_resource->get_display_name() : String();
-	}
-
-	String WFCDatabase::get_resource_index_name(const Ref<LocationResource>& p_resource) const
-	{
-		return p_resource.is_valid() ? p_resource->get_display_name() : String();
-	}
-
-	String WFCDatabase::get_resource_index_name(const Ref<EffectResource>& p_resource) const
-	{
-		return p_resource.is_valid() ? p_resource->get_effect_name() : String();
 	}
 
 	void WFCDatabase::clear()
@@ -335,6 +316,10 @@ namespace godot
 		ERR_FAIL_NULL_V(resource_loader, ResourceUID::INVALID_ID);
 
 		return resource_loader->get_resource_uid(p_effect->get_path());
+	}
+	int64_t WFCDatabase::get_resource_id_by_name(const String& p_name) const
+	{
+		return ResourceUID::INVALID_ID;
 	}
 
 	void WFCDatabase::set_actions_by_id(const TypedDictionary<int64_t, ActionResource>& p_actions_by_id)

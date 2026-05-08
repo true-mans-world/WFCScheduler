@@ -10,10 +10,7 @@ namespace godot
 	{
 		bool are_effect_sets_equal(const HashSet<int64_t>& p_a, const HashSet<int64_t>& p_b)
 		{
-			if (p_a.size() != p_b.size())
-			{
-				return false;
-			}
+			if (p_a.size() != p_b.size()) return false;
 
 			for (const int64_t& effect_id : p_a)
 			{
@@ -22,18 +19,13 @@ namespace godot
 					return false;
 				}
 			}
-
 			return true;
 		}
 
-		HashSet<int64_t> collect_required_effects(Ref<ActionResource> p_action,
-												  EffectResource::EffectScope p_scope)
+		HashSet<int64_t> collect_required_effects(Ref<ActionResource> p_action, EffectResource::EffectScope p_scope)
 		{
 			HashSet<int64_t> effects;
-			if (p_action.is_null())
-			{
-				return effects;
-			}
+			if (p_action.is_null()) return effects;
 
 			const TypedArray<EffectResource> required_effects = p_action->get_required_effects();
 			for (int64_t i = 0; i < required_effects.size(); i++)
@@ -50,7 +42,6 @@ namespace godot
 					effects.insert(effect_id);
 				}
 			}
-
 			return effects;
 		}
 
@@ -121,37 +112,22 @@ namespace godot
 	bool are_required_effects_satisfied(Ref<ActionResource> p_action, const HashSet<int64_t>& p_local_effects,
 										const HashSet<int64_t>& p_global_effects)
 	{
-		if (p_action.is_null())
-		{
-			return false;
-		}
+		if (p_action.is_null()) return false;
 
-		const TypedArray<EffectResource> required_effects = p_action->get_required_effects();
-		for (int64_t i = 0; i < required_effects.size(); i++)
+		for (Ref<EffectResource> effect: p_action->get_required_effects())
 		{
-			Ref<EffectResource> effect = required_effects[i];
-			if (effect.is_null())
-			{
-				continue;
-			}
+			if (effect.is_null()) continue;
 
 			const int64_t effect_id = get_effect_id(effect);
 			if (effect_id == ResourceUID::INVALID_ID)
-			{
 				return false;
-			}
 
 			if (effect->get_scope() == EffectResource::NPC_LOCAL && !p_local_effects.has(effect_id))
-			{
 				return false;
-			}
 
 			if (effect->get_scope() == EffectResource::GLOBAL && !p_global_effects.has(effect_id))
-			{
 				return false;
-			}
 		}
-
 		return true;
 	}
 
@@ -188,7 +164,6 @@ namespace godot
 				return false;
 			}
 		}
-
 		return true;
 	}
 
@@ -219,9 +194,47 @@ namespace godot
 		is_dirty = false;
 	}
 
-	HashSet<int64_t> WFCScheduleCell::compute_resulting_local_effects() const
+	HashSet<int64_t> WFCScheduleCell::compute_resulting_effects(EffectResource::EffectScope scope) const
 	{
-		return apply_local_effects(local_effects_before, collapsed_action);
+		HashSet<int64_t> after = local_effects_before;
+		if (collapsed_action.is_null())
+		{
+			return after;
+		}
+
+		const TypedArray<EffectResource> removed_effects = collapsed_action->get_removed_effects();
+		for (int64_t i = 0; i < removed_effects.size(); i++)
+		{
+			Ref<EffectResource> effect = removed_effects[i];
+			if (effect.is_null() || effect->get_scope() != EffectResource::NPC_LOCAL)
+			{
+				continue;
+			}
+
+			const int64_t effect_id = get_effect_id(effect);
+			if (effect_id != ResourceUID::INVALID_ID)
+			{
+				after.erase(effect_id);
+			}
+		}
+
+		const TypedArray<EffectResource> produced_effects = collapsed_action->get_produced_effects();
+		for (int64_t i = 0; i < produced_effects.size(); i++)
+		{
+			Ref<EffectResource> effect = produced_effects[i];
+			if (effect.is_null() || effect->get_scope() != EffectResource::NPC_LOCAL)
+			{
+				continue;
+			}
+
+			const int64_t effect_id = get_effect_id(effect);
+			if (effect_id != ResourceUID::INVALID_ID)
+			{
+				after.insert(effect_id);
+			}
+		}
+
+		return after;
 	}
 
 	void WFCScheduleGrid::initialize(int p_npc_count, int p_time_count)
@@ -314,7 +327,7 @@ namespace godot
 			return;
 		}
 
-		HashSet<int64_t> effects = cell.compute_resulting_local_effects();
+		HashSet<int64_t> effects = cell.compute_resulting_effects(EffectResource::NPC_LOCAL);
 		for (int time_index = p_time_index + 1; time_index < time_count; time_index++)
 		{
 			WFCScheduleCell& future_cell = get_cell(p_npc_index, time_index);
@@ -328,7 +341,7 @@ namespace godot
 
 			if (future_cell.is_collapsed())
 			{
-				effects = future_cell.compute_resulting_local_effects();
+				effects = future_cell.compute_resulting_effects(EffectResource::NPC_LOCAL);
 			}
 		}
 	}
@@ -346,7 +359,7 @@ namespace godot
 			return;
 		}
 
-		const HashSet<int64_t> required_effects = collect_required_local_effects(cell.collapsed_action);
+		HashSet<int64_t> required_effects = collect_required_local_effects(cell.collapsed_action);
 		if (required_effects.is_empty())
 		{
 			return;
@@ -355,21 +368,35 @@ namespace godot
 		for (int time_index = p_time_index - 1; time_index >= 0; time_index--)
 		{
 			WFCScheduleCell& earlier_cell = get_cell(p_npc_index, time_index);
-			bool already_has_all_required_effects = true;
+			HashSet<int64_t> remaining_required_effects;
 			for (const int64_t& effect_id : required_effects)
 			{
 				if (!earlier_cell.local_effects_after.has(effect_id))
 				{
-					already_has_all_required_effects = false;
 					earlier_cell.local_effects_after.insert(effect_id);
+					remaining_required_effects.insert(effect_id);
 					earlier_cell.is_dirty = true;
 				}
 			}
 
-			if (already_has_all_required_effects)
+			if ( earlier_cell.is_collapsed() )
+			{
+				for (Ref<EffectResource> effect: earlier_cell.collapsed_action->get_produced_effects())
+				{
+					const int64_t effect_id = get_effect_id(effect);
+					if (remaining_required_effects.has(effect_id))
+					{
+						remaining_required_effects.erase(effect_id);
+					}
+				}
+			}
+
+			if (remaining_required_effects.is_empty())
 			{
 				break;
 			}
+
+			required_effects = remaining_required_effects;
 		}
 	}
 
@@ -434,22 +461,38 @@ namespace godot
 
 		for (int time_index = p_time_index - 1; time_index >= 0; time_index--)
 		{
-			bool already_has_all_required_effects = true;
+			HashSet<int64_t> remaining_required_effects;
 			for (const int64_t& effect_id : required_effects)
 			{
 				if (!global_effects_after.write[time_index].has(effect_id))
 				{
 					global_effects_after.write[time_index].insert(effect_id);
-					already_has_all_required_effects = false;
+					remaining_required_effects.insert(effect_id);
+					mark_time_dirty(time_index);
 				}
 			}
 
-			if (already_has_all_required_effects)
+			for (int npc_index = 0; npc_index < npc_count; npc_index++)
+			{
+				const WFCScheduleCell& earlier_cell = get_cell(npc_index, time_index);
+				if ( !earlier_cell.is_collapsed() ) continue;
+
+				for (Ref<EffectResource> effect: earlier_cell.collapsed_action->get_produced_effects())
+				{
+					const int64_t effect_id = get_effect_id(effect);
+					if (remaining_required_effects.has(effect_id))
+					{
+						remaining_required_effects.erase(effect_id);
+					}
+				}
+			}
+
+			if (remaining_required_effects.is_empty())
 			{
 				break;
 			}
 
-			mark_time_dirty(time_index);
+			required_effects = remaining_required_effects;
 		}
 	}
 
@@ -466,6 +509,65 @@ namespace godot
 			if (!cell.is_collapsed())
 			{
 				cell.is_dirty = true;
+			}
+		}
+	}
+
+	void WFCScheduleGrid::update_requirements()
+	{
+		HashSet<int64_t> global_requirements{};
+		Vector<HashSet<int64_t>> local_requirements{};
+		local_requirements.resize(get_npc_count());
+		for (int time_index = get_time_count() - 1; time_index >= 0; time_index--)
+		{
+			for (int64_t effect_id: global_requirements)
+			{
+				if (!global_effects_after[time_index].has(effect_id))
+				{
+					global_effects_after.write[time_index].insert(effect_id);
+				}
+			}
+
+			for (int npc_index = 0; npc_index < get_npc_count(); npc_index++)
+			{
+				WFCScheduleCell& cell = get_cell(npc_index, time_index);
+				if (!cell.is_collapsed()) continue;
+
+				for (int64_t effect_id: local_requirements[npc_index])
+				{
+					if ( !cell.local_effects_after.has(effect_id))
+					{
+						cell.local_effects_after.insert(effect_id);
+					}
+				}
+
+				TypedArray<EffectResource> produced_effects = cell.collapsed_action->get_produced_effects();
+				for (Ref<EffectResource> effect: produced_effects)
+				{
+					const int64_t effect_id = get_effect_id(effect);
+					if (local_requirements[npc_index].has(effect_id))
+					{
+						local_requirements.write[npc_index].erase(effect_id);
+					}
+					else if (global_effects_after[time_index].has(effect_id))
+					{
+						global_effects_after.write[time_index].erase(effect_id);
+					}
+				}
+
+				TypedArray<EffectResource> required_effects = cell.collapsed_action->get_required_effects();
+				for (Ref<EffectResource> effect: required_effects)
+				{
+					const int64_t effect_id = get_effect_id(effect);
+					if (effect->get_scope() == EffectResource::NPC_LOCAL)
+					{
+						local_requirements.write[npc_index].insert(effect_id);
+					}
+					else
+					{
+						global_effects_after.write[time_index].insert(effect_id);
+					}
+				}
 			}
 		}
 	}

@@ -59,7 +59,7 @@ namespace godot
 		void collapse_to(Ref<ActionResource> p_action);
 		void collapse_to_option(const WFCScheduleOption& p_option);
 
-		HashSet<int64_t> compute_resulting_local_effects() const;
+		HashSet<int64_t> compute_resulting_effects(EffectResource::EffectScope scope) const;
 	};
 
 	class WFCScheduleGrid {
@@ -92,6 +92,8 @@ namespace godot
 		void propagate_global_effects_forward(int p_time_index);
 		void propagate_global_required_effects_backward(int p_time_index);
 		void mark_time_dirty(int p_time_index);
+
+		void update_requirements();
 	};
 
 } // namespace godot

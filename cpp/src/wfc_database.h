@@ -33,6 +33,8 @@ namespace godot
 		TypedDictionary<int64_t, EffectResource> effects_by_id;
 		TypedDictionary<String, EffectResource> effects_by_name;
 
+		TypedDictionary<String, int64_t> resource_id_by_name;
+
 		template <typename T>
 		int load_resources_from_folder(const String& p_folder_path, TypedDictionary<int64_t, T>& p_by_id,
 									   TypedDictionary<String, T>& p_by_name);
@@ -40,11 +42,6 @@ namespace godot
 		template <typename T>
 		void index_resource(const Ref<T>& p_resource, int64_t p_resource_uid, TypedDictionary<int64_t, T>& p_by_id,
 							TypedDictionary<String, T>& p_by_name);
-
-		String get_resource_index_name(const Ref<ActionResource>& p_resource) const;
-		String get_resource_index_name(const Ref<NPCResource>& p_resource) const;
-		String get_resource_index_name(const Ref<LocationResource>& p_resource) const;
-		String get_resource_index_name(const Ref<EffectResource>& p_resource) const;
 
 	protected:
 		static void _bind_methods();
@@ -77,6 +74,8 @@ namespace godot
 		Ref<EffectResource> get_effect_by_id(int64_t p_id) const;
 		Ref<EffectResource> get_effect_by_name(const String& p_name) const;
 		int64_t get_effect_id(const Ref<EffectResource>& p_effect) const;
+
+		int64_t get_resource_id_by_name(const String& p_name) const;
 
 		void set_actions_by_id(const TypedDictionary<int64_t, ActionResource>& p_actions_by_id);
 		TypedDictionary<int64_t, ActionResource> get_actions_by_id() const;

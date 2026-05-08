@@ -277,23 +277,7 @@ namespace godot
 			}
 		}
 
-		for (int time_index = p_grid.get_time_count() - 1; time_index >= 0; time_index--)
-		{
-			bool has_collapsed_cell_at_time = false;
-			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++)
-			{
-				if (p_grid.get_cell(npc_index, time_index).is_collapsed())
-				{
-					has_collapsed_cell_at_time = true;
-					p_grid.propagate_required_effects_backward(npc_index, time_index);
-				}
-			}
-
-			if (has_collapsed_cell_at_time)
-			{
-				p_grid.propagate_global_required_effects_backward(time_index);
-			}
-		}
+		p_grid.update_requirements();
 
 		return validate_collapsed_cells(p_grid, p_npcs);
 	}
@@ -330,6 +314,9 @@ namespace godot
 				if (!are_future_required_effects_preserved(cell.collapsed_action, cell.local_effects_before,
 														   cell.local_effects_after, EffectResource::NPC_LOCAL))
 				{
+					print_effects(cell.local_effects_before);
+					print_line(cell.collapsed_action->get_display_name());
+					print_effects(cell.local_effects_after);
 					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
 											npc_index, ", time slot ", time_index);
 					return false;
@@ -407,7 +394,7 @@ namespace godot
 					continue;
 				}
 
-				const int64_t location_id = get_resource_identifier(location);
+				const int64_t location_id = database->get_resource_id_by_name(location->get_display_name());
 				if (count_location_usage(p_grid, p_time_index, location_id) >= location->get_max_people())
 				{
 					continue;
@@ -565,6 +552,18 @@ namespace godot
 		UtilityFunctions::print("WFC scheduler failed after ", max_attempts, " attempts.");
 		grid.initialize(0, 0);
 		return grid;
+	}
+	void WFCScheduler::print_effects(const HashSet<int64_t>& effects) const
+	{
+		ResourceLoader* resource_loader = ResourceLoader::get_singleton();
+
+		String effects_names{};
+		for (int64_t effect_id: effects)
+		{
+			const Ref<EffectResource> effect = database->get_effect_by_id(effect_id);
+			effects_names += effect->get_display_name() + ", ";
+		}
+		print_line(effects_names);
 	}
 
 	Ref<WFCSchedule> WFCScheduler::grid_to_schedule(const WFCScheduleGrid& p_grid) const
