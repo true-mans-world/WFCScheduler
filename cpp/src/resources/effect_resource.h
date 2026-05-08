@@ -26,7 +26,7 @@ namespace godot
 
 	public:
 		void set_effect_name(const String& p_effect_name);
-		String get_effect_name() const;
+		String get_display_name() const;
 
 		void set_scope(int p_scope);
 		int get_scope() const;

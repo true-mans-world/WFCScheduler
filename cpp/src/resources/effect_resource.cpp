@@ -7,8 +7,8 @@ namespace godot
 
 	void EffectResource::_bind_methods()
 	{
-		ClassDB::bind_method(D_METHOD("set_effect_name", "effect_name"), &EffectResource::set_effect_name);
-		ClassDB::bind_method(D_METHOD("get_effect_name"), &EffectResource::get_effect_name);
+		ClassDB::bind_method(D_METHOD("set_effect_name", "effect_name"), &EffectResource::get_effect_name);
+		ClassDB::bind_method(D_METHOD("get_effect_name"), &EffectResource::get_display_name);
 		ClassDB::bind_method(D_METHOD("set_scope", "scope"), &EffectResource::set_scope);
 		ClassDB::bind_method(D_METHOD("get_scope"), &EffectResource::get_scope);
 
@@ -26,7 +26,7 @@ namespace godot
 		effect_name = p_effect_name;
 	}
 
-	String EffectResource::get_effect_name() const
+	String EffectResource::get_display_name() const
 	{
 		return effect_name;
 	}

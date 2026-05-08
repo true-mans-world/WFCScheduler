@@ -37,15 +37,15 @@ namespace godot
 		ADD_PROPERTY(PropertyInfo(Variant::INT, "category", PROPERTY_HINT_ENUM,
 								  "Biological,Leisure,Gathering,Crafting,Trading,Security,Academic"),
 					 "set_category", "get_category");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "allowed_roles", PROPERTY_HINT_ARRAY_TYPE, "int"),
+		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "allowed_roles", PROPERTY_HINT_ARRAY_TYPE, vformat("%d/%d:%s", Variant::INT, PROPERTY_HINT_ENUM, "Guard,Merchant,Cook,Healer,Villager")),
 					 "set_allowed_roles", "get_allowed_roles");
 		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "possible_locations", PROPERTY_HINT_ARRAY_TYPE, "LocationResource"),
 					 "set_possible_locations", "get_possible_locations");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "required_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
+		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "required_effects", PROPERTY_HINT_ARRAY_TYPE, "EffectResource"),
 					 "set_required_effects", "get_required_effects");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "produced_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
+		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "produced_effects", PROPERTY_HINT_ARRAY_TYPE, "EffectResource"),
 					 "set_produced_effects", "get_produced_effects");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "removed_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
+		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "removed_effects", PROPERTY_HINT_ARRAY_TYPE, "EffectResource"),
 					 "set_removed_effects", "get_removed_effects");
 	}
 

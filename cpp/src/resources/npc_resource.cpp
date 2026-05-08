@@ -85,11 +85,11 @@ namespace godot
 
 		ADD_PROPERTY(PropertyInfo(Variant::STRING, "display_name"), "set_display_name", "get_display_name");
 		ADD_PROPERTY(
-			PropertyInfo(Variant::INT, "role", PROPERTY_HINT_ENUM, "Herbalist,Blacksmith,Guard,Student Mage,Merchant"),
+			PropertyInfo(Variant::INT, "role", PROPERTY_HINT_ENUM, "Guard,Merchant,Cook,Healer,Villager"),
 			"set_role", "get_role");
 		ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "home_location", PROPERTY_HINT_RESOURCE_TYPE, "LocationResource"),
 					 "set_home_location", "get_home_location");
-		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "current_effects", PROPERTY_HINT_ARRAY_TYPE, "WFCEffectResource"),
+		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "current_effects", PROPERTY_HINT_ARRAY_TYPE, "EffectResource"),
 					 "set_current_effects", "get_current_effects");
 		ADD_PROPERTY(
 			PropertyInfo(Variant::ARRAY, "predefined_actions", PROPERTY_HINT_ARRAY_TYPE, "PredefinedActionResource"),
