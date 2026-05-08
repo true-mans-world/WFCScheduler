@@ -306,6 +306,9 @@ namespace godot
 				if (!are_required_effects_satisfied(cell.collapsed_action, cell.local_effects_before,
 													p_grid.get_global_effects_before(time_index)))
 				{
+					print_effects(cell.local_effects_before);
+					print_line(cell.collapsed_action->get_display_name());
+					print_effects(p_grid.get_global_effects_before(time_index));
 					UtilityFunctions::print("WFC scheduler attempt failed: predefined action prerequisites are not met at npc ",
 											npc_index, ", time slot ", time_index);
 					return false;
@@ -322,15 +325,13 @@ namespace godot
 					return false;
 				}
 
-				if (!are_future_required_effects_preserved(cell.collapsed_action,
-														   p_grid.get_global_effects_before(time_index),
-														   p_grid.get_global_effects_after(time_index),
-														   EffectResource::GLOBAL))
-				{
-					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future global prerequisites at npc ",
-											npc_index, ", time slot ", time_index);
-					return false;
-				}
+			}
+
+			if (!p_grid.are_global_requirements_preserved(time_index))
+			{
+				UtilityFunctions::print("WFC scheduler attempt failed: predefined actions break future global prerequisites at time slot ",
+										time_index);
+				return false;
 			}
 		}
 
@@ -378,9 +379,7 @@ namespace godot
 				continue;
 			}
 
-			if (!are_future_required_effects_preserved(action, p_grid.get_global_effects_before(p_time_index),
-													   p_grid.get_global_effects_after(p_time_index),
-													   EffectResource::GLOBAL))
+			if (!p_grid.would_preserve_global_requirements(p_time_index, action))
 			{
 				continue;
 			}

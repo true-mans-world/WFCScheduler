@@ -59,7 +59,7 @@ namespace godot
 		void collapse_to(Ref<ActionResource> p_action);
 		void collapse_to_option(const WFCScheduleOption& p_option);
 
-		HashSet<int64_t> compute_resulting_effects(EffectResource::EffectScope scope) const;
+		HashSet<int64_t> compute_resulting_effects() const;
 	};
 
 	class WFCScheduleGrid {
@@ -84,6 +84,11 @@ namespace godot
 		int get_time_count() const;
 		const HashSet<int64_t>& get_global_effects_before(int p_time_index) const;
 		const HashSet<int64_t>& get_global_effects_after(int p_time_index) const;
+		HashSet<int64_t> compute_resulting_global_effects(int p_time_index) const;
+		HashSet<int64_t> compute_resulting_global_effects_with_action(int p_time_index,
+																	  Ref<ActionResource> p_action) const;
+		bool are_global_requirements_preserved(int p_time_index) const;
+		bool would_preserve_global_requirements(int p_time_index, Ref<ActionResource> p_action) const;
 
 		// Collapsed cell result becomes state_before for every later cell in that NPC timeline.
 		void propagate_effects_forward(int p_npc_index, int p_time_index);
