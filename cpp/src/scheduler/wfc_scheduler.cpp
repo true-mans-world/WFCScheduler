@@ -172,6 +172,33 @@ namespace godot
 		return effects;
 	}
 
+	HashSet<int64_t> WFCScheduler::collect_initial_global_effects() const
+	{
+		HashSet<int64_t> effects;
+		if (database.is_null() || database->get_global_state().is_null())
+		{
+			return effects;
+		}
+
+		const TypedArray<EffectResource> global_effects = database->get_global_state()->get_global_effects();
+		for (int64_t i = 0; i < global_effects.size(); i++)
+		{
+			Ref<EffectResource> effect = global_effects[i];
+			if (effect.is_null() || effect->get_scope() != EffectResource::GLOBAL)
+			{
+				continue;
+			}
+
+			const int64_t effect_id = get_effect_id(effect);
+			if (effect_id != ResourceUID::INVALID_ID)
+			{
+				effects.insert(effect_id);
+			}
+		}
+
+		return effects;
+	}
+
 	void WFCScheduler::initialize_effect_timelines(WFCScheduleGrid& p_grid,
 												   const TypedArray<NPCResource>& p_npcs) const
 	{
@@ -187,7 +214,7 @@ namespace godot
 			}
 		}
 
-		p_grid.initialize_global_effects(HashSet<int64_t>());
+		p_grid.initialize_global_effects(collect_initial_global_effects());
 	}
 
 	bool WFCScheduler::apply_predefined_actions(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs,

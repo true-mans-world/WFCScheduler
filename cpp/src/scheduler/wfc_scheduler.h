@@ -24,6 +24,7 @@ namespace godot
 
 		TypedArray<ActionResource> collect_database_actions() const;
 		HashSet<int64_t> collect_initial_effects(const Ref<NPCResource>& p_npc) const;
+		HashSet<int64_t> collect_initial_global_effects() const;
 		void initialize_effect_timelines(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs) const;
 		bool apply_predefined_actions(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs,
 									  int p_total_slots) const;

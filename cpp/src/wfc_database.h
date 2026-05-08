@@ -2,6 +2,7 @@
 
 #include "resources/action_resource.h"
 #include "resources/effect_resource.h"
+#include "resources/global_state_resource.h"
 #include "resources/location_resource.h"
 #include "resources/npc_resource.h"
 
@@ -33,6 +34,8 @@ namespace godot
 		TypedDictionary<int64_t, EffectResource> effects_by_id;
 		TypedDictionary<String, EffectResource> effects_by_name;
 
+		Ref<GlobalStateResource> global_state;
+
 		TypedDictionary<String, int64_t> resource_id_by_name;
 
 		template <typename T>
@@ -52,15 +55,22 @@ namespace godot
 		void clear_npcs();
 		void clear_locations();
 		void clear_effects();
+		void clear_global_state();
 
 		int load_actions_from_folder(const String& p_folder_path);
 		int load_npcs_from_folder(const String& p_folder_path);
 		int load_locations_from_folder(const String& p_folder_path);
 		int load_effects_from_folder(const String& p_folder_path);
+		bool load_global_state_from_file(const String& p_file_path);
 		int load_from_folders(const String& p_actions_folder, const String& p_npcs_folder,
 							  const String& p_locations_folder);
 		int load_from_folders_with_effects(const String& p_actions_folder, const String& p_npcs_folder,
 										   const String& p_locations_folder, const String& p_effects_folder);
+		int load_from_folders_with_effects_and_global_state(const String& p_actions_folder,
+															const String& p_npcs_folder,
+															const String& p_locations_folder,
+															const String& p_effects_folder,
+															const String& p_global_state_file);
 
 		Ref<ActionResource> get_action_by_id(int64_t p_id) const;
 		Ref<ActionResource> get_action_by_name(const String& p_name) const;
@@ -74,6 +84,9 @@ namespace godot
 		Ref<EffectResource> get_effect_by_id(int64_t p_id) const;
 		Ref<EffectResource> get_effect_by_name(const String& p_name) const;
 		int64_t get_effect_id(const Ref<EffectResource>& p_effect) const;
+
+		void set_global_state(const Ref<GlobalStateResource>& p_global_state);
+		Ref<GlobalStateResource> get_global_state() const;
 
 		int64_t get_resource_id_by_name(const String& p_name) const;
 

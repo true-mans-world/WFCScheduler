@@ -16,6 +16,7 @@ namespace godot
 		ClassDB::bind_method(D_METHOD("clear_npcs"), &WFCDatabase::clear_npcs);
 		ClassDB::bind_method(D_METHOD("clear_locations"), &WFCDatabase::clear_locations);
 		ClassDB::bind_method(D_METHOD("clear_effects"), &WFCDatabase::clear_effects);
+		ClassDB::bind_method(D_METHOD("clear_global_state"), &WFCDatabase::clear_global_state);
 
 		ClassDB::bind_method(D_METHOD("load_actions_from_folder", "folder_path"),
 							 &WFCDatabase::load_actions_from_folder);
@@ -24,11 +25,16 @@ namespace godot
 							 &WFCDatabase::load_locations_from_folder);
 		ClassDB::bind_method(D_METHOD("load_effects_from_folder", "folder_path"),
 							 &WFCDatabase::load_effects_from_folder);
+		ClassDB::bind_method(D_METHOD("load_global_state_from_file", "file_path"),
+							 &WFCDatabase::load_global_state_from_file);
 		ClassDB::bind_method(D_METHOD("load_from_folders", "actions_folder", "npcs_folder", "locations_folder"),
 							 &WFCDatabase::load_from_folders);
 		ClassDB::bind_method(D_METHOD("load_from_folders_with_effects", "actions_folder", "npcs_folder",
 									  "locations_folder", "effects_folder"),
 							 &WFCDatabase::load_from_folders_with_effects);
+		ClassDB::bind_method(D_METHOD("load_from_folders_with_effects_and_global_state", "actions_folder",
+									  "npcs_folder", "locations_folder", "effects_folder", "global_state_file"),
+							 &WFCDatabase::load_from_folders_with_effects_and_global_state);
 
 		ClassDB::bind_method(D_METHOD("get_action_by_id", "id"), &WFCDatabase::get_action_by_id);
 		ClassDB::bind_method(D_METHOD("get_action_by_name", "name"), &WFCDatabase::get_action_by_name);
@@ -39,6 +45,8 @@ namespace godot
 		ClassDB::bind_method(D_METHOD("get_effect_by_id", "id"), &WFCDatabase::get_effect_by_id);
 		ClassDB::bind_method(D_METHOD("get_effect_by_name", "name"), &WFCDatabase::get_effect_by_name);
 		ClassDB::bind_method(D_METHOD("get_effect_id", "effect"), &WFCDatabase::get_effect_id);
+		ClassDB::bind_method(D_METHOD("set_global_state", "global_state"), &WFCDatabase::set_global_state);
+		ClassDB::bind_method(D_METHOD("get_global_state"), &WFCDatabase::get_global_state);
 
 		ClassDB::bind_method(D_METHOD("set_actions_by_id", "actions_by_id"), &WFCDatabase::set_actions_by_id);
 		ClassDB::bind_method(D_METHOD("get_actions_by_id"), &WFCDatabase::get_actions_by_id);
@@ -81,6 +89,8 @@ namespace godot
 		ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "effects_by_name", PROPERTY_HINT_DICTIONARY_TYPE,
 								  "String;EffectResource"),
 					 "set_effects_by_name", "get_effects_by_name");
+		ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "global_state", PROPERTY_HINT_RESOURCE_TYPE, "GlobalStateResource"),
+					 "set_global_state", "get_global_state");
 	}
 
 	template <typename T>
@@ -154,6 +164,7 @@ namespace godot
 		clear_npcs();
 		clear_locations();
 		clear_effects();
+		clear_global_state();
 	}
 
 	void WFCDatabase::clear_actions()
@@ -180,6 +191,11 @@ namespace godot
 		effects_by_name.clear();
 	}
 
+	void WFCDatabase::clear_global_state()
+	{
+		global_state = Ref<GlobalStateResource>();
+	}
+
 	int WFCDatabase::load_actions_from_folder(const String& p_folder_path)
 	{
 		clear_actions();
@@ -204,6 +220,22 @@ namespace godot
 		return load_resources_from_folder<EffectResource>(p_folder_path, effects_by_id, effects_by_name);
 	}
 
+	bool WFCDatabase::load_global_state_from_file(const String& p_file_path)
+	{
+		clear_global_state();
+
+		ResourceLoader* resource_loader = ResourceLoader::get_singleton();
+		ERR_FAIL_NULL_V(resource_loader, false);
+
+		Ref<Resource> loaded_resource = resource_loader->load(p_file_path);
+		Ref<GlobalStateResource> loaded_global_state = loaded_resource;
+		ERR_FAIL_COND_V_MSG(loaded_global_state.is_null(), false,
+							String("Could not load global state resource: ") + p_file_path);
+
+		global_state = loaded_global_state;
+		return true;
+	}
+
 	int WFCDatabase::load_from_folders(const String& p_actions_folder, const String& p_npcs_folder,
 									   const String& p_locations_folder)
 	{
@@ -222,6 +254,22 @@ namespace godot
 		loaded_count += load_locations_from_folder(p_locations_folder);
 		loaded_count += load_npcs_from_folder(p_npcs_folder);
 		loaded_count += load_actions_from_folder(p_actions_folder);
+		return loaded_count;
+	}
+
+	int WFCDatabase::load_from_folders_with_effects_and_global_state(const String& p_actions_folder,
+																	 const String& p_npcs_folder,
+																	 const String& p_locations_folder,
+																	 const String& p_effects_folder,
+																	 const String& p_global_state_file)
+	{
+		int loaded_count = load_from_folders_with_effects(p_actions_folder, p_npcs_folder, p_locations_folder,
+														  p_effects_folder);
+		if (load_global_state_from_file(p_global_state_file))
+		{
+			loaded_count++;
+		}
+
 		return loaded_count;
 	}
 
@@ -317,6 +365,17 @@ namespace godot
 
 		return resource_loader->get_resource_uid(p_effect->get_path());
 	}
+
+	void WFCDatabase::set_global_state(const Ref<GlobalStateResource>& p_global_state)
+	{
+		global_state = p_global_state;
+	}
+
+	Ref<GlobalStateResource> WFCDatabase::get_global_state() const
+	{
+		return global_state;
+	}
+
 	int64_t WFCDatabase::get_resource_id_by_name(const String& p_name) const
 	{
 		return ResourceUID::INVALID_ID;
