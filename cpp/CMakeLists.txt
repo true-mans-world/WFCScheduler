@@ -28,6 +28,8 @@ add_library(${PROJECT_NAME} SHARED
 		src/scheduler/wfc_schedule_grid.cpp
 		src/scheduler/wfc_scheduler.h
 		src/scheduler/wfc_scheduler.cpp
+		src/scheduler/wfc_schedule_test.h
+		src/scheduler/wfc_schedule_test.cpp
 		src/wfc_database.h
 		src/wfc_database.cpp
         src/register_types.h

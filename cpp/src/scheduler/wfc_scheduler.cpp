@@ -88,11 +88,15 @@ namespace godot
 		ClassDB::bind_method(D_METHOD("get_database"), &WFCScheduler::get_database);
 		ClassDB::bind_method(D_METHOD("set_max_attempts", "max_attempts"), &WFCScheduler::set_max_attempts);
 		ClassDB::bind_method(D_METHOD("get_max_attempts"), &WFCScheduler::get_max_attempts);
+		ClassDB::bind_method(D_METHOD("get_last_generation_succeeded"), &WFCScheduler::get_last_generation_succeeded);
+		ClassDB::bind_method(D_METHOD("get_last_generation_attempts"), &WFCScheduler::get_last_generation_attempts);
 
 		ClassDB::bind_method(D_METHOD("make_schedule", "days", "seed"), &WFCScheduler::make_schedule, DEFVAL(0));
 
 		ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "database"), "set_database", "get_database");
 		ADD_PROPERTY(PropertyInfo(Variant::INT, "max_attempts"), "set_max_attempts", "get_max_attempts");
+		ADD_PROPERTY(PropertyInfo(Variant::BOOL, "last_generation_succeeded"), "", "get_last_generation_succeeded");
+		ADD_PROPERTY(PropertyInfo(Variant::INT, "last_generation_attempts"), "", "get_last_generation_attempts");
 	}
 
 	Ref<WFCScheduler> WFCScheduler::create(const Ref<WFCDatabase>& p_database)
@@ -121,6 +125,16 @@ namespace godot
 	int WFCScheduler::get_max_attempts() const
 	{
 		return max_attempts;
+	}
+
+	bool WFCScheduler::get_last_generation_succeeded() const
+	{
+		return last_generation_succeeded;
+	}
+
+	int WFCScheduler::get_last_generation_attempts() const
+	{
+		return last_generation_attempts;
 	}
 
 	TypedArray<ActionResource> WFCScheduler::collect_database_actions() const
@@ -333,22 +347,22 @@ namespace godot
 				if (!are_required_effects_satisfied(cell.collapsed_action, cell.local_effects_before,
 													p_grid.get_global_effects_before(time_index)))
 				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action prerequisites are not met at npc ",
+											npc_index, ", time slot ", time_index);
 					print_effects(cell.local_effects_before);
 					print_line(cell.collapsed_action->get_display_name());
 					print_effects(p_grid.get_global_effects_before(time_index));
-					UtilityFunctions::print("WFC scheduler attempt failed: predefined action prerequisites are not met at npc ",
-											npc_index, ", time slot ", time_index);
 					return false;
 				}
 
 				if (!are_future_required_effects_preserved(cell.collapsed_action, cell.local_effects_before,
 														   cell.local_effects_after, EffectResource::NPC_LOCAL))
 				{
+					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
+											npc_index, ", time slot ", time_index);
 					print_effects(cell.local_effects_before);
 					print_line(cell.collapsed_action->get_display_name());
 					print_effects(cell.local_effects_after);
-					UtilityFunctions::print("WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
-											npc_index, ", time slot ", time_index);
 					return false;
 				}
 

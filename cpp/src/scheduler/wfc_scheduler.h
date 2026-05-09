@@ -58,6 +58,8 @@ namespace godot
 
 		void set_max_attempts(int p_max_attempts);
 		int get_max_attempts() const;
+		bool get_last_generation_succeeded() const;
+		int get_last_generation_attempts() const;
 
 		Ref<WFCSchedule> make_schedule(int p_days, int p_seed);
 	};

@@ -9,6 +9,7 @@
 #include "resources/global_state_resource.h"
 #include "resources/location_resource.h"
 #include "resources/npc_resource.h"
+#include "scheduler/wfc_schedule_test.h"
 #include "scheduler/wfc_scheduler.h"
 #include "wfc_database.h"
 
@@ -31,6 +32,7 @@ void initialize_example_module(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(WFCScheduledAction);
 	GDREGISTER_CLASS(WFCSchedule);
 	GDREGISTER_CLASS(WFCScheduler);
+	GDREGISTER_CLASS(WFCScheduleTest);
 }
 
 void uninitialize_example_module(ModuleInitializationLevel p_level)
