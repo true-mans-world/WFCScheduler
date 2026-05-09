@@ -8,6 +8,7 @@ func _ready() -> void:
 	database.load_effects_from_folder("res://resources/effects");
 	database.load_actions_from_folder("res://resources/actions");
 	database.load_npcs_from_folder("res://resources/npcs");
+	database.load_global_state_from_file("res://resources/predefined_state.tres");
 	var scheduler := WFCScheduler.create(database);
 	var schedule := scheduler.make_schedule(1, gen_seed);
 	

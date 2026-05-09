@@ -2,9 +2,10 @@
 
 [ext_resource type="LocationResource" uid="uid://cx478mwok41bp" path="res://resources/locations/storehouse.tres" id="1_t2kwd"]
 [ext_resource type="EffectResource" uid="uid://c4ms6n6gb2mqj" path="res://resources/effects/has_food_crate.tres" id="2_3o7ok"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_3o7ok"]
 
 [resource]
 display_name = "Load Food Crate"
 allowed_roles = Array[int]([1, 2])
 possible_locations = Array[LocationResource]([ExtResource("1_t2kwd")])
-produced_effects = Array[EffectResource]([ExtResource("2_3o7ok")])
+produced_effects = Array[EffectResource]([ExtResource("2_3o7ok"), ExtResource("3_3o7ok")])

@@ -3,6 +3,7 @@
 [ext_resource type="LocationResource" uid="uid://bjw68uu38ecrm" path="res://resources/locations/market.tres" id="1_fstjq"]
 [ext_resource type="EffectResource" uid="uid://bvutxddpuun1g" path="res://resources/effects/market_stocked.tres" id="2_ptfbi"]
 [ext_resource type="EffectResource" uid="uid://c4ms6n6gb2mqj" path="res://resources/effects/has_food_crate.tres" id="3_otauq"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_ptfbi"]
 [ext_resource type="EffectResource" uid="uid://1lkm7bqt6cuk" path="res://resources/effects/market_open.tres" id="4_340ha"]
 
 [resource]
@@ -10,5 +11,5 @@ display_name = "Restock Market"
 allowed_roles = Array[int]([1])
 possible_locations = Array[LocationResource]([ExtResource("1_fstjq")])
 required_effects = Array[EffectResource]([ExtResource("4_340ha"), ExtResource("3_otauq")])
-produced_effects = Array[EffectResource]([ExtResource("2_ptfbi")])
+produced_effects = Array[EffectResource]([ExtResource("2_ptfbi"), ExtResource("3_ptfbi")])
 removed_effects = Array[EffectResource]([ExtResource("3_otauq")])

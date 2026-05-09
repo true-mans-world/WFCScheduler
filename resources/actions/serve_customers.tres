@@ -2,12 +2,14 @@
 
 [ext_resource type="LocationResource" uid="uid://c0ome64wue8ex" path="res://resources/locations/tavern_hall.tres" id="1_pvk2r"]
 [ext_resource type="EffectResource" uid="uid://s64qkakpbeh6" path="res://resources/effects/socialized.tres" id="2_umobi"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_umobi"]
 [ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="3_wloob"]
 [ext_resource type="EffectResource" uid="uid://kxra0qov7go6" path="res://resources/effects/meal_available.tres" id="4_fsehd"]
+[ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="4_wloob"]
 
 [resource]
 display_name = "Serve Customers"
 allowed_roles = Array[int]([2])
 possible_locations = Array[LocationResource]([ExtResource("1_pvk2r")])
 required_effects = Array[EffectResource]([ExtResource("3_wloob"), ExtResource("4_fsehd")])
-produced_effects = Array[EffectResource]([ExtResource("2_umobi")])
+produced_effects = Array[EffectResource]([ExtResource("2_umobi"), ExtResource("3_umobi"), ExtResource("4_wloob")])

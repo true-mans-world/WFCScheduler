@@ -358,6 +358,8 @@ namespace godot
 			{
 				UtilityFunctions::print("WFC scheduler attempt failed: predefined actions break future global prerequisites at time slot ",
 										time_index);
+				print_effects(p_grid.compute_resulting_global_effects(time_index));
+				print_effects(p_grid.get_global_effects_after(time_index));
 				return false;
 			}
 		}
@@ -581,8 +583,6 @@ namespace godot
 	}
 	void WFCScheduler::print_effects(const HashSet<int64_t>& effects) const
 	{
-		ResourceLoader* resource_loader = ResourceLoader::get_singleton();
-
 		String effects_names{};
 		for (int64_t effect_id: effects)
 		{

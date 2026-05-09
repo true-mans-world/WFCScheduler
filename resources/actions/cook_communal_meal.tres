@@ -3,6 +3,7 @@
 [ext_resource type="LocationResource" uid="uid://xq180pukfjyg" path="res://resources/locations/tavern_kitchen.tres" id="1_nkoro"]
 [ext_resource type="EffectResource" uid="uid://kxra0qov7go6" path="res://resources/effects/meal_available.tres" id="2_o6sqb"]
 [ext_resource type="EffectResource" uid="uid://c4ms6n6gb2mqj" path="res://resources/effects/has_food_crate.tres" id="3_12jvr"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_o6sqb"]
 [ext_resource type="EffectResource" uid="uid://dp8ajllf7srdo" path="res://resources/effects/kitchen_prepared.tres" id="4_ghpk5"]
 
 [resource]
@@ -10,5 +11,5 @@ display_name = "Cook Communal Meal"
 allowed_roles = Array[int]([2])
 possible_locations = Array[LocationResource]([ExtResource("1_nkoro")])
 required_effects = Array[EffectResource]([ExtResource("4_ghpk5"), ExtResource("3_12jvr")])
-produced_effects = Array[EffectResource]([ExtResource("2_o6sqb")])
+produced_effects = Array[EffectResource]([ExtResource("2_o6sqb"), ExtResource("3_o6sqb")])
 removed_effects = Array[EffectResource]([ExtResource("3_12jvr"), ExtResource("4_ghpk5")])
