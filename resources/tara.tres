@@ -1,8 +1,14 @@
-[gd_resource type="NPCResource" format=3 uid="uid://riokh0bnrcem"]
+[gd_resource type="NPCResource" format=3 uid="uid://ckp7s5xw6u1p8"]
 
 [ext_resource type="EffectResource" uid="uid://dwcc0sbflep7p" path="res://resources/effects/off_duty.tres" id="1_wh6r1"]
 [ext_resource type="ActionResource" uid="uid://cusclpxdv7ohu" path="res://resources/actions/start_guard_shift.tres" id="2_r6dkr"]
 [ext_resource type="ActionResource" uid="uid://duu87yuimsv1a" path="res://resources/actions/patrol_streets.tres" id="3_kh70w"]
+[ext_resource type="ActionResource" uid="uid://bdybw6x7l8xt0" path="res://resources/actions/sleep.tres" id="4_kh70w"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_qs3kk"]
+action = ExtResource("4_kh70w")
+duration = 8
+repeat_daily = true
 
 [sub_resource type="PredefinedActionResource" id="PredefinedActionResource_7y4dr"]
 action = ExtResource("2_r6dkr")
@@ -18,4 +24,4 @@ repeat_daily = true
 [resource]
 display_name = "Tara"
 current_effects = Array[EffectResource]([ExtResource("1_wh6r1")])
-predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_7y4dr"), SubResource("PredefinedActionResource_wh6r1")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_qs3kk"), SubResource("PredefinedActionResource_7y4dr"), SubResource("PredefinedActionResource_wh6r1")])

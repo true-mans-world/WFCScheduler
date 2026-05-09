@@ -1,0 +1,53 @@
+[gd_resource type="NPCResource" format=3 uid="uid://b1foqywjdilko"]
+
+[ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="1_fhk3o"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="2_c2gjf"]
+[ext_resource type="ActionResource" uid="uid://cqiucsikls6uw" path="res://resources/actions/open_tavern.tres" id="3_jg4bq"]
+[ext_resource type="ActionResource" uid="uid://bdybw6x7l8xt0" path="res://resources/actions/sleep.tres" id="3_mld3h"]
+[ext_resource type="ActionResource" uid="uid://dhh0ltksl5ros" path="res://resources/actions/load_food_crate.tres" id="4_ma383"]
+[ext_resource type="ActionResource" uid="uid://b4odwbo4ifnco" path="res://resources/actions/prepare_kitchen.tres" id="5_vtyf8"]
+[ext_resource type="ActionResource" uid="uid://b6o6y83oh87u7" path="res://resources/actions/serve_customers.tres" id="7_s4c8y"]
+[ext_resource type="ActionResource" uid="uid://dbxxdie10i73r" path="res://resources/actions/close_tavern.tres" id="8_b1xur"]
+[ext_resource type="ActionResource" uid="uid://g5g0mrtknwv8" path="res://resources/actions/cook_communal_meal.tres" id="10_13qgq"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_il2yt"]
+action = ExtResource("3_mld3h")
+duration = 6
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_sjmkm"]
+action = ExtResource("3_jg4bq")
+start_time_slot = 6
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_fhk3o"]
+action = ExtResource("4_ma383")
+start_time_slot = 7
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_13qgq"]
+action = ExtResource("5_vtyf8")
+start_time_slot = 8
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_s4c8y"]
+action = ExtResource("10_13qgq")
+start_time_slot = 9
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ma383"]
+action = ExtResource("7_s4c8y")
+start_time_slot = 10
+duration = 11
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_bcdoy"]
+action = ExtResource("8_b1xur")
+start_time_slot = 21
+repeat_daily = true
+
+[resource]
+display_name = "Sella"
+role = 2
+current_effects = Array[EffectResource]([ExtResource("1_fhk3o"), ExtResource("2_c2gjf")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_il2yt"), SubResource("PredefinedActionResource_sjmkm"), SubResource("PredefinedActionResource_fhk3o"), SubResource("PredefinedActionResource_13qgq"), SubResource("PredefinedActionResource_s4c8y"), SubResource("PredefinedActionResource_ma383"), SubResource("PredefinedActionResource_bcdoy")])

@@ -2,6 +2,7 @@
 
 [ext_resource type="EffectResource" uid="uid://5hrq3ej0nero" path="res://resources/effects/market_close.tres" id="1_okf5w"]
 [ext_resource type="EffectResource" uid="uid://civjgoiyk1gri" path="res://resources/effects/tavern_close.tres" id="2_juybb"]
+[ext_resource type="EffectResource" uid="uid://dbib542hidtbo" path="res://resources/effects/clinic_close.tres" id="3_obs4d"]
 
 [resource]
-global_effects = Array[EffectResource]([ExtResource("1_okf5w"), ExtResource("2_juybb")])
+global_effects = Array[EffectResource]([ExtResource("1_okf5w"), ExtResource("2_juybb"), ExtResource("3_obs4d")])

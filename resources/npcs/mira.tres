@@ -1,0 +1,50 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cfipvdqptcemf"]
+
+[ext_resource type="EffectResource" uid="uid://dog1e6gikecfp" path="res://resources/effects/rested.tres" id="1_t280u"]
+[ext_resource type="ActionResource" uid="uid://bdybw6x7l8xt0" path="res://resources/actions/sleep.tres" id="2_8v6qm"]
+[ext_resource type="ActionResource" uid="uid://dd661mbdwwu8o" path="res://resources/actions/open_market_stall.tres" id="2_omua0"]
+[ext_resource type="ActionResource" uid="uid://dhh0ltksl5ros" path="res://resources/actions/load_food_crate.tres" id="3_8v6qm"]
+[ext_resource type="ActionResource" uid="uid://dpu1eue1sgvgp" path="res://resources/actions/restock_market.tres" id="4_uutrv"]
+[ext_resource type="ActionResource" uid="uid://dwe34ddu20u05" path="res://resources/actions/supply_tavern.tres" id="5_5xgyl"]
+[ext_resource type="ActionResource" uid="uid://brcawbbvswca8" path="res://resources/actions/close_market_stall.tres" id="6_panr0"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_5xgyl"]
+action = ExtResource("2_8v6qm")
+duration = 7
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_t280u"]
+action = ExtResource("2_omua0")
+start_time_slot = 7
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_s20l7"]
+action = ExtResource("3_8v6qm")
+start_time_slot = 8
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_lj8tw"]
+action = ExtResource("4_uutrv")
+start_time_slot = 9
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_omua0"]
+action = ExtResource("3_8v6qm")
+start_time_slot = 10
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_uutrv"]
+action = ExtResource("5_5xgyl")
+start_time_slot = 11
+repeat_daily = true
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_panr0"]
+action = ExtResource("6_panr0")
+start_time_slot = 18
+repeat_daily = true
+
+[resource]
+display_name = "Mira"
+role = 1
+current_effects = Array[EffectResource]([ExtResource("1_t280u")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_5xgyl"), SubResource("PredefinedActionResource_t280u"), SubResource("PredefinedActionResource_s20l7"), SubResource("PredefinedActionResource_lj8tw"), SubResource("PredefinedActionResource_omua0"), SubResource("PredefinedActionResource_uutrv"), SubResource("PredefinedActionResource_panr0")])

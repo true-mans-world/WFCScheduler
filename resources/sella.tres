@@ -1,4 +1,4 @@
-[gd_resource type="NPCResource" format=3 uid="uid://udtrkww7340u"]
+[gd_resource type="NPCResource" format=3 uid="uid://b1foqywjdilko"]
 
 [ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="1_fhk3o"]
 [ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="2_c2gjf"]

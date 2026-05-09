@@ -1,9 +1,15 @@
-[gd_resource type="NPCResource" format=3 uid="uid://beymkmpusr4l4"]
+[gd_resource type="NPCResource" format=3 uid="uid://ijgwe0iquxlr"]
 
 [ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="1_poi1b"]
 [ext_resource type="EffectResource" uid="uid://jtyvfy1fxpiw" path="res://resources/effects/injured.tres" id="2_23nlu"]
 [ext_resource type="ActionResource" uid="uid://cifc48wyl2i6k" path="res://resources/actions/receive_treatment.tres" id="3_j5ruf"]
 [ext_resource type="ActionResource" uid="uid://dq4w7xlaju5nc" path="res://resources/actions/start_festival.tres" id="4_x3kgd"]
+[ext_resource type="ActionResource" uid="uid://bdybw6x7l8xt0" path="res://resources/actions/sleep.tres" id="5_x3kgd"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_jxxmh"]
+action = ExtResource("5_x3kgd")
+duration = 8
+repeat_daily = true
 
 [sub_resource type="PredefinedActionResource" id="PredefinedActionResource_mjcl7"]
 action = ExtResource("3_j5ruf")
@@ -18,4 +24,4 @@ repeat_daily = true
 display_name = "Ivo"
 role = 4
 current_effects = Array[EffectResource]([ExtResource("1_poi1b"), ExtResource("2_23nlu")])
-predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_mjcl7"), SubResource("PredefinedActionResource_23nlu")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_jxxmh"), SubResource("PredefinedActionResource_mjcl7"), SubResource("PredefinedActionResource_23nlu")])

@@ -1,8 +1,14 @@
-[gd_resource type="NPCResource" format=3 uid="uid://drho8hjdulmk0"]
+[gd_resource type="NPCResource" format=3 uid="uid://bbwp8kja1jlut"]
 
 [ext_resource type="EffectResource" uid="uid://dog1e6gikecfp" path="res://resources/effects/rested.tres" id="1_ysvfn"]
 [ext_resource type="ActionResource" uid="uid://c147vcdrl6qxd" path="res://resources/actions/open_clinic.tres" id="2_wnx0j"]
 [ext_resource type="ActionResource" uid="uid://e4yc4vf3t4tw" path="res://resources/actions/prepare_medicine.tres" id="3_3gnbd"]
+[ext_resource type="ActionResource" uid="uid://bdybw6x7l8xt0" path="res://resources/actions/sleep.tres" id="4_3gnbd"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_3018v"]
+action = ExtResource("4_3gnbd")
+duration = 8
+repeat_daily = true
 
 [sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ysvfn"]
 action = ExtResource("2_wnx0j")
@@ -18,4 +24,4 @@ repeat_daily = true
 display_name = "Nella"
 role = 3
 current_effects = Array[EffectResource]([ExtResource("1_ysvfn")])
-predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_ysvfn"), SubResource("PredefinedActionResource_wnx0j")])
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_3018v"), SubResource("PredefinedActionResource_ysvfn"), SubResource("PredefinedActionResource_wnx0j")])

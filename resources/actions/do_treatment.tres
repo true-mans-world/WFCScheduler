@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://difycbyl4ii1l"]
+
+[ext_resource type="LocationResource" uid="uid://bmqb1he7ask0p" path="res://resources/locations/clinic.tres" id="1_0yihw"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="2_y5x4e"]
+[ext_resource type="EffectResource" uid="uid://c5we5qehpy2bo" path="res://resources/effects/clinic_open.tres" id="4_wb2y4"]
+[ext_resource type="EffectResource" uid="uid://dje8vv5bmsxxy" path="res://resources/effects/medicine_stocked.tres" id="5_wlyau"]
+
+[resource]
+display_name = "Do Treatment"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_0yihw")])
+required_effects = Array[EffectResource]([ExtResource("4_wb2y4"), ExtResource("5_wlyau")])
+produced_effects = Array[EffectResource]([ExtResource("2_y5x4e")])

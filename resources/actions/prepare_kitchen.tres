@@ -5,11 +5,10 @@
 [ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="3_k5gdq"]
 [ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_lw2f4"]
 [ext_resource type="EffectResource" uid="uid://b27adk23n878f" path="res://resources/effects/hungry.tres" id="4_k5gdq"]
-[ext_resource type="EffectResource" uid="uid://ca54qnw0d5k12" path="res://resources/effects/tavern_supplied.tres" id="4_ly0t0"]
 
 [resource]
 display_name = "Prepare Kitchen"
 allowed_roles = Array[int]([2])
 possible_locations = Array[LocationResource]([ExtResource("1_01i1v")])
-required_effects = Array[EffectResource]([ExtResource("3_k5gdq"), ExtResource("4_ly0t0")])
+required_effects = Array[EffectResource]([ExtResource("3_k5gdq")])
 produced_effects = Array[EffectResource]([ExtResource("2_lw2f4"), ExtResource("3_lw2f4"), ExtResource("4_k5gdq")])
