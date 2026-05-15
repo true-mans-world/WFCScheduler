@@ -39,7 +39,7 @@ namespace godot
 		int64_t get_elapsed_usec(const std::chrono::steady_clock::time_point& p_start_time)
 		{
 			const auto elapsed = std::chrono::steady_clock::now() - p_start_time;
-			return std::chrono::duration_cast<std::chrono::microseconds>(elapsed).count();
+			return std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count();
 		}
 
 	} // namespace
@@ -160,7 +160,7 @@ namespace godot
 			return result;
 		}
 
-		csv_file->store_line("number_of_npcs,number_of_time_slots,total_time_usec,total_attempts,average_time_per_attempt_usec");
+		csv_file->store_line("number_of_npcs,number_of_time_slots,total_time_ms,total_attempts,average_time_per_attempt_ms");
 
 		for (int npc_count = 1; npc_count <= static_cast<int>(npc_ids.size()); npc_count++)
 		{
