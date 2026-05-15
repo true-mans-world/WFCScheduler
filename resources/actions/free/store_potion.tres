@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dgbw5g46i4p13"]
+
+[ext_resource type="LocationResource" uid="uid://cag7bnok6gjqe" path="res://resources/locations/alchemy_hut.tres" id="1_xa488"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_8rr5s"]
+[ext_resource type="EffectResource" uid="uid://bnainaa1lwqs6" path="res://resources/effects/has_potion.tres" id="3_c03mh"]
+
+[resource]
+display_name = "Store Potion"
+allowed_roles = Array[int]([4, 0, 3])
+possible_locations = Array[LocationResource]([ExtResource("1_xa488"), ExtResource("2_8rr5s")])
+required_effects = Array[EffectResource]([ExtResource("3_c03mh")])
+removed_effects = Array[EffectResource]([ExtResource("3_c03mh")])
+resource_name = "Store Potion"

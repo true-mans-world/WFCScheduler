@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://defvbuniw3my4"]
+
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="1_k7san"]
+[ext_resource type="EffectResource" uid="uid://d1r2ls8vc6h6v" path="res://resources/effects/festival_active.tres" id="2_ajirh"]
+
+[resource]
+display_name = "Start Festival"
+allowed_roles = Array[int]([0])
+possible_locations = Array[LocationResource]([ExtResource("1_k7san")])
+produced_effects = Array[EffectResource]([ExtResource("2_ajirh")])
+resource_name = "Start Festival"

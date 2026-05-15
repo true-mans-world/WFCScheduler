@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c2nfkbo0xdtnb"]
+
+[ext_resource type="LocationResource" uid="uid://dgwhwy7tywrc6" path="res://resources/locations/kitchen.tres" id="1_76d1g"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="2_52fpg"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="3_w3c2r"]
+[ext_resource type="EffectResource" uid="uid://kdnxubymxiki" path="res://resources/effects/has_fish.tres" id="4_ynlwa"]
+
+[resource]
+display_name = "Cook Fish"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_76d1g"), ExtResource("2_52fpg"), ExtResource("3_w3c2r")])
+required_effects = Array[EffectResource]([ExtResource("4_ynlwa")])
+removed_effects = Array[EffectResource]([ExtResource("4_ynlwa")])
+resource_name = "Cook Fish"

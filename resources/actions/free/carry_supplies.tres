@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bmwiolq32piln"]
+
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="1_os6if"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="2_kx2b4"]
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="3_kxffp"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="4_3nof7"]
+
+[resource]
+display_name = "Carry Supplies"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_os6if"), ExtResource("2_kx2b4"), ExtResource("3_kxffp")])
+produced_effects = Array[EffectResource]([ExtResource("4_3nof7")])
+resource_name = "Carry Supplies"

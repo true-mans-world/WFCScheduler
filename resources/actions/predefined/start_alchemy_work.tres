@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dgtmlr5c30wuq"]
+
+[ext_resource type="LocationResource" uid="uid://cag7bnok6gjqe" path="res://resources/locations/alchemy_hut.tres" id="1_3phsp"]
+[ext_resource type="EffectResource" uid="uid://dr855gdn2sqe" path="res://resources/effects/on_alchemy_shift.tres" id="2_xsl3e"]
+
+[resource]
+display_name = "Start Alchemy Work"
+allowed_roles = Array[int]([4])
+possible_locations = Array[LocationResource]([ExtResource("1_3phsp")])
+produced_effects = Array[EffectResource]([ExtResource("2_xsl3e")])
+resource_name = "Start Alchemy Work"

@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://cks4xf8aukm0j"]
+
+[resource]
+display_name = "Library"
+max_people = 25
+resource_name = "Library"

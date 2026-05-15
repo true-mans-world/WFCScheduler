@@ -1,0 +1,12 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c4lsbqhtqrjbj"]
+
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="1_4qx2h"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="2_07pwi"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="3_8h3qw"]
+
+[resource]
+display_name = "Move Crates"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_4qx2h"), ExtResource("2_07pwi")])
+produced_effects = Array[EffectResource]([ExtResource("3_8h3qw")])
+resource_name = "Move Crates"

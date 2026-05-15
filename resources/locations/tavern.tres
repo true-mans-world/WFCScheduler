@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://c364t55xaop8d"]
+
+[resource]
+display_name = "Tavern"
+max_people = 45
+resource_name = "Tavern"

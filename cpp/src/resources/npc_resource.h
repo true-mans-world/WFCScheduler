@@ -45,19 +45,18 @@ namespace godot
 		GDCLASS(NPCResource, Resource);
 
 	public:
-		enum NPCRole
-		{
-			ROLE_GUARD = 0,
+		enum NPCRole {
+			ROLE_CITIZEN = 0,
 			ROLE_MERCHANT = 1,
-			ROLE_COOK = 2,
-			ROLE_HEALER = 3,
-			ROLE_VILLAGER = 4,
+			ROLE_GUARD = 2,
+			ROLE_WORKER = 3,
+			ROLE_ALCHEMIST = 4,
+			ROLE_INNKEEPER = 5,
 		};
 
 	private:
 		String display_name = "";
 		NPCRole role = ROLE_GUARD;
-		Ref<LocationResource> home_location;
 		TypedArray<EffectResource> current_effects;
 		TypedArray<PredefinedActionResource> predefined_actions;
 
@@ -70,9 +69,6 @@ namespace godot
 
 		void set_role(int p_role);
 		int get_role() const;
-
-		void set_home_location(const Ref<LocationResource>& p_home_location);
-		Ref<LocationResource> get_home_location() const;
 
 		void set_current_effects(const TypedArray<EffectResource>& p_current_effects);
 		TypedArray<EffectResource> get_current_effects() const;

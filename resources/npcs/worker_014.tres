@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://yyet4nea2toy"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_v4bak"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_rykyd"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_eidtr"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_yw2rr"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_c28e3"]
+action = ExtResource("1_v4bak")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_014_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_lyyei"]
+action = ExtResource("1_v4bak")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_014_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_k3smy"]
+action = ExtResource("2_rykyd")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_014_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_6tl7g"]
+action = ExtResource("3_eidtr")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_014_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_cpujj"]
+action = ExtResource("4_yw2rr")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_014_End Worker Shift"
+
+[resource]
+display_name = "Worker_014"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_c28e3"), SubResource("PredefinedActionResource_lyyei"), SubResource("PredefinedActionResource_k3smy"), SubResource("PredefinedActionResource_6tl7g"), SubResource("PredefinedActionResource_cpujj")])
+resource_name = "Worker_014"

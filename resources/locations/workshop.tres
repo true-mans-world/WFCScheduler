@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://dlfwnsf17euk1"]
+
+[resource]
+display_name = "Workshop"
+max_people = 35
+resource_name = "Workshop"

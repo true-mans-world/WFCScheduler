@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://do0dt01tsci16"]
+
+[ext_resource type="LocationResource" uid="uid://bv644r0585lvn" path="res://resources/locations/guard_barracks.tres" id="1_6lkks"]
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="2_7capl"]
+[ext_resource type="EffectResource" uid="uid://b76u8mixqgydk" path="res://resources/effects/alarm_active.tres" id="3_b18hg"]
+
+[resource]
+display_name = "Cancel Alarm"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_6lkks"), ExtResource("2_7capl")])
+required_effects = Array[EffectResource]([ExtResource("3_b18hg")])
+removed_effects = Array[EffectResource]([ExtResource("3_b18hg")])
+resource_name = "Cancel Alarm"

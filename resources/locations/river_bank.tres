@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://ng5k8r4cq5og"]
+
+[resource]
+display_name = "River Bank"
+max_people = 40
+resource_name = "River Bank"

@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bhoi6sf45a6t"]
+
+[ext_resource type="LocationResource" uid="uid://cks4xf8aukm0j" path="res://resources/locations/library.tres" id="1_7v4lm"]
+[ext_resource type="EffectResource" uid="uid://b8ymvtynjuvsk" path="res://resources/effects/has_book.tres" id="2_ccysd"]
+
+[resource]
+display_name = "Borrow Book"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_7v4lm")])
+produced_effects = Array[EffectResource]([ExtResource("2_ccysd")])
+resource_name = "Borrow Book"

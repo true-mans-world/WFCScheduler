@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://dst8v4biht6uk"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_alyxf"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_gkmr4"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_6gpxm"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_p1qad"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_nfgbs"]
+action = ExtResource("1_alyxf")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_008_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8tadw"]
+action = ExtResource("1_alyxf")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_008_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_qpuk3"]
+action = ExtResource("2_gkmr4")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_008_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_55cqy"]
+action = ExtResource("3_6gpxm")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_008_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_7yeku"]
+action = ExtResource("4_p1qad")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_008_End Worker Shift"
+
+[resource]
+display_name = "Worker_008"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_nfgbs"), SubResource("PredefinedActionResource_8tadw"), SubResource("PredefinedActionResource_qpuk3"), SubResource("PredefinedActionResource_55cqy"), SubResource("PredefinedActionResource_7yeku")])
+resource_name = "Worker_008"

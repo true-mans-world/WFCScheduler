@@ -8,8 +8,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/typed_array.hpp>
 
-namespace godot
-{
+namespace godot {
 
 	class WFCScheduler : public RefCounted {
 		GDCLASS(WFCScheduler, RefCounted);

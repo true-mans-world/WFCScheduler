@@ -3,3 +3,4 @@
 [resource]
 effect_name = "festival_active"
 scope = 1
+resource_name = "festival_active"

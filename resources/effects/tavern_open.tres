@@ -1,5 +1,6 @@
 [gd_resource type="EffectResource" format=3 uid="uid://djfyi1iuy14sg"]
 
 [resource]
-effect_name = "Taven Close"
+effect_name = "tavern_open"
 scope = 1
+resource_name = "tavern_open"

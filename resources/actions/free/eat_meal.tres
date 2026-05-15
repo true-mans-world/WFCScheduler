@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dccp8id8v3yod"]
+
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="1_2csgj"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="2_r5cwr"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="3_gx1j1"]
+
+[resource]
+display_name = "Eat Meal"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_2csgj"), ExtResource("2_r5cwr"), ExtResource("3_gx1j1")])
+resource_name = "Eat Meal"

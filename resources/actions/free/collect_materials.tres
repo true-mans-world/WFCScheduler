@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cq23cqbfuha7a"]
+
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="1_jtjg1"]
+[ext_resource type="LocationResource" uid="uid://5xm6i0c1t3jo" path="res://resources/locations/forest_edge.tres" id="2_ea10q"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="3_obn6q"]
+[ext_resource type="EffectResource" uid="uid://bk1d5adts245n" path="res://resources/effects/has_materials.tres" id="4_sdnvl"]
+
+[resource]
+display_name = "Collect Materials"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_jtjg1"), ExtResource("2_ea10q"), ExtResource("3_obn6q")])
+produced_effects = Array[EffectResource]([ExtResource("4_sdnvl")])
+resource_name = "Collect Materials"

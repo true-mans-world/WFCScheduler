@@ -11,8 +11,7 @@ namespace godot
 		GDCLASS(EffectResource, Resource);
 
 	public:
-		enum EffectScope
-		{
+		enum EffectScope {
 			NPC_LOCAL = 0,
 			GLOBAL = 1,
 		};

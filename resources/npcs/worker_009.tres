@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://rf201piedjtw"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_ws7f7"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_5yw1m"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_mam68"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_l2y4r"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_g48rc"]
+action = ExtResource("1_ws7f7")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_009_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_pft00"]
+action = ExtResource("1_ws7f7")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_009_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_fbrkb"]
+action = ExtResource("2_5yw1m")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_009_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_jd82l"]
+action = ExtResource("3_mam68")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_009_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_w4a0o"]
+action = ExtResource("4_l2y4r")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_009_End Worker Shift"
+
+[resource]
+display_name = "Worker_009"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_g48rc"), SubResource("PredefinedActionResource_pft00"), SubResource("PredefinedActionResource_fbrkb"), SubResource("PredefinedActionResource_jd82l"), SubResource("PredefinedActionResource_w4a0o")])
+resource_name = "Worker_009"

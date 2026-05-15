@@ -1,0 +1,9 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bkdiw8snuxgrn"]
+
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="1_xilry"]
+
+[resource]
+display_name = "Inspect Gate"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_xilry")])
+resource_name = "Inspect Gate"

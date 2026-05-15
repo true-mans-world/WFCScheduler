@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://uvvtjvdqumcv"]
+
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="1_14t7t"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_ncqdd"]
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="3_8xg1m"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="4_rj48x"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="5_br3cm"]
+
+[resource]
+display_name = "Idle"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_14t7t"), ExtResource("2_ncqdd"), ExtResource("3_8xg1m"), ExtResource("4_rj48x"), ExtResource("5_br3cm")])
+resource_name = "Idle"

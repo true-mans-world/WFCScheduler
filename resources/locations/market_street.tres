@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://bvo37hxtfrnnb"]
+
+[resource]
+display_name = "Market Street"
+max_people = 55
+resource_name = "Market Street"

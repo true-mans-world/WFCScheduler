@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cl5bp3p87qpyi"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_qwlcj"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_oqami"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_f0l0l"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_6tjo4"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_vl6tf"]
+action = ExtResource("1_qwlcj")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_016_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_jr5eh"]
+action = ExtResource("1_qwlcj")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_016_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_kvoo7"]
+action = ExtResource("2_oqami")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_016_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ga44x"]
+action = ExtResource("3_f0l0l")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_016_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_varcc"]
+action = ExtResource("4_6tjo4")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_016_End Worker Shift"
+
+[resource]
+display_name = "Worker_016"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_vl6tf"), SubResource("PredefinedActionResource_jr5eh"), SubResource("PredefinedActionResource_kvoo7"), SubResource("PredefinedActionResource_ga44x"), SubResource("PredefinedActionResource_varcc")])
+resource_name = "Worker_016"

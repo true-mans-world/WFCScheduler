@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c3vda1dnj6ebb"]
+
+[ext_resource type="LocationResource" uid="uid://cc20ndle56ins" path="res://resources/locations/town_hall.tres" id="1_nnnvf"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_iodob"]
+[ext_resource type="EffectResource" uid="uid://0ofnafo5paoj" path="res://resources/effects/on_citizen_service.tres" id="3_s2qnw"]
+
+[resource]
+display_name = "End Citizen Service"
+allowed_roles = Array[int]([0])
+possible_locations = Array[LocationResource]([ExtResource("1_nnnvf"), ExtResource("2_iodob")])
+required_effects = Array[EffectResource]([ExtResource("3_s2qnw")])
+removed_effects = Array[EffectResource]([ExtResource("3_s2qnw")])
+resource_name = "End Citizen Service"

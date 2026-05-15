@@ -1,0 +1,15 @@
+[gd_resource type="ActionResource" format=3 uid="uid://800ciu6dimc8"]
+
+[ext_resource type="LocationResource" uid="uid://cks4xf8aukm0j" path="res://resources/locations/library.tres" id="1_c6gjq"]
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="2_qc8a0"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="3_23c7p"]
+[ext_resource type="EffectResource" uid="uid://vbo61pxe2ymg" path="res://resources/effects/read_book.tres" id="4_1nsg8"]
+[ext_resource type="EffectResource" uid="uid://b8ymvtynjuvsk" path="res://resources/effects/has_book.tres" id="5_o6g06"]
+
+[resource]
+display_name = "Read Book"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_c6gjq"), ExtResource("2_qc8a0"), ExtResource("3_23c7p")])
+required_effects = Array[EffectResource]([ExtResource("5_o6g06")])
+produced_effects = Array[EffectResource]([ExtResource("4_1nsg8")])
+resource_name = "Read Book"

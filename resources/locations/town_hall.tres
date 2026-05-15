@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://cc20ndle56ins"]
+
+[resource]
+display_name = "Town Hall"
+max_people = 30
+resource_name = "Town Hall"

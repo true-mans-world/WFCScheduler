@@ -1,0 +1,37 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cavlj8qgfql"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_gt1bc"]
+[ext_resource type="ActionResource" uid="uid://uoqk60cdpbls" path="res://resources/actions/predefined/start_merchant_work.tres" id="2_g703t"]
+[ext_resource type="ActionResource" uid="uid://bk6fwu6ec771c" path="res://resources/actions/predefined/merchant_work.tres" id="3_ik247"]
+[ext_resource type="ActionResource" uid="uid://b8yr12ig3bn0e" path="res://resources/actions/predefined/end_merchant_work.tres" id="4_5aukj"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_m8d1s"]
+action = ExtResource("1_gt1bc")
+duration = 8
+repeat_daily = true
+resource_name = "Merchant_002_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_a4582"]
+action = ExtResource("2_g703t")
+start_time_slot = 8
+repeat_daily = true
+resource_name = "Merchant_002_Start Merchant Work"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_rluw7"]
+action = ExtResource("3_ik247")
+start_time_slot = 9
+duration = 7
+repeat_daily = true
+resource_name = "Merchant_002_Merchant Work"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_atgio"]
+action = ExtResource("4_5aukj")
+start_time_slot = 16
+repeat_daily = true
+resource_name = "Merchant_002_End Merchant Work"
+
+[resource]
+display_name = "Merchant_002"
+role = 1
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_m8d1s"), SubResource("PredefinedActionResource_a4582"), SubResource("PredefinedActionResource_rluw7"), SubResource("PredefinedActionResource_atgio")])
+resource_name = "Merchant_002"

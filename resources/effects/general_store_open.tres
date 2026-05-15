@@ -1,0 +1,6 @@
+[gd_resource type="EffectResource" format=3 uid="uid://df0f3tjvlq3we"]
+
+[resource]
+effect_name = "general_store_open"
+scope = 1
+resource_name = "general_store_open"

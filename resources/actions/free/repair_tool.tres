@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://b7ylqupebgfqx"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_tbhe2"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="2_0mc3k"]
+
+[resource]
+display_name = "Repair Tool"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_tbhe2"), ExtResource("2_0mc3k")])
+resource_name = "Repair Tool"

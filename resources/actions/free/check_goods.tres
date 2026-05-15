@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dlb6p0frb6io4"]
+
+[ext_resource type="LocationResource" uid="uid://bwc5qf3nyr6ob" path="res://resources/locations/general_store.tres" id="1_fll7w"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_iqbou"]
+
+[resource]
+display_name = "Check Goods"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_fll7w"), ExtResource("2_iqbou")])
+resource_name = "Check Goods"

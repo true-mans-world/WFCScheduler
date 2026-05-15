@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://w7spp1d2p6yc"]
+
+[resource]
+effect_name = "on_guard_duty"
+resource_name = "on_guard_duty"

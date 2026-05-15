@@ -1,0 +1,9 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cquvrlm2ywe4j"]
+
+[ext_resource type="LocationResource" uid="uid://cks4xf8aukm0j" path="res://resources/locations/library.tres" id="1_tm685"]
+
+[resource]
+display_name = "Visit Library"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_tm685")])
+resource_name = "Visit Library"

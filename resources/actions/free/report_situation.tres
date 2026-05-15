@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c5l5nvnrr4y2t"]
+
+[ext_resource type="LocationResource" uid="uid://bv644r0585lvn" path="res://resources/locations/guard_barracks.tres" id="1_o44ol"]
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="2_muybv"]
+
+[resource]
+display_name = "Report Situation"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_o44ol"), ExtResource("2_muybv")])
+resource_name = "Report Situation"

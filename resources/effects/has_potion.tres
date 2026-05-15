@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://bnainaa1lwqs6"]
+
+[resource]
+effect_name = "has_potion"
+resource_name = "has_potion"

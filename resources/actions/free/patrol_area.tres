@@ -1,0 +1,12 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dptgqp3xeo47k"]
+
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="1_tkcm1"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="2_7kfsa"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="3_qs0sh"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="4_isu4q"]
+
+[resource]
+display_name = "Patrol Area"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_tkcm1"), ExtResource("2_7kfsa"), ExtResource("3_qs0sh"), ExtResource("4_isu4q")])
+resource_name = "Patrol Area"

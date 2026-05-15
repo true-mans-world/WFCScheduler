@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://2ouum01km2y5"]
+
+[ext_resource type="LocationResource" uid="uid://yfcg04qcpfk7" path="res://resources/locations/well.tres" id="1_radb5"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="2_eku3i"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="3_j5doc"]
+
+[resource]
+display_name = "Drink Water"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_radb5"), ExtResource("2_eku3i"), ExtResource("3_j5doc")])
+resource_name = "Drink Water"

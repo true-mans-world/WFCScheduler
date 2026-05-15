@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://0v0np1koyybq"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_0qlwe"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_56gqa"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_b0nbj"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_wbrhx"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_uw7gp"]
+action = ExtResource("1_0qlwe")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_015_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_rnr2p"]
+action = ExtResource("1_0qlwe")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_015_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_4x528"]
+action = ExtResource("2_56gqa")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_015_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_15n1f"]
+action = ExtResource("3_b0nbj")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_015_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_jynyr"]
+action = ExtResource("4_wbrhx")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_015_End Worker Shift"
+
+[resource]
+display_name = "Worker_015"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_uw7gp"), SubResource("PredefinedActionResource_rnr2p"), SubResource("PredefinedActionResource_4x528"), SubResource("PredefinedActionResource_15n1f"), SubResource("PredefinedActionResource_jynyr")])
+resource_name = "Worker_015"

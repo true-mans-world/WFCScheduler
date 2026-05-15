@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://0ofnafo5paoj"]
+
+[resource]
+effect_name = "on_citizen_service"
+resource_name = "on_citizen_service"

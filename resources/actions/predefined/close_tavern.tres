@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://ckoird2bu1ptr"]
+
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="1_84nkk"]
+[ext_resource type="EffectResource" uid="uid://c7dn32iclena1" path="res://resources/effects/on_tavern_shift.tres" id="2_0vbq4"]
+[ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="3_8gftl"]
+
+[resource]
+display_name = "Close Tavern"
+allowed_roles = Array[int]([5])
+possible_locations = Array[LocationResource]([ExtResource("1_84nkk")])
+required_effects = Array[EffectResource]([ExtResource("2_0vbq4"), ExtResource("3_8gftl")])
+removed_effects = Array[EffectResource]([ExtResource("2_0vbq4"), ExtResource("3_8gftl")])
+resource_name = "Close Tavern"

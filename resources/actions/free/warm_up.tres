@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://gv6nwjmtqf13"]
+
+[ext_resource type="LocationResource" uid="uid://d06qwsmqu0ycl" path="res://resources/locations/training_yard.tres" id="1_b7ggf"]
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="2_rhfob"]
+[ext_resource type="LocationResource" uid="uid://bv644r0585lvn" path="res://resources/locations/guard_barracks.tres" id="3_yrar4"]
+[ext_resource type="EffectResource" uid="uid://2u1ardu6d2mm" path="res://resources/effects/ready_to_train.tres" id="4_xolqh"]
+
+[resource]
+display_name = "Warm Up"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_b7ggf"), ExtResource("2_rhfob"), ExtResource("3_yrar4")])
+produced_effects = Array[EffectResource]([ExtResource("4_xolqh")])
+resource_name = "Warm Up"

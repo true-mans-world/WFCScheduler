@@ -1,0 +1,37 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cpgjnj5pa67a7"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_bwue3"]
+[ext_resource type="ActionResource" uid="uid://djx8l1748eld7" path="res://resources/actions/predefined/start_tavern_shift.tres" id="2_s4t2v"]
+[ext_resource type="ActionResource" uid="uid://b1mkqwjcmjux5" path="res://resources/actions/predefined/tavern_service.tres" id="3_kbwo5"]
+[ext_resource type="ActionResource" uid="uid://djui2is5o4ds8" path="res://resources/actions/predefined/end_tavern_shift.tres" id="4_ikybn"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_bs02p"]
+action = ExtResource("1_bwue3")
+duration = 8
+repeat_daily = true
+resource_name = "Innkeeper_008_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_6i3kn"]
+action = ExtResource("2_s4t2v")
+start_time_slot = 16
+repeat_daily = true
+resource_name = "Innkeeper_008_Start Tavern Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_noce6"]
+action = ExtResource("3_kbwo5")
+start_time_slot = 17
+duration = 5
+repeat_daily = true
+resource_name = "Innkeeper_008_Tavern Service"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_v1dhx"]
+action = ExtResource("4_ikybn")
+start_time_slot = 22
+repeat_daily = true
+resource_name = "Innkeeper_008_End Tavern Shift"
+
+[resource]
+display_name = "Innkeeper_008"
+role = 5
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_bs02p"), SubResource("PredefinedActionResource_6i3kn"), SubResource("PredefinedActionResource_noce6"), SubResource("PredefinedActionResource_v1dhx")])
+resource_name = "Innkeeper_008"

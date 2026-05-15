@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://2u1ardu6d2mm"]
+
+[resource]
+effect_name = "ready_to_train"
+resource_name = "ready_to_train"

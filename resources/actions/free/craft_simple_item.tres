@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bi6hqdo548q31"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_34sjn"]
+[ext_resource type="EffectResource" uid="uid://doalsohm2jf7o" path="res://resources/effects/crafted_item.tres" id="2_5bxvt"]
+[ext_resource type="EffectResource" uid="uid://bk1d5adts245n" path="res://resources/effects/has_materials.tres" id="3_n4m40"]
+
+[resource]
+display_name = "Craft Simple Item"
+allowed_roles = Array[int]([3, 1, 0])
+possible_locations = Array[LocationResource]([ExtResource("1_34sjn")])
+required_effects = Array[EffectResource]([ExtResource("3_n4m40")])
+produced_effects = Array[EffectResource]([ExtResource("2_5bxvt")])
+removed_effects = Array[EffectResource]([ExtResource("3_n4m40")])
+resource_name = "Craft Simple Item"

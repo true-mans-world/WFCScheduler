@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://e2t67qnqgus4"]
+
+[resource]
+effect_name = "on_worker_shift"
+resource_name = "on_worker_shift"

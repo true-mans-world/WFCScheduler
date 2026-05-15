@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://batwgfqlhgwut"]
+
+[resource]
+display_name = "Main Square"
+max_people = 70
+resource_name = "Main Square"

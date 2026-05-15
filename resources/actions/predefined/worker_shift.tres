@@ -1,0 +1,16 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dtafjspqhuyhh"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_fsodl"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_mkvul"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="3_j423s"]
+[ext_resource type="LocationResource" uid="uid://d1hf3sdvvviuo" path="res://resources/locations/farm_field.tres" id="4_kymit"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="5_37jo5"]
+[ext_resource type="EffectResource" uid="uid://e2t67qnqgus4" path="res://resources/effects/on_worker_shift.tres" id="6_jjgsn"]
+
+[resource]
+display_name = "Worker Shift"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_fsodl"), ExtResource("2_mkvul"), ExtResource("3_j423s"), ExtResource("4_kymit")])
+required_effects = Array[EffectResource]([ExtResource("6_jjgsn")])
+removed_effects = Array[EffectResource]([ExtResource("5_37jo5")])
+resource_name = "Worker Shift"

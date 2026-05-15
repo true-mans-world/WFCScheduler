@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cm5r78oei55pi"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_8aw0a"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_iryb8"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_65nki"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_f1pkx"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_7cd14"]
+action = ExtResource("1_8aw0a")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_003_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_wpxt5"]
+action = ExtResource("1_8aw0a")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_003_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8h8x7"]
+action = ExtResource("2_iryb8")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_003_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_cdajk"]
+action = ExtResource("3_65nki")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_003_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_owf5c"]
+action = ExtResource("4_f1pkx")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_003_End Worker Shift"
+
+[resource]
+display_name = "Worker_003"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_7cd14"), SubResource("PredefinedActionResource_wpxt5"), SubResource("PredefinedActionResource_8h8x7"), SubResource("PredefinedActionResource_cdajk"), SubResource("PredefinedActionResource_owf5c")])
+resource_name = "Worker_003"

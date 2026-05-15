@@ -1,0 +1,37 @@
+[gd_resource type="NPCResource" format=3 uid="uid://386w618hodv1"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_vecjy"]
+[ext_resource type="ActionResource" uid="uid://opd7ydukllah" path="res://resources/actions/predefined/start_citizen_service.tres" id="2_pov0f"]
+[ext_resource type="ActionResource" uid="uid://wj4q2ix200yp" path="res://resources/actions/predefined/citizen_service.tres" id="3_rm1q2"]
+[ext_resource type="ActionResource" uid="uid://c3vda1dnj6ebb" path="res://resources/actions/predefined/end_citizen_service.tres" id="4_pa8ky"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_sp4j4"]
+action = ExtResource("1_vecjy")
+duration = 8
+repeat_daily = true
+resource_name = "Citizen_024_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_a38ul"]
+action = ExtResource("2_pov0f")
+start_time_slot = 10
+repeat_daily = true
+resource_name = "Citizen_024_Start Citizen Service"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_1v6p2"]
+action = ExtResource("3_rm1q2")
+start_time_slot = 11
+duration = 3
+repeat_daily = true
+resource_name = "Citizen_024_Citizen Service"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_56ur4"]
+action = ExtResource("4_pa8ky")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Citizen_024_End Citizen Service"
+
+[resource]
+display_name = "Citizen_024"
+role = 0
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_sp4j4"), SubResource("PredefinedActionResource_a38ul"), SubResource("PredefinedActionResource_1v6p2"), SubResource("PredefinedActionResource_56ur4")])
+resource_name = "Citizen_024"

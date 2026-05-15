@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://ccl2y5x6a010l"]
+
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="1_vmeu4"]
+[ext_resource type="EffectResource" uid="uid://djfyi1iuy14sg" path="res://resources/effects/tavern_open.tres" id="2_lb4f7"]
+
+[resource]
+display_name = "Clean Tables"
+allowed_roles = Array[int]([5])
+possible_locations = Array[LocationResource]([ExtResource("1_vmeu4")])
+required_effects = Array[EffectResource]([ExtResource("2_lb4f7")])
+resource_name = "Clean Tables"

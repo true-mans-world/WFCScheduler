@@ -69,26 +69,23 @@ namespace godot
 		ClassDB::bind_method(D_METHOD("get_display_name"), &NPCResource::get_display_name);
 		ClassDB::bind_method(D_METHOD("set_role", "role"), &NPCResource::set_role);
 		ClassDB::bind_method(D_METHOD("get_role"), &NPCResource::get_role);
-		ClassDB::bind_method(D_METHOD("set_home_location", "home_location"), &NPCResource::set_home_location);
-		ClassDB::bind_method(D_METHOD("get_home_location"), &NPCResource::get_home_location);
 		ClassDB::bind_method(D_METHOD("set_current_effects", "current_effects"), &NPCResource::set_current_effects);
 		ClassDB::bind_method(D_METHOD("get_current_effects"), &NPCResource::get_current_effects);
 		ClassDB::bind_method(D_METHOD("set_predefined_actions", "predefined_actions"),
 							 &NPCResource::set_predefined_actions);
 		ClassDB::bind_method(D_METHOD("get_predefined_actions"), &NPCResource::get_predefined_actions);
 
-		BIND_ENUM_CONSTANT(ROLE_GUARD);
+		BIND_ENUM_CONSTANT(ROLE_CITIZEN);
 		BIND_ENUM_CONSTANT(ROLE_MERCHANT);
-		BIND_ENUM_CONSTANT(ROLE_COOK);
-		BIND_ENUM_CONSTANT(ROLE_HEALER);
-		BIND_ENUM_CONSTANT(ROLE_VILLAGER);
+		BIND_ENUM_CONSTANT(ROLE_GUARD);
+		BIND_ENUM_CONSTANT(ROLE_WORKER);
+		BIND_ENUM_CONSTANT(ROLE_ALCHEMIST);
+		BIND_ENUM_CONSTANT(ROLE_INNKEEPER);
 
 		ADD_PROPERTY(PropertyInfo(Variant::STRING, "display_name"), "set_display_name", "get_display_name");
 		ADD_PROPERTY(
-			PropertyInfo(Variant::INT, "role", PROPERTY_HINT_ENUM, "Guard,Merchant,Cook,Healer,Villager"),
+			PropertyInfo(Variant::INT, "role", PROPERTY_HINT_ENUM, "Citizen,Merchant,Guard,Worker,Alchemist,Innkeeper"),
 			"set_role", "get_role");
-		ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "home_location", PROPERTY_HINT_RESOURCE_TYPE, "LocationResource"),
-					 "set_home_location", "get_home_location");
 		ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "current_effects", PROPERTY_HINT_ARRAY_TYPE, "EffectResource"),
 					 "set_current_effects", "get_current_effects");
 		ADD_PROPERTY(
@@ -108,34 +105,12 @@ namespace godot
 
 	void NPCResource::set_role(int p_role)
 	{
-		if (p_role < ROLE_GUARD)
-		{
-			role = ROLE_GUARD;
-			return;
-		}
-
-		if (p_role > ROLE_VILLAGER)
-		{
-			role = ROLE_VILLAGER;
-			return;
-		}
-
 		role = static_cast<NPCRole>(p_role);
 	}
 
 	int NPCResource::get_role() const
 	{
 		return role;
-	}
-
-	void NPCResource::set_home_location(const Ref<LocationResource>& p_home_location)
-	{
-		home_location = p_home_location;
-	}
-
-	Ref<LocationResource> NPCResource::get_home_location() const
-	{
-		return home_location;
 	}
 
 	void NPCResource::set_current_effects(const TypedArray<EffectResource>& p_current_effects)

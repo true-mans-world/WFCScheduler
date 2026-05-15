@@ -1,0 +1,15 @@
+[gd_resource type="ActionResource" format=3 uid="uid://choj43f57wb2p"]
+
+[ext_resource type="LocationResource" uid="uid://cks4xf8aukm0j" path="res://resources/locations/library.tres" id="1_lfrlr"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="2_dmdk4"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="3_i3lm2"]
+[ext_resource type="EffectResource" uid="uid://vbo61pxe2ymg" path="res://resources/effects/read_book.tres" id="4_1x1w4"]
+[ext_resource type="EffectResource" uid="uid://b8ymvtynjuvsk" path="res://resources/effects/has_book.tres" id="5_27d4a"]
+
+[resource]
+display_name = "Discuss Book"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_lfrlr"), ExtResource("2_dmdk4"), ExtResource("3_i3lm2")])
+required_effects = Array[EffectResource]([ExtResource("4_1x1w4")])
+removed_effects = Array[EffectResource]([ExtResource("4_1x1w4"), ExtResource("5_27d4a")])
+resource_name = "Discuss Book"

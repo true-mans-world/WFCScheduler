@@ -17,21 +17,7 @@ namespace godot
 	class ActionResource : public Resource {
 		GDCLASS(ActionResource, Resource);
 
-	public:
-		enum ActionCategory
-		{
-			CATEGORY_BIOLOGICAL = 0,
-			CATEGORY_LEISURE = 1,
-			CATEGORY_GATHERING = 2,
-			CATEGORY_CRAFTING = 3,
-			CATEGORY_TRADING = 4,
-			CATEGORY_SECURITY = 5,
-			CATEGORY_ACADEMIC = 6,
-		};
-
-	private:
 		String display_name = "";
-		ActionCategory category = CATEGORY_BIOLOGICAL;
 		TypedArray<int64_t> allowed_roles;
 		TypedArray<LocationResource> possible_locations;
 		TypedArray<EffectResource> required_effects;
@@ -44,9 +30,6 @@ namespace godot
 	public:
 		void set_display_name(const String& p_display_name);
 		String get_display_name() const;
-
-		void set_category(int p_category);
-		int get_category() const;
 
 		void set_allowed_roles(const TypedArray<int64_t>& p_allowed_roles);
 		TypedArray<int64_t> get_allowed_roles() const;
@@ -65,5 +48,3 @@ namespace godot
 	};
 
 } // namespace godot
-
-VARIANT_ENUM_CAST(godot::ActionResource::ActionCategory);

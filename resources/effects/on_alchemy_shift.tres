@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://dr855gdn2sqe"]
+
+[resource]
+effect_name = "on_alchemy_shift"
+resource_name = "on_alchemy_shift"

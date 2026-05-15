@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://2p8u76ftiq7c"]
+
+[ext_resource type="LocationResource" uid="uid://c8tdhy8ao5vmr" path="res://resources/locations/fountain.tres" id="1_b6hwk"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_ftpih"]
+
+[resource]
+display_name = "Sit Near Fountain"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_b6hwk"), ExtResource("2_ftpih")])
+resource_name = "Sit Near Fountain"

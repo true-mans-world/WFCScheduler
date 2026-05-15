@@ -15,8 +15,7 @@
 
 #include <cstdint>
 
-namespace godot
-{
+namespace godot {
 
 	class WFCDatabase : public RefCounted {
 		GDCLASS(WFCDatabase, RefCounted);
@@ -66,8 +65,7 @@ namespace godot
 							  const String& p_locations_folder);
 		int load_from_folders_with_effects(const String& p_actions_folder, const String& p_npcs_folder,
 										   const String& p_locations_folder, const String& p_effects_folder);
-		int load_from_folders_with_effects_and_global_state(const String& p_actions_folder,
-															const String& p_npcs_folder,
+		int load_from_folders_with_effects_and_global_state(const String& p_actions_folder, const String& p_npcs_folder,
 															const String& p_locations_folder,
 															const String& p_effects_folder,
 															const String& p_global_state_file);

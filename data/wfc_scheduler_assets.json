@@ -1,0 +1,5052 @@
+{
+  "metadata": {
+    "name": "balanced_wfc_scheduler_test_set",
+    "version": "1.1",
+    "time_slots_per_day": 24,
+    "description": "Balanced asset set for testing WFC-based NPC schedule generation with 100 NPCs. This revision removes pseudo-state effects that could persist illogically across days.",
+    "recommended_free_time_categories": [
+      "free_time_general",
+      "free_time_chain",
+      "free_time_role"
+    ],
+    "recommended_predefined_only_categories": [
+      "predefined_core",
+      "predefined_work"
+    ],
+    "notes": [
+      "Predefined work actions form a stable daily framework and should normally not be selected for random free-time generation.",
+      "Most dependencies use local effects. Global effects are intentionally limited to demonstrate their behavior without dominating generation.",
+      "The tavern uses two shifts: morning innkeepers keep the tavern active during the day, while evening innkeepers extend working hours and one of them closes the tavern.",
+      "The general store is opened and closed by one merchant, while other merchants work in the same establishment using local shift effects.",
+      "Revision 1.1 removes pseudo-state effects such as informed, relaxed, socialized, calm, hunger/thirst markers, earned_money, and has_supplies because they either had no meaningful constraint role or could persist across days without a clear expiration rule."
+    ],
+    "optional_demo_categories": [
+      "global_demo"
+    ]
+  },
+  "roles": [
+    "Citizen",
+    "Merchant",
+    "Guard",
+    "Worker",
+    "Alchemist",
+    "Innkeeper"
+  ],
+  "effects": [
+    {
+      "name": "on_citizen_service",
+      "scope": "local"
+    },
+    {
+      "name": "on_merchant_shift",
+      "scope": "local"
+    },
+    {
+      "name": "on_guard_duty",
+      "scope": "local"
+    },
+    {
+      "name": "on_worker_shift",
+      "scope": "local"
+    },
+    {
+      "name": "on_alchemy_shift",
+      "scope": "local"
+    },
+    {
+      "name": "on_tavern_shift",
+      "scope": "local"
+    },
+    {
+      "name": "tired",
+      "scope": "local"
+    },
+    {
+      "name": "has_herbs",
+      "scope": "local"
+    },
+    {
+      "name": "has_potion",
+      "scope": "local"
+    },
+    {
+      "name": "has_bait",
+      "scope": "local"
+    },
+    {
+      "name": "has_fish",
+      "scope": "local"
+    },
+    {
+      "name": "has_book",
+      "scope": "local"
+    },
+    {
+      "name": "read_book",
+      "scope": "local"
+    },
+    {
+      "name": "has_materials",
+      "scope": "local"
+    },
+    {
+      "name": "crafted_item",
+      "scope": "local"
+    },
+    {
+      "name": "ready_to_train",
+      "scope": "local"
+    },
+    {
+      "name": "general_store_open",
+      "scope": "global"
+    },
+    {
+      "name": "tavern_open",
+      "scope": "global"
+    },
+    {
+      "name": "alarm_active",
+      "scope": "global"
+    },
+    {
+      "name": "festival_active",
+      "scope": "global"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Residential Quarter",
+      "maximum_people_capacity": 120
+    },
+    {
+      "name": "Main Square",
+      "maximum_people_capacity": 70
+    },
+    {
+      "name": "Market Street",
+      "maximum_people_capacity": 55
+    },
+    {
+      "name": "General Store",
+      "maximum_people_capacity": 30
+    },
+    {
+      "name": "Tavern",
+      "maximum_people_capacity": 45
+    },
+    {
+      "name": "Park",
+      "maximum_people_capacity": 60
+    },
+    {
+      "name": "Well",
+      "maximum_people_capacity": 25
+    },
+    {
+      "name": "Temple",
+      "maximum_people_capacity": 30
+    },
+    {
+      "name": "Library",
+      "maximum_people_capacity": 25
+    },
+    {
+      "name": "Town Gate",
+      "maximum_people_capacity": 30
+    },
+    {
+      "name": "Guard Barracks",
+      "maximum_people_capacity": 35
+    },
+    {
+      "name": "Workshop",
+      "maximum_people_capacity": 35
+    },
+    {
+      "name": "Warehouse",
+      "maximum_people_capacity": 35
+    },
+    {
+      "name": "Farm Field",
+      "maximum_people_capacity": 70
+    },
+    {
+      "name": "Herb Garden",
+      "maximum_people_capacity": 30
+    },
+    {
+      "name": "Forest Edge",
+      "maximum_people_capacity": 45
+    },
+    {
+      "name": "River Bank",
+      "maximum_people_capacity": 40
+    },
+    {
+      "name": "Alchemy Hut",
+      "maximum_people_capacity": 18
+    },
+    {
+      "name": "Construction Site",
+      "maximum_people_capacity": 35
+    },
+    {
+      "name": "Kitchen",
+      "maximum_people_capacity": 25
+    },
+    {
+      "name": "Town Hall",
+      "maximum_people_capacity": 30
+    },
+    {
+      "name": "Training Yard",
+      "maximum_people_capacity": 35
+    },
+    {
+      "name": "Notice Board",
+      "maximum_people_capacity": 15
+    },
+    {
+      "name": "Fountain",
+      "maximum_people_capacity": 20
+    }
+  ],
+  "actions": [
+    {
+      "name": "Sleep",
+      "category": "predefined_core",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "Start Citizen Service",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Town Hall",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_citizen_service"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Citizen Service",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Town Hall",
+        "Main Square"
+      ],
+      "required_effects": [
+        "on_citizen_service"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Citizen Service",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Town Hall",
+        "Main Square"
+      ],
+      "required_effects": [
+        "on_citizen_service"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_citizen_service"
+      ]
+    },
+    {
+      "name": "Open General Store",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_merchant_shift",
+        "general_store_open"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Start Merchant Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Market Street"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_merchant_shift"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Merchant Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Market Street"
+      ],
+      "required_effects": [
+        "on_merchant_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Merchant Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Market Street"
+      ],
+      "required_effects": [
+        "on_merchant_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_merchant_shift"
+      ]
+    },
+    {
+      "name": "Close General Store",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store"
+      ],
+      "required_effects": [
+        "on_merchant_shift",
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_merchant_shift",
+        "general_store_open"
+      ]
+    },
+    {
+      "name": "Start Guard Duty",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Guard Barracks"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_guard_duty"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Guard Duty",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Guard Barracks",
+        "Market Street",
+        "Main Square"
+      ],
+      "required_effects": [
+        "on_guard_duty"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Guard Duty",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Guard Barracks"
+      ],
+      "required_effects": [
+        "on_guard_duty"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_guard_duty"
+      ]
+    },
+    {
+      "name": "Start Worker Shift",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Workshop",
+        "Warehouse",
+        "Construction Site",
+        "Farm Field"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_worker_shift"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Worker Shift",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Workshop",
+        "Warehouse",
+        "Construction Site",
+        "Farm Field"
+      ],
+      "required_effects": [
+        "on_worker_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Worker Shift",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Workshop",
+        "Warehouse",
+        "Construction Site",
+        "Farm Field"
+      ],
+      "required_effects": [
+        "on_worker_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_worker_shift"
+      ]
+    },
+    {
+      "name": "Start Alchemy Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_alchemy_shift"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Alchemy Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut",
+        "Herb Garden"
+      ],
+      "required_effects": [
+        "on_alchemy_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Alchemy Work",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut"
+      ],
+      "required_effects": [
+        "on_alchemy_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_alchemy_shift"
+      ]
+    },
+    {
+      "name": "Open Tavern",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_tavern_shift",
+        "tavern_open"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Start Tavern Shift",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "on_tavern_shift"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Tavern Service",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern",
+        "Kitchen"
+      ],
+      "required_effects": [
+        "on_tavern_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "End Tavern Shift",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [
+        "on_tavern_shift"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_tavern_shift"
+      ]
+    },
+    {
+      "name": "Close Tavern",
+      "category": "predefined_work",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [
+        "on_tavern_shift",
+        "tavern_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "on_tavern_shift",
+        "tavern_open"
+      ]
+    },
+    {
+      "name": "Walk Around",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Park",
+        "Market Street",
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Rest",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Residential Quarter",
+        "Park",
+        "Tavern"
+      ],
+      "required_effects": [
+        "tired"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "Eat Meal",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern",
+        "Residential Quarter",
+        "Market Street"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Drink Water",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Well",
+        "Tavern",
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Talk With NPC",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Tavern",
+        "Market Street",
+        "Park"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Observe Surroundings",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Town Gate",
+        "Park",
+        "Market Street"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Visit Market",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Market Street",
+        "General Store"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Pray",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Temple"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Read Notice Board",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Notice Board",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Sit Near Fountain",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Fountain",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Clean Clothes",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Well",
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Buy Supplies",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Market Street",
+        "General Store"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Return Home",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Idle",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Residential Quarter",
+        "Main Square",
+        "Park",
+        "Market Street",
+        "Tavern"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Help Neighbor",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Residential Quarter",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Listen To Music",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern",
+        "Main Square",
+        "Park"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Play Dice",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Visit Tavern",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [
+        "tavern_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Visit Library",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Library"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Take Short Walk",
+      "category": "free_time_general",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Park",
+        "River Bank",
+        "Forest Edge",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Gather Herbs",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Herb Garden",
+        "Forest Edge"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "has_herbs"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Prepare Potion",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Alchemist",
+        "Citizen",
+        "Worker"
+      ],
+      "possible_locations": [
+        "Alchemy Hut"
+      ],
+      "required_effects": [
+        "has_herbs"
+      ],
+      "produced_effects": [
+        "has_potion"
+      ],
+      "removed_effects": [
+        "has_herbs"
+      ]
+    },
+    {
+      "name": "Store Potion",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Alchemist",
+        "Citizen",
+        "Worker"
+      ],
+      "possible_locations": [
+        "Alchemy Hut",
+        "Warehouse"
+      ],
+      "required_effects": [
+        "has_potion"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "has_potion"
+      ]
+    },
+    {
+      "name": "Get Bait",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Market Street",
+        "General Store"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [
+        "has_bait"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Go Fishing",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "River Bank"
+      ],
+      "required_effects": [
+        "has_bait"
+      ],
+      "produced_effects": [
+        "has_fish"
+      ],
+      "removed_effects": [
+        "has_bait"
+      ]
+    },
+    {
+      "name": "Cook Fish",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Kitchen",
+        "Tavern",
+        "Residential Quarter"
+      ],
+      "required_effects": [
+        "has_fish"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "has_fish"
+      ]
+    },
+    {
+      "name": "Borrow Book",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Library"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "has_book"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Read Book",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Library",
+        "Park",
+        "Residential Quarter"
+      ],
+      "required_effects": [
+        "has_book"
+      ],
+      "produced_effects": [
+        "read_book"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Discuss Book",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Library",
+        "Tavern",
+        "Main Square"
+      ],
+      "required_effects": [
+        "read_book"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "read_book",
+        "has_book"
+      ]
+    },
+    {
+      "name": "Collect Materials",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Warehouse",
+        "Forest Edge",
+        "Construction Site"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "has_materials"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Craft Simple Item",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Worker",
+        "Merchant",
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Workshop"
+      ],
+      "required_effects": [
+        "has_materials"
+      ],
+      "produced_effects": [
+        "crafted_item"
+      ],
+      "removed_effects": [
+        "has_materials"
+      ]
+    },
+    {
+      "name": "Sell Crafted Item",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Worker",
+        "Merchant",
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Market Street",
+        "General Store"
+      ],
+      "required_effects": [
+        "crafted_item",
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "crafted_item"
+      ]
+    },
+    {
+      "name": "Warm Up",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Training Yard",
+        "Park",
+        "Guard Barracks"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "ready_to_train"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Train Body",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Training Yard",
+        "Park",
+        "Guard Barracks"
+      ],
+      "required_effects": [
+        "ready_to_train"
+      ],
+      "produced_effects": [
+        "tired"
+      ],
+      "removed_effects": [
+        "ready_to_train"
+      ]
+    },
+    {
+      "name": "Rest After Training",
+      "category": "free_time_chain",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Park",
+        "Tavern",
+        "Residential Quarter"
+      ],
+      "required_effects": [
+        "tired"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "tired"
+      ]
+    },
+    {
+      "name": "Count Coins",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Market Street"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Restock Goods",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Warehouse"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Discuss Price",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Market Street"
+      ],
+      "required_effects": [
+        "general_store_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Check Goods",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Merchant"
+      ],
+      "possible_locations": [
+        "General Store",
+        "Warehouse"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Patrol Area",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Market Street",
+        "Main Square",
+        "Residential Quarter"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Inspect Gate",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Question Stranger",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Market Street",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Report Situation",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Guard Barracks",
+        "Town Gate"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Carry Supplies",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Warehouse",
+        "Construction Site",
+        "Workshop"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "tired"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Repair Tool",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Workshop",
+        "Construction Site"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Move Crates",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Warehouse",
+        "Market Street"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "tired"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Clean Workplace",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Worker"
+      ],
+      "possible_locations": [
+        "Workshop",
+        "Warehouse",
+        "Construction Site"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Sort Ingredients",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut",
+        "Herb Garden"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Check Potions",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Prepare Bottles",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut",
+        "Warehouse"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Study Recipe",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Alchemist"
+      ],
+      "possible_locations": [
+        "Alchemy Hut",
+        "Library"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Clean Tables",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [
+        "tavern_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Serve Drinks",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Tavern"
+      ],
+      "required_effects": [
+        "tavern_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Prepare Meal",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Kitchen",
+        "Tavern"
+      ],
+      "required_effects": [
+        "tavern_open"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Volunteer At Square",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Town Hall"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Visit Town Hall",
+      "category": "free_time_role",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Town Hall"
+      ],
+      "required_effects": [],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Start Festival",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "festival_active"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Join Festival",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Tavern",
+        "Market Street"
+      ],
+      "required_effects": [
+        "festival_active"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "End Festival",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Citizen"
+      ],
+      "possible_locations": [
+        "Main Square"
+      ],
+      "required_effects": [
+        "festival_active"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "festival_active"
+      ]
+    },
+    {
+      "name": "Sound Alarm",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Town Gate",
+        "Main Square"
+      ],
+      "required_effects": [],
+      "produced_effects": [
+        "alarm_active"
+      ],
+      "removed_effects": []
+    },
+    {
+      "name": "Respond To Alarm",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Citizen",
+        "Merchant",
+        "Guard",
+        "Worker",
+        "Alchemist",
+        "Innkeeper"
+      ],
+      "possible_locations": [
+        "Main Square",
+        "Town Gate",
+        "Residential Quarter"
+      ],
+      "required_effects": [
+        "alarm_active"
+      ],
+      "produced_effects": [],
+      "removed_effects": []
+    },
+    {
+      "name": "Cancel Alarm",
+      "category": "global_demo",
+      "allowed_roles": [
+        "Guard"
+      ],
+      "possible_locations": [
+        "Guard Barracks",
+        "Town Gate"
+      ],
+      "required_effects": [
+        "alarm_active"
+      ],
+      "produced_effects": [],
+      "removed_effects": [
+        "alarm_active"
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "name": "Citizen_001",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_002",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_003",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_004",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_005",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_006",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_007",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_008",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_009",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_010",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_011",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_012",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_013",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_014",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_015",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_016",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_017",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_018",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_019",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_020",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_021",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_022",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_023",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_024",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_025",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_026",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_027",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_028",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Citizen_029",
+      "role": "Citizen",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Citizen Service",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Citizen Service",
+          "start_time_slot": 11,
+          "duration": 3,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Citizen Service",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_001",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Open General Store",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "Close General Store",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_002",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_003",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_004",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_005",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_006",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_007",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_008",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_009",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_010",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_011",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_012",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_013",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_014",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Merchant_015",
+      "role": "Merchant",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Merchant Work",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Merchant Work",
+          "start_time_slot": 9,
+          "duration": 7,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Merchant Work",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_001",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_002",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_003",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_004",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_005",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_006",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_007",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_008",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 6,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 7,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 13,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_009",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_010",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_011",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_012",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_013",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_014",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_015",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Guard_016",
+      "role": "Guard",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Guard Duty",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Guard Duty",
+          "start_time_slot": 15,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Guard Duty",
+          "start_time_slot": 21,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_001",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_002",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_003",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_004",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_005",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_006",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_007",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_008",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_009",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_010",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_011",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_012",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_013",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_014",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_015",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_016",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_017",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_018",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_019",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Worker_020",
+      "role": "Worker",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 22,
+          "duration": 2,
+          "repeat_daily": true
+        },
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Worker Shift",
+          "start_time_slot": 7,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Worker Shift",
+          "start_time_slot": 8,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Worker Shift",
+          "start_time_slot": 14,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_001",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_002",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_003",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_004",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_005",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_006",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_007",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_008",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_009",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Alchemist_010",
+      "role": "Alchemist",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Alchemy Work",
+          "start_time_slot": 10,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Alchemy Work",
+          "start_time_slot": 11,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Alchemy Work",
+          "start_time_slot": 17,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_001",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Open Tavern",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 9,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 15,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_002",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 9,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 15,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_003",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 9,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 15,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_004",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 9,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 15,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_005",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 8,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 9,
+          "duration": 6,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 15,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_006",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 17,
+          "duration": 5,
+          "repeat_daily": true
+        },
+        {
+          "action": "Close Tavern",
+          "start_time_slot": 22,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_007",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 17,
+          "duration": 5,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 22,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_008",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 17,
+          "duration": 5,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 22,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_009",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 17,
+          "duration": 5,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 22,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Innkeeper_010",
+      "role": "Innkeeper",
+      "effects": [],
+      "predefined_actions": [
+        {
+          "action": "Sleep",
+          "start_time_slot": 0,
+          "duration": 8,
+          "repeat_daily": true
+        },
+        {
+          "action": "Start Tavern Shift",
+          "start_time_slot": 16,
+          "duration": 1,
+          "repeat_daily": true
+        },
+        {
+          "action": "Tavern Service",
+          "start_time_slot": 17,
+          "duration": 5,
+          "repeat_daily": true
+        },
+        {
+          "action": "End Tavern Shift",
+          "start_time_slot": 22,
+          "duration": 1,
+          "repeat_daily": true
+        }
+      ]
+    }
+  ]
+}

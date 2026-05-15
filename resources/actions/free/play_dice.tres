@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cmwiwjcrr26nx"]
+
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="1_nfo7s"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_06lgt"]
+
+[resource]
+display_name = "Play Dice"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_nfo7s"), ExtResource("2_06lgt")])
+resource_name = "Play Dice"

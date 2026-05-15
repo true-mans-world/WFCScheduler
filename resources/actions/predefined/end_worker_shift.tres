@@ -1,0 +1,15 @@
+[gd_resource type="ActionResource" format=3 uid="uid://ckugexvwknqag"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_nte54"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_a87i8"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="3_1qotf"]
+[ext_resource type="LocationResource" uid="uid://d1hf3sdvvviuo" path="res://resources/locations/farm_field.tres" id="4_2cgcr"]
+[ext_resource type="EffectResource" uid="uid://e2t67qnqgus4" path="res://resources/effects/on_worker_shift.tres" id="5_2omoa"]
+
+[resource]
+display_name = "End Worker Shift"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_nte54"), ExtResource("2_a87i8"), ExtResource("3_1qotf"), ExtResource("4_2cgcr")])
+required_effects = Array[EffectResource]([ExtResource("5_2omoa")])
+removed_effects = Array[EffectResource]([ExtResource("5_2omoa")])
+resource_name = "End Worker Shift"

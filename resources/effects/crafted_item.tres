@@ -1,0 +1,5 @@
+[gd_resource type="EffectResource" format=3 uid="uid://doalsohm2jf7o"]
+
+[resource]
+effect_name = "crafted_item"
+resource_name = "crafted_item"

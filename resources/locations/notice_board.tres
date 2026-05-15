@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://bg1qp7ypcqvp5"]
+
+[resource]
+display_name = "Notice Board"
+max_people = 15
+resource_name = "Notice Board"

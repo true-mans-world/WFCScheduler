@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://b1r2nj348v70s"]
+
+[ext_resource type="LocationResource" uid="uid://bg1qp7ypcqvp5" path="res://resources/locations/notice_board.tres" id="1_cjgbs"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_sr6yk"]
+
+[resource]
+display_name = "Read Notice Board"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_cjgbs"), ExtResource("2_sr6yk")])
+resource_name = "Read Notice Board"

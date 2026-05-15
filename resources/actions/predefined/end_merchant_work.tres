@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://b8yr12ig3bn0e"]
+
+[ext_resource type="LocationResource" uid="uid://bwc5qf3nyr6ob" path="res://resources/locations/general_store.tres" id="1_6kkaw"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="2_tv0o6"]
+[ext_resource type="EffectResource" uid="uid://ctrl4ssricpkh" path="res://resources/effects/on_merchant_shift.tres" id="3_l6i8w"]
+
+[resource]
+display_name = "End Merchant Work"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_6kkaw"), ExtResource("2_tv0o6")])
+required_effects = Array[EffectResource]([ExtResource("3_l6i8w")])
+removed_effects = Array[EffectResource]([ExtResource("3_l6i8w")])
+resource_name = "End Merchant Work"

@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c5l58v1ma7ghi"]
+
+[ext_resource type="LocationResource" uid="uid://yfcg04qcpfk7" path="res://resources/locations/well.tres" id="1_p2lgo"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="2_mehq0"]
+
+[resource]
+display_name = "Clean Clothes"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_p2lgo"), ExtResource("2_mehq0")])
+resource_name = "Clean Clothes"

@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://d06qwsmqu0ycl"]
+
+[resource]
+display_name = "Training Yard"
+max_people = 35
+resource_name = "Training Yard"

@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dto0jj1jq1kle"]
+
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="1_s3afa"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="2_u8v55"]
+
+[resource]
+display_name = "Help Neighbor"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_s3afa"), ExtResource("2_u8v55")])
+resource_name = "Help Neighbor"

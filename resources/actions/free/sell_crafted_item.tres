@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://i12xvxcqri1g"]
+
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="1_grmf1"]
+[ext_resource type="LocationResource" uid="uid://bwc5qf3nyr6ob" path="res://resources/locations/general_store.tres" id="2_7dhgc"]
+[ext_resource type="EffectResource" uid="uid://doalsohm2jf7o" path="res://resources/effects/crafted_item.tres" id="3_6mwd2"]
+[ext_resource type="EffectResource" uid="uid://df0f3tjvlq3we" path="res://resources/effects/general_store_open.tres" id="4_5wj5e"]
+
+[resource]
+display_name = "Sell Crafted Item"
+allowed_roles = Array[int]([3, 1, 0])
+possible_locations = Array[LocationResource]([ExtResource("1_grmf1"), ExtResource("2_7dhgc")])
+required_effects = Array[EffectResource]([ExtResource("3_6mwd2"), ExtResource("4_5wj5e")])
+removed_effects = Array[EffectResource]([ExtResource("3_6mwd2")])
+resource_name = "Sell Crafted Item"

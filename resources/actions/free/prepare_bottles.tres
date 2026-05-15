@@ -1,0 +1,10 @@
+[gd_resource type="ActionResource" format=3 uid="uid://cpma01w84wbvx"]
+
+[ext_resource type="LocationResource" uid="uid://cag7bnok6gjqe" path="res://resources/locations/alchemy_hut.tres" id="1_uaqwy"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_tyu4f"]
+
+[resource]
+display_name = "Prepare Bottles"
+allowed_roles = Array[int]([4])
+possible_locations = Array[LocationResource]([ExtResource("1_uaqwy"), ExtResource("2_tyu4f")])
+resource_name = "Prepare Bottles"

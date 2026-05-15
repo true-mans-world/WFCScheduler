@@ -1,0 +1,43 @@
+[gd_resource type="NPCResource" format=3 uid="uid://diateervvjbms"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_5242g"]
+[ext_resource type="ActionResource" uid="uid://bb6dc3gyhrrq5" path="res://resources/actions/predefined/start_guard_duty.tres" id="2_vuu22"]
+[ext_resource type="ActionResource" uid="uid://l8dvbe280e3v" path="res://resources/actions/predefined/guard_duty.tres" id="3_qaw02"]
+[ext_resource type="ActionResource" uid="uid://bwatmq2nog4tl" path="res://resources/actions/predefined/end_guard_duty.tres" id="4_j71ti"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_omvs7"]
+action = ExtResource("1_5242g")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Guard_005_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_4yoc7"]
+action = ExtResource("1_5242g")
+duration = 6
+repeat_daily = true
+resource_name = "Guard_005_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_2l8v2"]
+action = ExtResource("2_vuu22")
+start_time_slot = 6
+repeat_daily = true
+resource_name = "Guard_005_Start Guard Duty"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_dd14x"]
+action = ExtResource("3_qaw02")
+start_time_slot = 7
+duration = 6
+repeat_daily = true
+resource_name = "Guard_005_Guard Duty"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_o3ovr"]
+action = ExtResource("4_j71ti")
+start_time_slot = 13
+repeat_daily = true
+resource_name = "Guard_005_End Guard Duty"
+
+[resource]
+display_name = "Guard_005"
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_omvs7"), SubResource("PredefinedActionResource_4yoc7"), SubResource("PredefinedActionResource_2l8v2"), SubResource("PredefinedActionResource_dd14x"), SubResource("PredefinedActionResource_o3ovr")])
+resource_name = "Guard_005"

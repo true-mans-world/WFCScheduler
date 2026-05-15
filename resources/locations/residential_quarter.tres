@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://xr6dtq2ybroa"]
+
+[resource]
+display_name = "Residential Quarter"
+max_people = 120
+resource_name = "Residential Quarter"

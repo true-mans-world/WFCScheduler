@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://ctkjq585geir1"]
+
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="1_yp35c"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="2_j57r3"]
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="3_ddh8n"]
+
+[resource]
+display_name = "Question Stranger"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_yp35c"), ExtResource("2_j57r3"), ExtResource("3_ddh8n")])
+resource_name = "Question Stranger"

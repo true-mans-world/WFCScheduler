@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://crtkstttddnf4"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_yyxgu"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_uwn2n"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_tof5m"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_aechf"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_2xbrn"]
+action = ExtResource("1_yyxgu")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_017_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_wq043"]
+action = ExtResource("1_yyxgu")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_017_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_m8mqn"]
+action = ExtResource("2_uwn2n")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_017_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_4rw7q"]
+action = ExtResource("3_tof5m")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_017_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_uyjke"]
+action = ExtResource("4_aechf")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_017_End Worker Shift"
+
+[resource]
+display_name = "Worker_017"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_2xbrn"), SubResource("PredefinedActionResource_wq043"), SubResource("PredefinedActionResource_m8mqn"), SubResource("PredefinedActionResource_4rw7q"), SubResource("PredefinedActionResource_uyjke")])
+resource_name = "Worker_017"

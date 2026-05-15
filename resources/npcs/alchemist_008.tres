@@ -1,0 +1,37 @@
+[gd_resource type="NPCResource" format=3 uid="uid://grkgh8lwh4t8"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_cb27g"]
+[ext_resource type="ActionResource" uid="uid://dgtmlr5c30wuq" path="res://resources/actions/predefined/start_alchemy_work.tres" id="2_cqp1g"]
+[ext_resource type="ActionResource" uid="uid://degd6mfywvur3" path="res://resources/actions/predefined/alchemy_work.tres" id="3_v78qq"]
+[ext_resource type="ActionResource" uid="uid://ygmmh8t4hn2d" path="res://resources/actions/predefined/end_alchemy_work.tres" id="4_lbkrk"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_3ylki"]
+action = ExtResource("1_cb27g")
+duration = 8
+repeat_daily = true
+resource_name = "Alchemist_008_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_uek7o"]
+action = ExtResource("2_cqp1g")
+start_time_slot = 10
+repeat_daily = true
+resource_name = "Alchemist_008_Start Alchemy Work"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_fjtlu"]
+action = ExtResource("3_v78qq")
+start_time_slot = 11
+duration = 6
+repeat_daily = true
+resource_name = "Alchemist_008_Alchemy Work"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_tdn4p"]
+action = ExtResource("4_lbkrk")
+start_time_slot = 17
+repeat_daily = true
+resource_name = "Alchemist_008_End Alchemy Work"
+
+[resource]
+display_name = "Alchemist_008"
+role = 4
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_3ylki"), SubResource("PredefinedActionResource_uek7o"), SubResource("PredefinedActionResource_fjtlu"), SubResource("PredefinedActionResource_tdn4p")])
+resource_name = "Alchemist_008"

@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://b7a3ercym5txv"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_4ut0h"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_ea511"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="3_rq7g8"]
+[ext_resource type="LocationResource" uid="uid://d1hf3sdvvviuo" path="res://resources/locations/farm_field.tres" id="4_55g6v"]
+[ext_resource type="EffectResource" uid="uid://e2t67qnqgus4" path="res://resources/effects/on_worker_shift.tres" id="5_nq28h"]
+
+[resource]
+display_name = "Start Worker Shift"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_4ut0h"), ExtResource("2_ea511"), ExtResource("3_rq7g8"), ExtResource("4_55g6v")])
+produced_effects = Array[EffectResource]([ExtResource("5_nq28h")])
+resource_name = "Start Worker Shift"

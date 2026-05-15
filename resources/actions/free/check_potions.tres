@@ -1,0 +1,9 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c8mf7bi4n67yh"]
+
+[ext_resource type="LocationResource" uid="uid://cag7bnok6gjqe" path="res://resources/locations/alchemy_hut.tres" id="1_s2esl"]
+
+[resource]
+display_name = "Check Potions"
+allowed_roles = Array[int]([4])
+possible_locations = Array[LocationResource]([ExtResource("1_s2esl")])
+resource_name = "Check Potions"

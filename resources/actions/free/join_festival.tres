@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://2sf16tnh0ji3"]
+
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="1_7fatq"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="2_o7y7t"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="3_lwitf"]
+[ext_resource type="EffectResource" uid="uid://d1r2ls8vc6h6v" path="res://resources/effects/festival_active.tres" id="4_g5nwi"]
+
+[resource]
+display_name = "Join Festival"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_7fatq"), ExtResource("2_o7y7t"), ExtResource("3_lwitf")])
+required_effects = Array[EffectResource]([ExtResource("4_g5nwi")])
+resource_name = "Join Festival"

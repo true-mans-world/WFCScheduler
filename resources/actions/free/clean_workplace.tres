@@ -1,0 +1,11 @@
+[gd_resource type="ActionResource" format=3 uid="uid://barvrgnbb4x4h"]
+
+[ext_resource type="LocationResource" uid="uid://dlfwnsf17euk1" path="res://resources/locations/workshop.tres" id="1_aref4"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_djvs3"]
+[ext_resource type="LocationResource" uid="uid://cg1j5t7ptpugg" path="res://resources/locations/construction_site.tres" id="3_2ebcn"]
+
+[resource]
+display_name = "Clean Workplace"
+allowed_roles = Array[int]([3])
+possible_locations = Array[LocationResource]([ExtResource("1_aref4"), ExtResource("2_djvs3"), ExtResource("3_2ebcn")])
+resource_name = "Clean Workplace"

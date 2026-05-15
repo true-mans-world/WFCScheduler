@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://bek0apqi7bo0t"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_647jg"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_nhibc"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_llvmf"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_6opcd"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_qmlgg"]
+action = ExtResource("1_647jg")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_002_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_n13bv"]
+action = ExtResource("1_647jg")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_002_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_fsd2y"]
+action = ExtResource("2_nhibc")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_002_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ahrny"]
+action = ExtResource("3_llvmf")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_002_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8rtv4"]
+action = ExtResource("4_6opcd")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_002_End Worker Shift"
+
+[resource]
+display_name = "Worker_002"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_qmlgg"), SubResource("PredefinedActionResource_n13bv"), SubResource("PredefinedActionResource_fsd2y"), SubResource("PredefinedActionResource_ahrny"), SubResource("PredefinedActionResource_8rtv4")])
+resource_name = "Worker_002"

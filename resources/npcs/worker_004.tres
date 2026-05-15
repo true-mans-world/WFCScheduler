@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cl0v5qf01p2ba"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_a1sgm"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_b3rhi"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_qmoyp"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_5sx1e"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_u1pb7"]
+action = ExtResource("1_a1sgm")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_004_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_1ykt7"]
+action = ExtResource("1_a1sgm")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_004_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_nk3cj"]
+action = ExtResource("2_b3rhi")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_004_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_b7yu6"]
+action = ExtResource("3_qmoyp")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_004_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ivnrf"]
+action = ExtResource("4_5sx1e")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_004_End Worker Shift"
+
+[resource]
+display_name = "Worker_004"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_u1pb7"), SubResource("PredefinedActionResource_1ykt7"), SubResource("PredefinedActionResource_nk3cj"), SubResource("PredefinedActionResource_b7yu6"), SubResource("PredefinedActionResource_ivnrf")])
+resource_name = "Worker_004"

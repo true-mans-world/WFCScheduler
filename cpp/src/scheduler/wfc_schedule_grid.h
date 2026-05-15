@@ -10,8 +10,7 @@
 
 #include <cstdint>
 
-namespace godot
-{
+namespace godot {
 
 	int64_t get_effect_id(const Ref<EffectResource>& p_effect);
 
@@ -22,13 +21,11 @@ namespace godot
 	HashSet<int64_t> collect_required_global_effects(Ref<ActionResource> p_action);
 	HashSet<int64_t> apply_local_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action);
 	HashSet<int64_t> apply_global_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action);
-	bool are_future_required_effects_preserved(Ref<ActionResource> p_action,
-											   const HashSet<int64_t>& p_effects_before,
+	bool are_future_required_effects_preserved(Ref<ActionResource> p_action, const HashSet<int64_t>& p_effects_before,
 											   const HashSet<int64_t>& p_required_effects_after,
 											   EffectResource::EffectScope p_scope);
 
-	struct WFCScheduleOption
-	{
+	struct WFCScheduleOption {
 		int64_t action_id = 0;
 		int64_t location_id = 0;
 
@@ -36,8 +33,7 @@ namespace godot
 		Ref<LocationResource> location;
 	};
 
-	struct WFCScheduleCell
-	{
+	struct WFCScheduleCell {
 		int npc_index = 0;
 		int time_index = 0;
 

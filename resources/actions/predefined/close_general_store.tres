@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://c3r0mn2bvoohf"]
+
+[ext_resource type="LocationResource" uid="uid://bwc5qf3nyr6ob" path="res://resources/locations/general_store.tres" id="1_nd5wg"]
+[ext_resource type="EffectResource" uid="uid://ctrl4ssricpkh" path="res://resources/effects/on_merchant_shift.tres" id="2_hk1dc"]
+[ext_resource type="EffectResource" uid="uid://df0f3tjvlq3we" path="res://resources/effects/general_store_open.tres" id="3_8embs"]
+
+[resource]
+display_name = "Close General Store"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_nd5wg")])
+required_effects = Array[EffectResource]([ExtResource("2_hk1dc"), ExtResource("3_8embs")])
+removed_effects = Array[EffectResource]([ExtResource("2_hk1dc"), ExtResource("3_8embs")])
+resource_name = "Close General Store"

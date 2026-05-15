@@ -1,0 +1,9 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dqtrddospsljp"]
+
+[ext_resource type="LocationResource" uid="uid://c6xeqiajqrtjo" path="res://resources/locations/temple.tres" id="1_n50o0"]
+
+[resource]
+display_name = "Pray"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_n50o0")])
+resource_name = "Pray"

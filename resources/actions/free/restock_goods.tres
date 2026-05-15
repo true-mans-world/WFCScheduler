@@ -1,0 +1,12 @@
+[gd_resource type="ActionResource" format=3 uid="uid://t2tgehothaf8"]
+
+[ext_resource type="LocationResource" uid="uid://bwc5qf3nyr6ob" path="res://resources/locations/general_store.tres" id="1_wjixo"]
+[ext_resource type="LocationResource" uid="uid://b63u2ftj3g6m2" path="res://resources/locations/warehouse.tres" id="2_hmsh7"]
+[ext_resource type="EffectResource" uid="uid://df0f3tjvlq3we" path="res://resources/effects/general_store_open.tres" id="3_wk1io"]
+
+[resource]
+display_name = "Restock Goods"
+allowed_roles = Array[int]([1])
+possible_locations = Array[LocationResource]([ExtResource("1_wjixo"), ExtResource("2_hmsh7")])
+required_effects = Array[EffectResource]([ExtResource("3_wk1io")])
+resource_name = "Restock Goods"

@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bxo5att5m66mu"]
+
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="1_trypr"]
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="2_hh7d8"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="3_jpvmj"]
+[ext_resource type="EffectResource" uid="uid://b76u8mixqgydk" path="res://resources/effects/alarm_active.tres" id="4_sv2op"]
+
+[resource]
+display_name = "Respond To Alarm"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_trypr"), ExtResource("2_hh7d8"), ExtResource("3_jpvmj")])
+required_effects = Array[EffectResource]([ExtResource("4_sv2op")])
+resource_name = "Respond To Alarm"

@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bk4s7dqj870"]
+
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="1_u7ow0"]
+[ext_resource type="LocationResource" uid="uid://c364t55xaop8d" path="res://resources/locations/tavern.tres" id="2_qvcej"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="3_5xnvi"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="4_q6oc0"]
+
+[resource]
+display_name = "Rest After Training"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_u7ow0"), ExtResource("2_qvcej"), ExtResource("3_5xnvi")])
+required_effects = Array[EffectResource]([ExtResource("4_q6oc0")])
+removed_effects = Array[EffectResource]([ExtResource("4_q6oc0")])
+resource_name = "Rest After Training"

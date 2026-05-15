@@ -1,0 +1,13 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bwatmq2nog4tl"]
+
+[ext_resource type="LocationResource" uid="uid://c5jsjb8shije8" path="res://resources/locations/town_gate.tres" id="1_toi3m"]
+[ext_resource type="LocationResource" uid="uid://bv644r0585lvn" path="res://resources/locations/guard_barracks.tres" id="2_ch0iw"]
+[ext_resource type="EffectResource" uid="uid://w7spp1d2p6yc" path="res://resources/effects/on_guard_duty.tres" id="3_rfm6j"]
+
+[resource]
+display_name = "End Guard Duty"
+allowed_roles = Array[int]([2])
+possible_locations = Array[LocationResource]([ExtResource("1_toi3m"), ExtResource("2_ch0iw")])
+required_effects = Array[EffectResource]([ExtResource("3_rfm6j")])
+removed_effects = Array[EffectResource]([ExtResource("3_rfm6j")])
+resource_name = "End Guard Duty"

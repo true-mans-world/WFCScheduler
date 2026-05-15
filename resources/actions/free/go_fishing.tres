@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://oaqug35oo2vv"]
+
+[ext_resource type="LocationResource" uid="uid://ng5k8r4cq5og" path="res://resources/locations/river_bank.tres" id="1_hnkpe"]
+[ext_resource type="EffectResource" uid="uid://kdnxubymxiki" path="res://resources/effects/has_fish.tres" id="2_srhik"]
+[ext_resource type="EffectResource" uid="uid://cg3i6juxq71ln" path="res://resources/effects/has_bait.tres" id="3_ek5et"]
+
+[resource]
+display_name = "Go Fishing"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_hnkpe")])
+required_effects = Array[EffectResource]([ExtResource("3_ek5et")])
+produced_effects = Array[EffectResource]([ExtResource("2_srhik")])
+removed_effects = Array[EffectResource]([ExtResource("3_ek5et")])
+resource_name = "Go Fishing"

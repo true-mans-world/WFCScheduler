@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://d1hf3sdvvviuo"]
+
+[resource]
+display_name = "Farm Field"
+max_people = 70
+resource_name = "Farm Field"

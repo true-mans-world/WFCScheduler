@@ -1,0 +1,14 @@
+[gd_resource type="ActionResource" format=3 uid="uid://dodj7d1rghn1p"]
+
+[ext_resource type="LocationResource" uid="uid://cag7bnok6gjqe" path="res://resources/locations/alchemy_hut.tres" id="1_piik7"]
+[ext_resource type="EffectResource" uid="uid://bnainaa1lwqs6" path="res://resources/effects/has_potion.tres" id="2_m81xa"]
+[ext_resource type="EffectResource" uid="uid://bcuc8jm2l73ge" path="res://resources/effects/has_herbs.tres" id="3_ieta7"]
+
+[resource]
+display_name = "Prepare Potion"
+allowed_roles = Array[int]([4, 0, 3])
+possible_locations = Array[LocationResource]([ExtResource("1_piik7")])
+required_effects = Array[EffectResource]([ExtResource("3_ieta7")])
+produced_effects = Array[EffectResource]([ExtResource("2_m81xa")])
+removed_effects = Array[EffectResource]([ExtResource("3_ieta7")])
+resource_name = "Prepare Potion"

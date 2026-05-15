@@ -1,0 +1,16 @@
+[gd_resource type="ActionResource" format=3 uid="uid://bdban65kjfjvk"]
+
+[ext_resource type="LocationResource" uid="uid://d06qwsmqu0ycl" path="res://resources/locations/training_yard.tres" id="1_8ogj1"]
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="2_0xx3p"]
+[ext_resource type="LocationResource" uid="uid://bv644r0585lvn" path="res://resources/locations/guard_barracks.tres" id="3_228hm"]
+[ext_resource type="EffectResource" uid="uid://cmwrvuqfo2exy" path="res://resources/effects/tired.tres" id="4_c1vde"]
+[ext_resource type="EffectResource" uid="uid://2u1ardu6d2mm" path="res://resources/effects/ready_to_train.tres" id="5_uj5j6"]
+
+[resource]
+display_name = "Train Body"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_8ogj1"), ExtResource("2_0xx3p"), ExtResource("3_228hm")])
+required_effects = Array[EffectResource]([ExtResource("5_uj5j6")])
+produced_effects = Array[EffectResource]([ExtResource("4_c1vde")])
+removed_effects = Array[EffectResource]([ExtResource("5_uj5j6")])
+resource_name = "Train Body"

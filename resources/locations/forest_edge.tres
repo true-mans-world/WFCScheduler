@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://5xm6i0c1t3jo"]
+
+[resource]
+display_name = "Forest Edge"
+max_people = 45
+resource_name = "Forest Edge"

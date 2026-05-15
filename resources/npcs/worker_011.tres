@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://cfgno733baxyj"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_kfgh3"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_g55pa"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_8uat5"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_0jtit"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_dru5r"]
+action = ExtResource("1_kfgh3")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_011_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_s7nqm"]
+action = ExtResource("1_kfgh3")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_011_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_ldhe7"]
+action = ExtResource("2_g55pa")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_011_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8p4g6"]
+action = ExtResource("3_8uat5")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_011_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_8r531"]
+action = ExtResource("4_0jtit")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_011_End Worker Shift"
+
+[resource]
+display_name = "Worker_011"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_dru5r"), SubResource("PredefinedActionResource_s7nqm"), SubResource("PredefinedActionResource_ldhe7"), SubResource("PredefinedActionResource_8p4g6"), SubResource("PredefinedActionResource_8r531")])
+resource_name = "Worker_011"

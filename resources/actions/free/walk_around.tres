@@ -1,0 +1,12 @@
+[gd_resource type="ActionResource" format=3 uid="uid://jdk4eh1xjq8g"]
+
+[ext_resource type="LocationResource" uid="uid://batwgfqlhgwut" path="res://resources/locations/main_square.tres" id="1_7tdr6"]
+[ext_resource type="LocationResource" uid="uid://b2l2uf1jh1q6b" path="res://resources/locations/park.tres" id="2_kv50g"]
+[ext_resource type="LocationResource" uid="uid://bvo37hxtfrnnb" path="res://resources/locations/market_street.tres" id="3_bsdms"]
+[ext_resource type="LocationResource" uid="uid://xr6dtq2ybroa" path="res://resources/locations/residential_quarter.tres" id="4_6cuo1"]
+
+[resource]
+display_name = "Walk Around"
+allowed_roles = Array[int]([0, 1, 2, 3, 4, 5])
+possible_locations = Array[LocationResource]([ExtResource("1_7tdr6"), ExtResource("2_kv50g"), ExtResource("3_bsdms"), ExtResource("4_6cuo1")])
+resource_name = "Walk Around"

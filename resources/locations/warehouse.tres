@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://b63u2ftj3g6m2"]
+
+[resource]
+display_name = "Warehouse"
+max_people = 35
+resource_name = "Warehouse"

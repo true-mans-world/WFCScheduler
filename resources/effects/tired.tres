@@ -2,3 +2,4 @@
 
 [resource]
 effect_name = "tired"
+resource_name = "tired"

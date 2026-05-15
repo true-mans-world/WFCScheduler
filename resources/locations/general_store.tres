@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://bwc5qf3nyr6ob"]
+
+[resource]
+display_name = "General Store"
+max_people = 30
+resource_name = "General Store"

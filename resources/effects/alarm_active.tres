@@ -1,0 +1,6 @@
+[gd_resource type="EffectResource" format=3 uid="uid://b76u8mixqgydk"]
+
+[resource]
+effect_name = "alarm_active"
+scope = 1
+resource_name = "alarm_active"

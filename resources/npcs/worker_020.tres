@@ -1,0 +1,44 @@
+[gd_resource type="NPCResource" format=3 uid="uid://dkgt3u05m8615"]
+
+[ext_resource type="ActionResource" uid="uid://bu2vcvkqs1hq8" path="res://resources/actions/predefined/sleep.tres" id="1_y4te2"]
+[ext_resource type="ActionResource" uid="uid://b7a3ercym5txv" path="res://resources/actions/predefined/start_worker_shift.tres" id="2_5a8fv"]
+[ext_resource type="ActionResource" uid="uid://dtafjspqhuyhh" path="res://resources/actions/predefined/worker_shift.tres" id="3_hdhm4"]
+[ext_resource type="ActionResource" uid="uid://ckugexvwknqag" path="res://resources/actions/predefined/end_worker_shift.tres" id="4_p0yqt"]
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_riuqi"]
+action = ExtResource("1_y4te2")
+start_time_slot = 22
+duration = 2
+repeat_daily = true
+resource_name = "Worker_020_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_4cwy4"]
+action = ExtResource("1_y4te2")
+duration = 6
+repeat_daily = true
+resource_name = "Worker_020_Sleep"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_h7b3x"]
+action = ExtResource("2_5a8fv")
+start_time_slot = 7
+repeat_daily = true
+resource_name = "Worker_020_Start Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_rcea8"]
+action = ExtResource("3_hdhm4")
+start_time_slot = 8
+duration = 6
+repeat_daily = true
+resource_name = "Worker_020_Worker Shift"
+
+[sub_resource type="PredefinedActionResource" id="PredefinedActionResource_o8yt6"]
+action = ExtResource("4_p0yqt")
+start_time_slot = 14
+repeat_daily = true
+resource_name = "Worker_020_End Worker Shift"
+
+[resource]
+display_name = "Worker_020"
+role = 3
+predefined_actions = Array[PredefinedActionResource]([SubResource("PredefinedActionResource_riuqi"), SubResource("PredefinedActionResource_4cwy4"), SubResource("PredefinedActionResource_h7b3x"), SubResource("PredefinedActionResource_rcea8"), SubResource("PredefinedActionResource_o8yt6")])
+resource_name = "Worker_020"

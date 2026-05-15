@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://dgwhwy7tywrc6"]
+
+[resource]
+display_name = "Kitchen"
+max_people = 25
+resource_name = "Kitchen"

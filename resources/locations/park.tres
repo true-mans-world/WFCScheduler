@@ -1,0 +1,6 @@
+[gd_resource type="LocationResource" format=3 uid="uid://b2l2uf1jh1q6b"]
+
+[resource]
+display_name = "Park"
+max_people = 60
+resource_name = "Park"
