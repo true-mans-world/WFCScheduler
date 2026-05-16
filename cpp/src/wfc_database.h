@@ -45,6 +45,11 @@ namespace godot {
 		void index_resource(const Ref<T>& p_resource, int64_t p_resource_uid, TypedDictionary<int64_t, T>& p_by_id,
 							TypedDictionary<String, T>& p_by_name);
 
+		template <typename T>
+		void index_resource_names(const TypedDictionary<int64_t, T>& p_by_id);
+
+		void rebuild_resource_id_by_name();
+
 	protected:
 		static void _bind_methods();
 

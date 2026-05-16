@@ -148,6 +148,31 @@ namespace godot {
 		}
 	}
 
+	template <typename T>
+	void WFCDatabase::index_resource_names(const TypedDictionary<int64_t, T>& p_by_id) {
+		const Array keys = p_by_id.keys();
+		for (int64_t i = 0; i < keys.size(); i++) {
+			const int64_t resource_uid = keys[i];
+			const Ref<T> resource = p_by_id[resource_uid];
+			if (resource.is_null()) {
+				continue;
+			}
+
+			const String resource_name = resource->get_display_name();
+			if (!resource_name.is_empty()) {
+				resource_id_by_name[resource_name] = resource_uid;
+			}
+		}
+	}
+
+	void WFCDatabase::rebuild_resource_id_by_name() {
+		resource_id_by_name.clear();
+		index_resource_names(actions_by_id);
+		index_resource_names(npcs_by_id);
+		index_resource_names(locations_by_id);
+		index_resource_names(effects_by_id);
+	}
+
 	void WFCDatabase::clear() {
 		clear_actions();
 		clear_npcs();
@@ -159,21 +184,25 @@ namespace godot {
 	void WFCDatabase::clear_actions() {
 		actions_by_id.clear();
 		actions_by_name.clear();
+		rebuild_resource_id_by_name();
 	}
 
 	void WFCDatabase::clear_npcs() {
 		npcs_by_id.clear();
 		npcs_by_name.clear();
+		rebuild_resource_id_by_name();
 	}
 
 	void WFCDatabase::clear_locations() {
 		locations_by_id.clear();
 		locations_by_name.clear();
+		rebuild_resource_id_by_name();
 	}
 
 	void WFCDatabase::clear_effects() {
 		effects_by_id.clear();
 		effects_by_name.clear();
+		rebuild_resource_id_by_name();
 	}
 
 	void WFCDatabase::clear_global_state() {
@@ -332,11 +361,15 @@ namespace godot {
 	}
 
 	int64_t WFCDatabase::get_resource_id_by_name(const String& p_name) const {
+		if (resource_id_by_name.has(p_name)) {
+			return resource_id_by_name[p_name];
+		}
 		return ResourceUID::INVALID_ID;
 	}
 
 	void WFCDatabase::set_actions_by_id(const TypedDictionary<int64_t, ActionResource>& p_actions_by_id) {
 		actions_by_id = p_actions_by_id;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<int64_t, ActionResource> WFCDatabase::get_actions_by_id() const {
@@ -345,6 +378,7 @@ namespace godot {
 
 	void WFCDatabase::set_actions_by_name(const TypedDictionary<String, ActionResource>& p_actions_by_name) {
 		actions_by_name = p_actions_by_name;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<String, ActionResource> WFCDatabase::get_actions_by_name() const {
@@ -353,6 +387,7 @@ namespace godot {
 
 	void WFCDatabase::set_npcs_by_id(const TypedDictionary<int64_t, NPCResource>& p_npcs_by_id) {
 		npcs_by_id = p_npcs_by_id;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<int64_t, NPCResource> WFCDatabase::get_npcs_by_id() const {
@@ -361,6 +396,7 @@ namespace godot {
 
 	void WFCDatabase::set_npcs_by_name(const TypedDictionary<String, NPCResource>& p_npcs_by_name) {
 		npcs_by_name = p_npcs_by_name;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<String, NPCResource> WFCDatabase::get_npcs_by_name() const {
@@ -369,6 +405,7 @@ namespace godot {
 
 	void WFCDatabase::set_locations_by_id(const TypedDictionary<int64_t, LocationResource>& p_locations_by_id) {
 		locations_by_id = p_locations_by_id;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<int64_t, LocationResource> WFCDatabase::get_locations_by_id() const {
@@ -377,6 +414,7 @@ namespace godot {
 
 	void WFCDatabase::set_locations_by_name(const TypedDictionary<String, LocationResource>& p_locations_by_name) {
 		locations_by_name = p_locations_by_name;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<String, LocationResource> WFCDatabase::get_locations_by_name() const {
@@ -385,6 +423,7 @@ namespace godot {
 
 	void WFCDatabase::set_effects_by_id(const TypedDictionary<int64_t, EffectResource>& p_effects_by_id) {
 		effects_by_id = p_effects_by_id;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<int64_t, EffectResource> WFCDatabase::get_effects_by_id() const {
@@ -393,6 +432,7 @@ namespace godot {
 
 	void WFCDatabase::set_effects_by_name(const TypedDictionary<String, EffectResource>& p_effects_by_name) {
 		effects_by_name = p_effects_by_name;
+		rebuild_resource_id_by_name();
 	}
 
 	TypedDictionary<String, EffectResource> WFCDatabase::get_effects_by_name() const {

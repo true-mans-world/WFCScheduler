@@ -1,10 +1,12 @@
 #pragma once
 
+#include "../wfc_database.h"
 #include "../resources/action_resource.h"
 #include "../resources/effect_resource.h"
 #include "../resources/location_resource.h"
 
 #include <godot_cpp/classes/ref.hpp>
+#include <godot_cpp/templates/hash_map.hpp>
 #include <godot_cpp/templates/hash_set.hpp>
 #include <godot_cpp/templates/vector.hpp>
 
@@ -12,16 +14,20 @@
 
 namespace godot {
 
-	int64_t get_effect_id(const Ref<EffectResource>& p_effect);
+	int64_t get_effect_id(const Ref<WFCDatabase>& p_database, const Ref<EffectResource>& p_effect);
 
-	bool are_required_effects_satisfied(Ref<ActionResource> p_action, const HashSet<int64_t>& p_local_effects,
+	bool are_required_effects_satisfied(const Ref<WFCDatabase>& p_database, Ref<ActionResource> p_action,
+										const HashSet<int64_t>& p_local_effects,
 										const HashSet<int64_t>& p_global_effects);
 
-	HashSet<int64_t> collect_required_local_effects(Ref<ActionResource> p_action);
-	HashSet<int64_t> collect_required_global_effects(Ref<ActionResource> p_action);
-	HashSet<int64_t> apply_local_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action);
-	HashSet<int64_t> apply_global_effects(const HashSet<int64_t>& p_before, Ref<ActionResource> p_action);
-	bool are_future_required_effects_preserved(Ref<ActionResource> p_action, const HashSet<int64_t>& p_effects_before,
+	HashSet<int64_t> collect_required_local_effects(const Ref<WFCDatabase>& p_database, Ref<ActionResource> p_action);
+	HashSet<int64_t> collect_required_global_effects(const Ref<WFCDatabase>& p_database, Ref<ActionResource> p_action);
+	HashSet<int64_t> apply_local_effects(const Ref<WFCDatabase>& p_database, const HashSet<int64_t>& p_before,
+										 Ref<ActionResource> p_action);
+	HashSet<int64_t> apply_global_effects(const Ref<WFCDatabase>& p_database, const HashSet<int64_t>& p_before,
+										  Ref<ActionResource> p_action);
+	bool are_future_required_effects_preserved(const Ref<WFCDatabase>& p_database, Ref<ActionResource> p_action,
+											   const HashSet<int64_t>& p_effects_before,
 											   const HashSet<int64_t>& p_required_effects_after,
 											   EffectResource::EffectScope p_scope);
 
@@ -55,18 +61,22 @@ namespace godot {
 		void collapse_to(Ref<ActionResource> p_action);
 		void collapse_to_option(const WFCScheduleOption& p_option);
 
-		HashSet<int64_t> compute_resulting_effects() const;
+		HashSet<int64_t> compute_resulting_effects(const Ref<WFCDatabase>& p_database) const;
 	};
 
 	class WFCScheduleGrid {
 	private:
 		int npc_count = 0;
 		int time_count = 0;
+		Ref<WFCDatabase> database;
 		Vector<WFCScheduleCell> cells;
 		Vector<HashSet<int64_t>> global_effects_before;
 		Vector<HashSet<int64_t>> global_effects_after;
+		Vector<HashMap<int64_t, int>> location_usage_by_time;
 
 	public:
+		void set_database(const Ref<WFCDatabase>& p_database);
+
 		void initialize(int p_npc_count, int p_time_count);
 		void initialize_global_effects(const HashSet<int64_t>& p_global_effects);
 
@@ -80,6 +90,8 @@ namespace godot {
 		int get_time_count() const;
 		const HashSet<int64_t>& get_global_effects_before(int p_time_index) const;
 		const HashSet<int64_t>& get_global_effects_after(int p_time_index) const;
+		int get_location_usage(int p_time_index, int64_t p_location_id) const;
+		void add_location_usage(int p_time_index, int64_t p_location_id);
 		HashSet<int64_t> compute_resulting_global_effects(int p_time_index) const;
 		HashSet<int64_t> compute_resulting_global_effects_with_action(int p_time_index,
 																	  Ref<ActionResource> p_action) const;

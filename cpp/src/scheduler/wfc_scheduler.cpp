@@ -52,18 +52,6 @@ namespace godot {
 			return false;
 		}
 
-		int count_location_usage(const WFCScheduleGrid& p_grid, int p_time_index, int64_t p_location_id) {
-			int usage = 0;
-			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++) {
-				const WFCScheduleCell& cell = p_grid.get_cell(npc_index, p_time_index);
-				if (cell.is_collapsed() && cell.collapsed_option.location_id == p_location_id) {
-					usage++;
-				}
-			}
-
-			return usage;
-		}
-
 	} // namespace
 
 	void WFCScheduler::_bind_methods() {
@@ -145,7 +133,7 @@ namespace godot {
 				continue;
 			}
 
-			const int64_t effect_id = get_effect_id(effect);
+			const int64_t effect_id = get_effect_id(database, effect);
 			if (effect_id != ResourceUID::INVALID_ID) {
 				effects.insert(effect_id);
 			}
@@ -167,7 +155,7 @@ namespace godot {
 				continue;
 			}
 
-			const int64_t effect_id = get_effect_id(effect);
+			const int64_t effect_id = get_effect_id(database, effect);
 			if (effect_id != ResourceUID::INVALID_ID) {
 				effects.insert(effect_id);
 			}
@@ -286,7 +274,7 @@ namespace godot {
 					return false;
 				}
 
-				if (!are_required_effects_satisfied(cell.collapsed_action, cell.local_effects_before,
+				if (!are_required_effects_satisfied(database, cell.collapsed_action, cell.local_effects_before,
 													p_grid.get_global_effects_before(time_index))) {
 					UtilityFunctions::print(
 						"WFC scheduler attempt failed: predefined action prerequisites are not met at npc ", npc_index,
@@ -297,7 +285,7 @@ namespace godot {
 					return false;
 				}
 
-				if (!are_future_required_effects_preserved(cell.collapsed_action, cell.local_effects_before,
+				if (!are_future_required_effects_preserved(database, cell.collapsed_action, cell.local_effects_before,
 														   cell.local_effects_after, EffectResource::NPC_LOCAL)) {
 					UtilityFunctions::print(
 						"WFC scheduler attempt failed: predefined action breaks future local prerequisites at npc ",
@@ -346,13 +334,13 @@ namespace godot {
 				continue;
 			}
 
-			if (!are_required_effects_satisfied(action, cell.local_effects_before,
+			if (!are_required_effects_satisfied(database, action, cell.local_effects_before,
 												p_grid.get_global_effects_before(p_time_index))) {
 				continue;
 			}
 
-			if (!are_future_required_effects_preserved(action, cell.local_effects_before, cell.local_effects_after,
-													   EffectResource::NPC_LOCAL)) {
+			if (!are_future_required_effects_preserved(database, action, cell.local_effects_before,
+													   cell.local_effects_after, EffectResource::NPC_LOCAL)) {
 				continue;
 			}
 
@@ -367,8 +355,12 @@ namespace godot {
 					continue;
 				}
 
-				const int64_t location_id = database->get_resource_id_by_name(location->get_display_name());
-				if (count_location_usage(p_grid, p_time_index, location_id) >= location->get_max_people()) {
+				int64_t location_id = database->get_resource_id_by_name(location->get_display_name());
+				if (location_id == ResourceUID::INVALID_ID) {
+					location_id = get_resource_identifier(location);
+				}
+
+				if (p_grid.get_location_usage(p_time_index, location_id) >= location->get_max_people()) {
 					continue;
 				}
 
@@ -414,6 +406,7 @@ namespace godot {
 
 	bool WFCScheduler::run_attempt(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs,
 								   const TypedArray<ActionResource>& p_actions, int p_total_slots, int p_seed) const {
+		p_grid.set_database(database);
 		p_grid.initialize(static_cast<int>(p_npcs.size()), p_total_slots);
 		initialize_effect_timelines(p_grid, p_npcs);
 		if (!apply_predefined_actions(p_grid, p_npcs, p_total_slots)) {
@@ -467,6 +460,7 @@ namespace godot {
 			std::uniform_int_distribution<int> option_distribution(0, cell.possible_options.size() - 1);
 			const WFCScheduleOption selected_option = cell.possible_options[option_distribution(rng)];
 			cell.collapse_to_option(selected_option);
+			p_grid.add_location_usage(selected_time_index, selected_option.location_id);
 			p_grid.mark_time_dirty(selected_time_index);
 			p_grid.propagate_effects_forward(selected_npc_index, selected_time_index);
 			p_grid.propagate_required_effects_backward(selected_npc_index, selected_time_index);
