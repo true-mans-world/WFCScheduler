@@ -233,7 +233,7 @@ namespace godot {
 						}
 
 						cell.collapse_to(predefined_action->get_action());
-						p_grid.add_global_effects(time_index, predefined_action->get_action());
+						p_grid.register_collapsed_cell_effects(npc_index, time_index);
 						p_grid.mark_time_dirty(time_index);
 					}
 				}
@@ -464,7 +464,7 @@ namespace godot {
 			const WFCScheduleOption selected_option = cell.possible_options[option_distribution(rng)];
 			cell.collapse_to_option(selected_option);
 			p_grid.add_location_usage(selected_time_index, selected_option.location_id);
-			p_grid.add_global_effects(selected_time_index, selected_option.action);
+			p_grid.register_collapsed_cell_effects(selected_npc_index, selected_time_index);
 			p_grid.mark_time_dirty(selected_time_index);
 			p_grid.propagate_effects_forward(selected_npc_index, selected_time_index);
 			p_grid.propagate_required_effects_backward(selected_npc_index, selected_time_index);

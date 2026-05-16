@@ -56,12 +56,24 @@ namespace godot {
 		HashSet<int64_t> local_effects_before;
 		// NPC_LOCAL effects that already-collapsed future actions require after this cell.
 		HashSet<int64_t> local_effects_after;
+		HashSet<int64_t> cached_local_required_effects;
+		HashSet<int64_t> cached_local_removed_effects;
+		HashSet<int64_t> cached_local_produced_effects;
+		HashSet<int64_t> cached_global_required_effects;
+		HashSet<int64_t> cached_global_removed_effects;
+		HashSet<int64_t> cached_global_produced_effects;
+		HashSet<int64_t> cached_resulting_local_effects;
+		bool action_effects_cached = false;
+		bool resulting_local_effects_cached = false;
 
 		bool is_collapsed() const;
 		void collapse_to(Ref<ActionResource> p_action);
 		void collapse_to_option(const WFCScheduleOption& p_option);
 
-		HashSet<int64_t> compute_resulting_effects(const Ref<WFCDatabase>& p_database) const;
+		void clear_effect_cache();
+		void cache_action_effects(const Ref<WFCDatabase>& p_database);
+		void invalidate_resulting_effects();
+		const HashSet<int64_t>& get_resulting_effects(const Ref<WFCDatabase>& p_database);
 	};
 
 	class WFCScheduleGrid {
@@ -74,6 +86,7 @@ namespace godot {
 		Vector<HashSet<int64_t>> global_effects_after;
 		Vector<HashSet<int64_t>> global_removed_effects_by_time;
 		Vector<HashSet<int64_t>> global_produced_effects_by_time;
+		Vector<HashSet<int64_t>> global_required_effects_by_time;
 		Vector<HashMap<int64_t, int>> location_usage_by_time;
 		Vector<int> dirty_cell_indices;
 		HashSet<int> dirty_cell_index_set;
@@ -96,7 +109,7 @@ namespace godot {
 		const HashSet<int64_t>& get_global_effects_after(int p_time_index) const;
 		int get_location_usage(int p_time_index, int64_t p_location_id) const;
 		void add_location_usage(int p_time_index, int64_t p_location_id);
-		void add_global_effects(int p_time_index, Ref<ActionResource> p_action);
+		void register_collapsed_cell_effects(int p_npc_index, int p_time_index);
 		HashSet<int64_t> compute_resulting_global_effects(int p_time_index) const;
 		HashSet<int64_t> compute_resulting_global_effects_with_action(int p_time_index,
 																	  Ref<ActionResource> p_action) const;
