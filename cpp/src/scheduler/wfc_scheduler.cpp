@@ -233,6 +233,7 @@ namespace godot {
 						}
 
 						cell.collapse_to(predefined_action->get_action());
+						p_grid.add_global_effects(time_index, predefined_action->get_action());
 						p_grid.mark_time_dirty(time_index);
 					}
 				}
@@ -378,26 +379,28 @@ namespace godot {
 
 	bool WFCScheduler::regenerate_domains(WFCScheduleGrid& p_grid, const TypedArray<NPCResource>& p_npcs,
 										  const TypedArray<ActionResource>& p_actions) const {
-		for (int time_index = 0; time_index < p_grid.get_time_count(); time_index++) {
-			for (int npc_index = 0; npc_index < p_grid.get_npc_count(); npc_index++) {
-				WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
+		const Vector<int> dirty_cell_indices = p_grid.take_dirty_cell_indices();
+		for (int64_t i = 0; i < dirty_cell_indices.size(); i++) {
+			const int flat_index = dirty_cell_indices[i];
+			const int time_index = flat_index / p_grid.get_npc_count();
+			const int npc_index = flat_index % p_grid.get_npc_count();
+			WFCScheduleCell& cell = p_grid.get_cell(npc_index, time_index);
 
-				if (cell.is_collapsed()) {
-					continue;
-				}
+			if (cell.is_collapsed()) {
+				continue;
+			}
 
-				if (!cell.is_dirty) {
-					continue;
-				}
+			if (!cell.is_dirty) {
+				continue;
+			}
 
-				cell.possible_options = generate_options_for_cell(p_grid, p_npcs, p_actions, npc_index, time_index);
-				cell.is_dirty = false;
+			cell.possible_options = generate_options_for_cell(p_grid, p_npcs, p_actions, npc_index, time_index);
+			cell.is_dirty = false;
 
-				if (cell.possible_options.is_empty()) {
-					UtilityFunctions::print("WFC scheduler attempt failed: zero valid options at npc ", npc_index,
-											", time slot ", time_index);
-					return false;
-				}
+			if (cell.possible_options.is_empty()) {
+				UtilityFunctions::print("WFC scheduler attempt failed: zero valid options at npc ", npc_index,
+										", time slot ", time_index);
+				return false;
 			}
 		}
 
@@ -461,6 +464,7 @@ namespace godot {
 			const WFCScheduleOption selected_option = cell.possible_options[option_distribution(rng)];
 			cell.collapse_to_option(selected_option);
 			p_grid.add_location_usage(selected_time_index, selected_option.location_id);
+			p_grid.add_global_effects(selected_time_index, selected_option.action);
 			p_grid.mark_time_dirty(selected_time_index);
 			p_grid.propagate_effects_forward(selected_npc_index, selected_time_index);
 			p_grid.propagate_required_effects_backward(selected_npc_index, selected_time_index);

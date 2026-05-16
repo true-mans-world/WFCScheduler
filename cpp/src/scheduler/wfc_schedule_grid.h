@@ -72,7 +72,11 @@ namespace godot {
 		Vector<WFCScheduleCell> cells;
 		Vector<HashSet<int64_t>> global_effects_before;
 		Vector<HashSet<int64_t>> global_effects_after;
+		Vector<HashSet<int64_t>> global_removed_effects_by_time;
+		Vector<HashSet<int64_t>> global_produced_effects_by_time;
 		Vector<HashMap<int64_t, int>> location_usage_by_time;
+		Vector<int> dirty_cell_indices;
+		HashSet<int> dirty_cell_index_set;
 
 	public:
 		void set_database(const Ref<WFCDatabase>& p_database);
@@ -92,6 +96,7 @@ namespace godot {
 		const HashSet<int64_t>& get_global_effects_after(int p_time_index) const;
 		int get_location_usage(int p_time_index, int64_t p_location_id) const;
 		void add_location_usage(int p_time_index, int64_t p_location_id);
+		void add_global_effects(int p_time_index, Ref<ActionResource> p_action);
 		HashSet<int64_t> compute_resulting_global_effects(int p_time_index) const;
 		HashSet<int64_t> compute_resulting_global_effects_with_action(int p_time_index,
 																	  Ref<ActionResource> p_action) const;
@@ -104,7 +109,9 @@ namespace godot {
 		void propagate_required_effects_backward(int p_npc_index, int p_time_index);
 		void propagate_global_effects_forward(int p_time_index);
 		void propagate_global_required_effects_backward(int p_time_index);
+		void mark_cell_dirty(int p_npc_index, int p_time_index);
 		void mark_time_dirty(int p_time_index);
+		Vector<int> take_dirty_cell_indices();
 
 		void update_requirements();
 	};

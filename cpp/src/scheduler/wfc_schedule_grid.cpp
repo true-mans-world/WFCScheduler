@@ -277,8 +277,14 @@ namespace godot {
 		global_effects_before.resize(time_count);
 		global_effects_after.clear();
 		global_effects_after.resize(time_count);
+		global_removed_effects_by_time.clear();
+		global_removed_effects_by_time.resize(time_count);
+		global_produced_effects_by_time.clear();
+		global_produced_effects_by_time.resize(time_count);
 		location_usage_by_time.clear();
 		location_usage_by_time.resize(time_count);
+		dirty_cell_indices.clear();
+		dirty_cell_index_set.clear();
 
 		for (int time_index = 0; time_index < time_count; time_index++) {
 			for (int npc_index = 0; npc_index < npc_count; npc_index++) {
@@ -294,6 +300,8 @@ namespace godot {
 				cell.possible_options.clear();
 				cell.local_effects_before.clear();
 				cell.local_effects_after.clear();
+				dirty_cell_indices.push_back(get_index(npc_index, time_index));
+				dirty_cell_index_set.insert(get_index(npc_index, time_index));
 			}
 		}
 	}
@@ -361,6 +369,22 @@ namespace godot {
 		usage_by_location[p_location_id] = usage_by_location[p_location_id] + 1;
 	}
 
+	void WFCScheduleGrid::add_global_effects(int p_time_index, Ref<ActionResource> p_action) {
+		if (p_time_index < 0 || p_time_index >= time_count || p_action.is_null()) {
+			return;
+		}
+
+		const HashSet<int64_t> removed_effects = collect_removed_effects(database, p_action, EffectResource::GLOBAL);
+		for (const int64_t& effect_id : removed_effects) {
+			global_removed_effects_by_time.write[p_time_index].insert(effect_id);
+		}
+
+		const HashSet<int64_t> produced_effects = collect_produced_effects(database, p_action, EffectResource::GLOBAL);
+		for (const int64_t& effect_id : produced_effects) {
+			global_produced_effects_by_time.write[p_time_index].insert(effect_id);
+		}
+	}
+
 	HashSet<int64_t> WFCScheduleGrid::compute_resulting_global_effects(int p_time_index) const {
 		return compute_resulting_global_effects_with_action(p_time_index, Ref<ActionResource>());
 	}
@@ -368,27 +392,8 @@ namespace godot {
 	HashSet<int64_t> WFCScheduleGrid::compute_resulting_global_effects_with_action(int p_time_index,
 																				   Ref<ActionResource> p_action) const {
 		HashSet<int64_t> effects = global_effects_before[p_time_index];
-		HashSet<int64_t> removed_effects;
-		HashSet<int64_t> produced_effects;
-
-		for (int npc_index = 0; npc_index < npc_count; npc_index++) {
-			const WFCScheduleCell& cell = get_cell(npc_index, p_time_index);
-			if (!cell.is_collapsed()) {
-				continue;
-			}
-
-			const HashSet<int64_t> cell_removed_effects =
-				collect_removed_effects(database, cell.collapsed_action, EffectResource::GLOBAL);
-			for (const int64_t& effect_id : cell_removed_effects) {
-				removed_effects.insert(effect_id);
-			}
-
-			const HashSet<int64_t> cell_produced_effects =
-				collect_produced_effects(database, cell.collapsed_action, EffectResource::GLOBAL);
-			for (const int64_t& effect_id : cell_produced_effects) {
-				produced_effects.insert(effect_id);
-			}
-		}
+		HashSet<int64_t> removed_effects = global_removed_effects_by_time[p_time_index];
+		HashSet<int64_t> produced_effects = global_produced_effects_by_time[p_time_index];
 
 		const HashSet<int64_t> action_removed_effects =
 			collect_removed_effects(database, p_action, EffectResource::GLOBAL);
@@ -453,7 +458,7 @@ namespace godot {
 			}
 
 			future_cell.local_effects_before = effects;
-			future_cell.is_dirty = true;
+			mark_cell_dirty(p_npc_index, time_index);
 
 			if (future_cell.is_collapsed()) {
 				effects = future_cell.compute_resulting_effects(database);
@@ -483,7 +488,7 @@ namespace godot {
 				if (!earlier_cell.local_effects_after.has(effect_id)) {
 					earlier_cell.local_effects_after.insert(effect_id);
 					remaining_required_effects.insert(effect_id);
-					earlier_cell.is_dirty = true;
+					mark_cell_dirty(p_npc_index, time_index);
 				}
 			}
 
@@ -557,17 +562,9 @@ namespace godot {
 				}
 			}
 
-			for (int npc_index = 0; npc_index < npc_count; npc_index++) {
-				const WFCScheduleCell& earlier_cell = get_cell(npc_index, time_index);
-				if (!earlier_cell.is_collapsed())
-					continue;
-
-				const HashSet<int64_t> produced_effects =
-					collect_produced_effects(database, earlier_cell.collapsed_action, EffectResource::GLOBAL);
-				for (const int64_t& effect_id : produced_effects) {
-					if (remaining_required_effects.has(effect_id)) {
-						remaining_required_effects.erase(effect_id);
-					}
+			for (const int64_t& effect_id : global_produced_effects_by_time[time_index]) {
+				if (remaining_required_effects.has(effect_id)) {
+					remaining_required_effects.erase(effect_id);
 				}
 			}
 
@@ -579,17 +576,39 @@ namespace godot {
 		}
 	}
 
+	void WFCScheduleGrid::mark_cell_dirty(int p_npc_index, int p_time_index) {
+		if (p_time_index < 0 || p_time_index >= time_count || p_npc_index < 0 || p_npc_index >= npc_count) {
+			return;
+		}
+
+		WFCScheduleCell& cell = get_cell(p_npc_index, p_time_index);
+		if (cell.is_collapsed()) {
+			return;
+		}
+
+		cell.is_dirty = true;
+		const int flat_index = get_index(p_npc_index, p_time_index);
+		if (!dirty_cell_index_set.has(flat_index)) {
+			dirty_cell_indices.push_back(flat_index);
+			dirty_cell_index_set.insert(flat_index);
+		}
+	}
+
 	void WFCScheduleGrid::mark_time_dirty(int p_time_index) {
 		if (p_time_index < 0 || p_time_index >= time_count) {
 			return;
 		}
 
 		for (int npc_index = 0; npc_index < npc_count; npc_index++) {
-			WFCScheduleCell& cell = get_cell(npc_index, p_time_index);
-			if (!cell.is_collapsed()) {
-				cell.is_dirty = true;
-			}
+			mark_cell_dirty(npc_index, p_time_index);
 		}
+	}
+
+	Vector<int> WFCScheduleGrid::take_dirty_cell_indices() {
+		Vector<int> dirty_indices = dirty_cell_indices;
+		dirty_cell_indices.clear();
+		dirty_cell_index_set.clear();
+		return dirty_indices;
 	}
 
 	void WFCScheduleGrid::update_requirements() {
@@ -602,7 +621,6 @@ namespace godot {
 				global_effects_after.write[time_index].insert(effect_id);
 			}
 
-			HashSet<int64_t> global_produced_effects;
 			HashSet<int64_t> global_required_effects;
 			for (int npc_index = 0; npc_index < get_npc_count(); npc_index++) {
 				WFCScheduleCell& cell = get_cell(npc_index, time_index);
@@ -623,12 +641,6 @@ namespace godot {
 					}
 				}
 
-				const HashSet<int64_t> cell_global_produced_effects =
-					collect_produced_effects(database, cell.collapsed_action, EffectResource::GLOBAL);
-				for (const int64_t& effect_id : cell_global_produced_effects) {
-					global_produced_effects.insert(effect_id);
-				}
-
 				const HashSet<int64_t> local_required_effects =
 					collect_required_local_effects(database, cell.collapsed_action);
 				for (const int64_t& effect_id : local_required_effects) {
@@ -642,7 +654,7 @@ namespace godot {
 				}
 			}
 
-			for (const int64_t& effect_id : global_produced_effects) {
+			for (const int64_t& effect_id : global_produced_effects_by_time[time_index]) {
 				global_requirements.erase(effect_id);
 			}
 
